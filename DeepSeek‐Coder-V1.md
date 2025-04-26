@@ -41,4 +41,5 @@ DeepSeek-Coder-V1 is built on a **standard transformer architecture**, emphasizi
 
 
 [1] [W. Daya Guo, "DeepSeek-Coder: When the Large Language Model Meets Programming – The Rise of Code Intelligence," 2024](https://arxiv.org/abs/2401.14196)
+[2] [DeepSeek Coder Github](https://github.com/deepseek-ai/DeepSeek-Coder)
 
