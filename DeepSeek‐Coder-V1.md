@@ -1,5 +1,3 @@
-# DeepSeek-Coder V1
-
 DeepSeek-Coder-V1 is an open-source large language model developed by **[DeepSeek-AI](https://deepseek.ai/)**, specifically optimized for code generation and understanding. It is released under a permissive MIT license, allowing both research and commercial usage.
 
 ---
