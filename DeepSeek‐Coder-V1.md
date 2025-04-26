@@ -26,7 +26,7 @@ DeepSeek-Coder-V1 was trained from scratch on a massive corpus of around **2 tri
   - 33B parameters
 
 - **Fine-Tuning Support**:  
-  The official GitHub repository also provides **fine-tuning versions** of DeepSeek-Coder-V1, enabling users to adapt the model to their own datasets and specific tasks.
+  The official GitHub repository also provides **fine-tuning versions** of DeepSeek-Coder-V1, enabling users to adapt the model to their own datasets and specific tasks [2].
 
 - **State-of-the-Art Performance**:  
   Achieves strong results in open-source benchmarks for code intelligence, outperforming many older models like Codex and GPT-3.5 in various tasks.
@@ -41,5 +41,6 @@ DeepSeek-Coder-V1 is built on a **standard transformer architecture**, emphasizi
 
 
 [1] [W. Daya Guo, "DeepSeek-Coder: When the Large Language Model Meets Programming – The Rise of Code Intelligence," 2024](https://arxiv.org/abs/2401.14196)
+
 [2] [DeepSeek Coder Github](https://github.com/deepseek-ai/DeepSeek-Coder)
 
