@@ -1,6 +1,8 @@
 ## Important Facts
 
-- Available with 1.5 or 14 billion parameters
+- Available with 1.5 or 14 billion parameters (14 probably too much, 1.5 should run on anything)
+- Trained with focus on coding
+- Results looking not that promising but tbd
 - MIT License
 
 ---
