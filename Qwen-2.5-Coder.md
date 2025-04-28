@@ -50,6 +50,27 @@ It aims to balance **high performance**, **scalability**, and **practical deploy
 
 ---
 
+## 🎯 Relevance for Our Project
+
+Qwen 2.5 Coder is particularly well-suited for our project's goals of **automatic test code generation** and **local on-premise execution** for several key reasons:
+
+- **Code-Specialized Training:**  
+  Qwen 2.5 Coder has been fine-tuned specifically for code understanding and generation tasks, making it highly effective at producing syntactically correct and logically sound test cases.
+
+- **Instruction Following:**  
+  The model is optimized to follow complex prompts accurately, allowing it to generate different types of tests (unit tests, integration tests, etc.) based on developer instructions.
+
+- **Local Deployment:**  
+  Thanks to its open-source license and compatibility with local model runners like **Ollama**, Qwen 2.5 Coder can be easily deployed on standard laptops and workstations without relying on cloud services — a strict requirement for our on-premise project setup.
+
+- **Efficiency with Medium Hardware:**  
+  With quantization and lightweight model versions (e.g., 7B), it can run efficiently on normal developer machines, enabling fast testing cycles without specialized infrastructure.
+
+- **Open Source Freedom:**  
+  Being released under Apache 2.0 ensures that we can freely modify, fine-tune, and extend the model for custom use cases in our project, such as adapting it to specific programming languages or test frameworks.
+
+---
+
 ## 📖 References
 
 [1] Alibaba Cloud, "Qwen 2.5 Coder: Empowering Programming with Large Language Models," 2024  
