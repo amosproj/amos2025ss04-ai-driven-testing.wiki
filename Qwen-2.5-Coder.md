@@ -26,22 +26,30 @@ The Qwen 2.5 family includes multiple variants, but Qwen 2.5 Coder itself is pri
 
 - 7B parameters
 - 14B parameters (expected)
-- Extensions possible with quantization for lighter setups
+- There exist versions from 0.5B to 32B parameters [4]
+- Extensions are possible with quantization for lighter setups
+
 
 **Instruction Tuning:**  
 Fine-tuned with code-centric instructions, allowing it to follow developer prompts intuitively and output syntactically and semantically correct code.
 
 **Open Source and Modifiable:**  
 Distributed under **Apache 2.0**, allowing full freedom for modification, fine-tuning, and commercial deployment.
+Note:  Model versions 3B is under Qwen Research Licence and 72B Qwen Licence and are not useful for our purposes[4]
+
+**Benchmarks**
+In the HumanEval, MBPP and BigCodeBench, the Qwen2.5-Coder versions perform on par with other similarly sized models
+The models have chunk completion and function completion capabilities
+Further comparisons of this model to others can be found in the technical report [4]
 
 ---
 
 ## 🧠 Architecture
 
-Qwen 2.5 Coder follows a standard transformer-based architecture with optimizations tailored for coding tasks:
+Qwen 2.5 Coder follows a standard transformer-based architecture with optimisations tailored for coding tasks:
 - Multi-head self-attention layers
 - Enhanced positional encoding for longer sequences
-- Improved tokenization for programming languages
+- Improved tokenisation for programming languages
 - Instruction-tuned via supervised fine-tuning (SFT)
 
 It aims to balance **high performance**, **scalability**, and **practical deployment** for coding-related workloads.
@@ -56,7 +64,7 @@ Qwen 2.5 Coder is particularly well-suited for our project's goals of **automati
   Qwen 2.5 Coder has been fine-tuned specifically for code understanding and generation tasks, making it highly effective at producing syntactically correct and logically sound test cases.
 
 - **Instruction Following:**  
-  The model is optimized to follow complex prompts accurately, allowing it to generate different types of tests (unit tests, integration tests, etc.) based on developer instructions.
+  The model is optimised to follow complex prompts accurately, allowing it to generate different types of tests (unit tests, integration tests, etc.) based on developer instructions.
 
 - **Local Deployment:**  
   Thanks to its open-source license and compatibility with local model runners like **Ollama**, Qwen 2.5 Coder can be easily deployed on standard laptops and workstations without relying on cloud services — a strict requirement for our on-premise project setup.
@@ -74,5 +82,6 @@ Qwen 2.5 Coder is particularly well-suited for our project's goals of **automati
 [1] Alibaba Cloud, "Qwen 2.5 Coder: Empowering Programming with Large Language Models," 2024  
 [2] [Qwen 2.5 Coder on GitHub](https://github.com/QwenLM/Qwen2.5-Coder)  
 [3] [Qwen 2.5 Coder on HuggingFace](https://huggingface.co/spaces/Qwen/Qwen2.5)
-
+[4] [Qwen2.5 Technical Report](https://arxiv.org/abs/2412.15115)
+[5] [Qwen2.5-Coder Technical Report](https://arxiv.org/abs/2409.12186)
 ---
