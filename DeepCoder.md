@@ -1,4 +1,4 @@
-## Overview
+## Important Facts
 
 - Available with 1.5 or 14 billion parameters
 - MIT License
