@@ -1,6 +1,4 @@
-# Qwen 2.5 Coder
 
----
 
 **Qwen 2.5 Coder** is an open-source large language model developed by Alibaba Cloud, specifically optimized for code generation, understanding, and reasoning tasks. It is released under the permissive **Apache 2.0 license**, enabling free use for both research and commercial purposes.
 
