@@ -3,6 +3,7 @@
 - Available with 1.5 or 14 billion parameters
 - MIT License
 
+---
 
 DeepCoder is a code reasoning model developed through a collaboration between **Agentica** and **Together AI**. It is finetuned from **DeepSeek-R1-Distilled-Qwen-14B** using **distributed reinforcement learning (RL)** methods, and is released as a **preview model** for evaluation and research purposes.
 
