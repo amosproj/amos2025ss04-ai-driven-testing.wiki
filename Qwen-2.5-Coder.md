@@ -54,6 +54,6 @@ It aims to balance **high performance**, **scalability**, and **practical deploy
 
 [1] Alibaba Cloud, "Qwen 2.5 Coder: Empowering Programming with Large Language Models," 2024  
 [2] [Qwen 2.5 Coder on GitHub](https://github.com/QwenLM/Qwen2.5-Coder)  
-[3] [Qwen 2.5 Coder on HuggingFace](https://huggingface.co/Qwen/Qwen2.5-7B-Chat)
+[3] [Qwen 2.5 Coder on HuggingFace](https://huggingface.co/spaces/Qwen/Qwen2.5)
 
 ---
