@@ -1,0 +1,1 @@
+StarCoder is a permissively licensed large language model developed by Hugging Face and ServiceNow under the BigCode initiative. It is designed specifically for code generation, completion, and understanding, and is optimized for open-source, on-premise deployment.
