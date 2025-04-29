@@ -2,7 +2,7 @@
 
 - Available with 1.5 or 14 billion parameters (14 probably too much, 1.5 should run on anything)
 - Trained with focus on coding
-- Results looking not that promising but tbd
+- Results looking not that promising compared to f.e. qwen2.5-coder but its fast
 - MIT License
 
 ---
