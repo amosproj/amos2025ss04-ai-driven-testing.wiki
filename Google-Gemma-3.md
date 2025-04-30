@@ -38,7 +38,14 @@ Gemma 3 is built on a modular architecture, allowing for flexibility and ease of
 
 Gemma 3 is released under the GNU General Public License v3.0 (GPL-3.0) [4], which allows for both personal and commercial use, provided that any distributed modifications are also shared under the same license.
 
+---
+
+## ℹ️ Sources
+
 [1] https://ai.google.dev/gemma/docs/core?hl=de
+
 [2] Team, G., Kamath, A., Ferret, J., Pathak, S., Vieillard, N., Merhej, R., ... & Iqbal, S. (2025). Gemma 3 technical report. arXiv preprint [https://arxiv.org/abs/2503.19786](https://arxiv.org/abs/2503.19786)
+
 [3] https://docs.docker.com/
+
 [4] https://www.gnu.org/licenses/gpl-3.0.en.html
