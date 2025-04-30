@@ -3,7 +3,7 @@
 - Available with 3.8 billion parameters (should run on most laptops?)
 - trained as a general use, so **NOT** specifically for coding
 - MIT License
-- Personal Evaluation tbd
+- Personal Evaluation: Probably not the best model for coding
 
 ---
 Phi-4-mini is a lightweight open model developed as part of the **Phi-4** model family. It is trained on a combination of **synthetic data** and **filtered publicly available websites**, with an emphasis on **high-quality, reasoning-dense** sources.  
