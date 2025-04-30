@@ -20,7 +20,7 @@ Mistral AI [1] is a cutting-edge open-source large language model designed for a
 - **Integration Flexibility**:
   Can be embedded into existing open-source development environments, facilitating seamless integration with current workflows.
 
-- **Adaptability:
+- **Adaptability**:
   Supports fine-tuning and customization, allowing the model to be adapted to specific datasets and tasks, such as generating test code for different software layers and types. [3]
 
 ---
