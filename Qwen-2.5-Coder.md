@@ -77,6 +77,17 @@ Qwen 2.5 Coder is particularly well-suited for our project's goals of **automati
 
 ---
 
+## ▶️ How to use:
+
+**In general:**
+With Ollama, create a client over the terminal and give it a prompt and/or file. 
+
+**In our code:**
+Run "qwen/script.py". Qwen2.5-coders response will be recorded in response.txt, and the generated test will appear in generated_test.py
+We extended the general use to give the client a role in modelfile and hand over the file's location code_to_test.py for which the LLM creates a test.
+
+---
+
 ## 📖 References
 
 [1] Alibaba Cloud, "Qwen 2.5 Coder: Empowering Programming with Large Language Models," 2024  
