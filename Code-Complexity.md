@@ -30,9 +30,9 @@ There exist some counting rules for common code constructs that can help determi
 
 **3. The CCC Measure:**
 
-$S_k:=$ size of k th executable statement in terms of tokens count ( operators + operands + methods/functions + strings ) [Chhillar]
+**$S_k:=$ Size** of k th executable statement in terms of tokens count ( operators + operands + methods/functions + strings ) [Chhillar]
 
-$W_c:=$ weight due to types of control structures
+**$W_c:=$ Type of Control Structures** 
 > $= 0$ for sequential statements,
 
 > $= 1$ for decision making control statements like if.. then .. else,
@@ -40,6 +40,25 @@ $W_c:=$ weight due to types of control structures
 > $= 2$ for decision making control statements like while .. do, for loop, do .. while,
 
 > $= n$ for switch statement with n cases [Chhillar]
+
+**$W_c:=$ Inheritance Level of Statements**
+> $= 0$ for statements inside the outer most level of inheritance i.e inside base class,
+
+> $= 1$ for statements inside the next level of inheritance i.e first derived class,
+
+> $= 2$ for statements inside the next deeper level of inheritance i.e next derived class and so on. [Chhillar]
+
+**$W_{tc}:=$ Try-Catch Blocks** 
+> $+=1$ for every occurrence of `try`
+
+> $+=1$ for every occurrence of `catch` [CCMT]
+
+**$W_{rc}:=$ Recursive Calls**
+> $ for first recursive call
+
+> $+=2$ for each additional recursive call of the same method
+
+
 
 
 
