@@ -4,7 +4,7 @@
 
 2. McCabe’s Cyclomatic Complexity: The complexity of a sequence of steps is equivalent to the cyclomatic complexity of the strongly connected equivalent of its control flow graph. [MCC]
 
-3. Code Complexity Measuring Tool [CCMT]
+3. Code Complexity Measuring Tool: Using Cognitive Code Complexity (CCC), the following metrics are evaluated to calculate the code complexity: size, type of control structures, nesting level of control structures, inheritance level of statements, try-catch blocks, recursive calls, array declarations, compound conditions, and input/output statements. [CCMT]
 
 4. Institute of Electrical and Electronic Engineers: The extent to which comprehension and verification are obstructed by the design or implementation of a system or component. [IEEE]
 
@@ -22,7 +22,7 @@ An alternative to this is measuring the predicates (or decisions) p in the code.
 There exist some counting rules for common code constructs that can help determine `V(G)` if the equations are too difficult to determine.
 [MCC]
 
-3. 
+3. The CCC Measure: 
 
 ---
 
