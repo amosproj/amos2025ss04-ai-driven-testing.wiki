@@ -20,16 +20,30 @@ Stop the time it takes for multiple developers to accurately interpret a snippet
 
 Generate a control flow graph $G$. Each node represents a block of sequential code with a single entry and exit. The edges represent the way the nodes are connected or follow after each other. Add an additional edge from the starting node to the ending node to connect the graph strongly.
 The number of nodes is represented as $n$. The number of edges is defined as $e$. The cyclomatic number $V(G)$ can be determined as follows:
-$V(G) = e-n+1$
+> $V(G) = e-n+1$
+
 An alternative to this is measuring the predicates (or decisions) p in the code. Predicates can consist of more than one condition (e.g. if C1 and C2).
-$V(G) = p + 1$.
+> $V(G) = p + 1$.
+
 There exist some counting rules for common code constructs that can help determine $V(G)$ if the equations are too difficult to determine.
 [MCC]
 
 **3. The CCC Measure:**
 
 $S_k:=$ size of k th executable statement in terms of tokens count ( operators + operands + methods/functions + strings ) [Chhillar]
-$$
+
+$W_c:=$ weight due to types of control structures
+> $= 0$ for sequential statements,
+
+> $= 1$ for decision making control statements like if.. then .. else,
+
+> $= 2$ for decision making control statements like while .. do, for loop, do .. while,
+
+> $= n$ for switch statement with n cases [Chhillar]
+
+
+
+
 
 ---
 
