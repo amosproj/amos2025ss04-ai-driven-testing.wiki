@@ -4,7 +4,7 @@
 
 2. McCabe’s Cyclomatic Complexity: The complexity of a sequence of steps is equivalent to the cyclomatic complexity of the strongly connected equivalent of its control flow graph. [MCC]
 
-
+3. Code Complexity Measuring Tool [CCMT]
 
 
 ---
@@ -27,3 +27,4 @@ There exist some counting rules for common code constructs that can help determi
 
 [Ajami](https://link.springer.com/article/10.1007/S10664-018-9628-3)
 [MCC](https://ieeexplore.ieee.org/abstract/document/10855804)
+[CCMT](https://link.springer.com/chapter/10.1007/978-981-97-3559-4_8)(Page 101 to 112)
