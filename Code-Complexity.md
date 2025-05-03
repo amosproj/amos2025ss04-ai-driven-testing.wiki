@@ -29,6 +29,9 @@ There exist some counting rules for common code constructs that can help determi
 [MCC]
 
 **3. The CCC Measure:**
+```math
+CCC_q = \sum_{k=1}^{m} [S_k \times(W_c+W_n+W_i)_k]+(W_{tc}+W_{rc}+W_{cc}+W_{ad}+W_{io})_k
+```
 
 **$S_k:=$ Size** of k th executable statement in terms of tokens count ( operators + operands + methods/functions + strings ) [Chhillar]
 
@@ -56,13 +59,18 @@ There exist some counting rules for common code constructs that can help determi
 **$W_{rc}:=$ Recursive Calls**
 > $ for first recursive call
 
-> $+=2$ for each additional recursive call of the same method
+> $+=2$ for each additional recursive call of the same method [CCMT]
 
+**$W_{ad}:= W_a \times (\sum S_{ad})$ Array Declarations**
+> $W_a:=$ Weight of array
 
+> $S_{ad}:=$ Size of array dimension [CCMT]
 
+**$W_{cc}:=$  Compound Conditions**
+> for `and` and `or` the equal weight as the control structure they appear in.
 
-
-
+**$W_{io}:=$ Input/Output Statements**
+> $+=1$ for each inut / output statement
 
 ---
 
