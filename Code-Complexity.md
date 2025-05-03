@@ -14,15 +14,16 @@
 
 1. Stop the time it takes for multiple developers to accurately interpret a snippet of code. [Ajami]
 
-2. Generate a control flow graph `G`. Each node represents a block of sequential code with a single entry and exit. The edges represent the way the nodes are connected or follow after each other. Add an additional edge from the starting node to the ending node to connect the graph strongly.
-The number of nodes is represented as `n`. The number of edges is defined as `e`. The cyclomatic number `V(G)` can be determined as follows:
-`V(G) = e-n+1`
+2. Generate a control flow graph $G$. Each node represents a block of sequential code with a single entry and exit. The edges represent the way the nodes are connected or follow after each other. Add an additional edge from the starting node to the ending node to connect the graph strongly.
+The number of nodes is represented as $n$. The number of edges is defined as $e$. The cyclomatic number $V(G)$ can be determined as follows:
+$V(G) = e-n+1$
 An alternative to this is measuring the predicates (or decisions) p in the code. Predicates can consist of more than one condition (e.g. if C1 and C2).
-`V(G) = p + 1`.
-There exist some counting rules for common code constructs that can help determine `V(G)` if the equations are too difficult to determine.
+$V(G) = p + 1$.
+There exist some counting rules for common code constructs that can help determine $V(G)$ if the equations are too difficult to determine.
 [MCC]
 
 3. The CCC Measure: 
+$S_k:=$ size of k th executable statement in terms of tokens count ( operators + operands + methods/functions + strings )
 
 ---
 
@@ -32,3 +33,4 @@ There exist some counting rules for common code constructs that can help determi
 [MCC](https://ieeexplore.ieee.org/abstract/document/10855804)
 [CCMT](https://link.springer.com/chapter/10.1007/978-981-97-3559-4_8)(Page 101 to 112)
 [IEEE](https://www.computer.org/csdl/proceedings-article/isess/1997/00596008/12OmNBrV1Q4)
+[Chhillar](https://www.researchgate.net/profile/Shuchita-Bhasin/publication/267387521_A_New_Weighted_Composite_Complexity_Measure_for_Object-Oriented_Systems/links/5551a5f508ae956a5d25f99c/A-New-Weighted-Composite-Complexity-Measure-for-Object-Oriented-Systems.pdf)
