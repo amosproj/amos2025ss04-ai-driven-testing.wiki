@@ -6,6 +6,7 @@
 
 3. Code Complexity Measuring Tool [CCMT]
 
+4. Institute of Electrical and Electronic Engineers: The extent to which comprehension and verification are obstructed by the design or implementation of a system or component. [IEEE]
 
 ---
 
@@ -21,6 +22,8 @@ An alternative to this is measuring the predicates (or decisions) p in the code.
 There exist some counting rules for common code constructs that can help determine `V(G)` if the equations are too difficult to determine.
 [MCC]
 
+3. 
+
 ---
 
 ## References
@@ -28,3 +31,4 @@ There exist some counting rules for common code constructs that can help determi
 [Ajami](https://link.springer.com/article/10.1007/S10664-018-9628-3)
 [MCC](https://ieeexplore.ieee.org/abstract/document/10855804)
 [CCMT](https://link.springer.com/chapter/10.1007/978-981-97-3559-4_8)(Page 101 to 112)
+[IEEE](https://www.computer.org/csdl/proceedings-article/isess/1997/00596008/12OmNBrV1Q4)
