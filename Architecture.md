@@ -30,7 +30,8 @@ Delivers the final test scripts either as downloadable files or as text within t
 ## 3. Architecture Diagram
 
 <img width="636" alt="Architecture" src="https://github.com/user-attachments/assets/6c8fe426-3bd1-480c-bcfe-386dc994dabe" />
-[Architecture.pdf](https://github.com/user-attachments/files/20033024/Architecture.pdf)
+
+![Architecture](https://github.com/user-attachments/assets/f8843873-d1c0-4176-bf1b-6aba4549fa28)
 
 
 ## 4. Technology Stack
