@@ -4,7 +4,7 @@ This document explains how to use the open-source [**Robot Framework**](https://
 
 ---
 
-## ✅ 1. Installation
+## 1. Installation
 
 Install Robot Framework and additional libraries as needed:
 
@@ -16,7 +16,7 @@ pip install robotframework-requests           # for API tests
 
 ---
 
-## ✅ 2. Project Structure
+## 2. Project Structure
 
 Recommended folder structure for your test files:
 
@@ -31,7 +31,7 @@ resources/
 
 ---
 
-## ✅ 3. Example: Writing a Test Case
+## 3. Example: Writing a Test Case
 
 ### UI Test (Selenium):
 ```robot
@@ -66,7 +66,7 @@ Get User List
 
 ---
 
-## ✅ 4. Test Execution
+## 4. Test Execution
 
 Run tests using the following command:
 
@@ -81,7 +81,7 @@ Generated files:
 
 ---
 
-## ✅ 5. AI Integration
+## 5. AI Integration
 
 The AI (e.g., based on LLMs like Mistral or Ollama) can be configured to automatically create or extend `.robot` files:
 
@@ -93,7 +93,7 @@ The AI (e.g., based on LLMs like Mistral or Ollama) can be configured to automat
 
 ---
 
-## ✅ 6. Test Types & Layers
+## 6. Test Types & Layers
 
 Robot Framework supports various types of tests:
 
@@ -109,7 +109,7 @@ Robot Framework supports various types of tests:
 
 ---
 
-## ✅ Benefits for Your Project
+## Benefits for Your Project
 - Simple text-based format (ideal for automatic generation)
 - Extensible with libraries
 - Good integration into open-source tools
@@ -117,7 +117,7 @@ Robot Framework supports various types of tests:
 
 ---
 
-## ✅ Next Steps
+## Next Steps
 - Define which test types the AI should generate
 - Implement an interface that produces `.robot` files
 - Integrate Robot Framework into your development or CI/CD process
