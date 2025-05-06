@@ -143,7 +143,7 @@ RobotFramework-AI is a plugin library that extends the Robot Framework with AI f
 
 Supports OpenAI and is extensible for others (e.g., Gemini, Copilot).
 
-###[Blog Post on AI with Robot Framework](https://www.eficode.com/blog/ai-with-robot-framework)
+### [AI with Robot Framework](https://www.eficode.com/blog/ai-with-robot-framework)
 
 At RoboCon 2024, David Fogl highlighted how Generative AI can assist Robot Framework by automating test data, generating API scenarios, dynamic XPaths, and even predicting failures. Integration is straightforward, but AI lacks full context understanding and needs careful human oversight.
 
