@@ -1,12 +1,14 @@
 ## 📖 Definition
 
-1. Factors that make Code difficult to understand. This includes length, syntactical elements, data flow patterns, variable names and more. [Ajami]
+1. Factors that make code difficult to understand. This includes length, syntactical elements, data flow patterns, variable names and more. [Ajami]
 
 2. McCabe’s Cyclomatic Complexity: The complexity of a sequence of steps is equivalent to the cyclomatic complexity of the strongly connected equivalent of its control flow graph. [MCC]
 
 3. Code Complexity Measuring Tool: Using Cognitive Code Complexity (CCC), the following metrics are evaluated to calculate the code complexity: size, type of control structures, nesting level of control structures, inheritance level of statements, try-catch blocks, recursive calls, array declarations, compound conditions, and input/output statements. [CCMT]
 
 4. Institute of Electrical and Electronic Engineers: The extent to which comprehension and verification are obstructed by the design or implementation of a system or component. [IEEE]
+
+5. Halstead Software Science: Effort required in implementing or understanding the program. It is directly proportional to difficulty and volume. [Onyango]
 
 ---
 
@@ -33,23 +35,23 @@ There exist some counting rules for common code constructs that can help determi
 CCC_q = \sum_{k=1}^{m} [S_k \times(W_c+W_n+W_i)_k]+(W_{tc}+W_{rc}+W_{cc}+W_{ad}+W_{io})_k
 ```
 
-**$S_k:=$ Size** of k th executable statement in terms of tokens count ( operators + operands + methods/functions + strings ) [Chhillar]
+**$S_k:=$ Size** of the k-th executable statement in terms of token count (operators + operands + methods/functions + strings) [Chhillar]
 
 **$W_c:=$ Type of Control Structures** 
 > $= 0$ for sequential statements,
 
-> $= 1$ for decision making control statements like if.. then .. else,
+> $= 1$ for decision-making control statements like if.. then .. else,
 
 > $= 2$ for decision making control statements like while .. do, for loop, do .. while,
 
 > $= n$ for switch statement with n cases [Chhillar]
 
 **$W_c:=$ Inheritance Level of Statements**
-> $= 0$ for statements inside the outer most level of inheritance i.e inside base class,
+> $= 0$ for statements inside the outermost level of inheritance,i.e inside the base class,
 
-> $= 1$ for statements inside the next level of inheritance i.e first derived class,
+> $= 1$ for statements inside the next level of inheritance, i.e first derived class,
 
-> $= 2$ for statements inside the next deeper level of inheritance i.e next derived class and so on. [Chhillar]
+> $= 2$ for statements inside the next deeper level of inheritance, i.e next derived class and so on. [Chhillar]
 
 **$W_{tc}:=$ Try-Catch Blocks** 
 > $+=1$ for every occurrence of `try`
@@ -70,7 +72,33 @@ CCC_q = \sum_{k=1}^{m} [S_k \times(W_c+W_n+W_i)_k]+(W_{tc}+W_{rc}+W_{cc}+W_{ad}+
 > for `and` and `or` the equal weight as the control structure they appear in.
 
 **$W_{io}:=$ Input/Output Statements**
-> $+=1$ for each inut / output statement
+> $+=1$ for each input / output statement
+
+
+**5. Halstead Software Science:**
+```math
+E = D\cdot V = [\frac{\eta 1}{2}\cdot \frac{N2}{\eta 2}] \cdot [N \;\log_n(\eta)]
+```
+> $\eta1 =$ number of (distinct) unique operators (`{}`, `=`, `==`, `;`, `while()`, `/`, `:`, `if()`, `else`, `return`, `+`, ...)
+
+> $\eta2 =$ number of (distinct) unique operands (`main()`, `int`, `print()`, `function_name`, `variable_name`, `1`, `0`, `',...)
+
+> $N1 =$ total number of operators 
+
+> $N2 =$ total number of operands 
+
+
+**$\eta:=\eta1 + \eta2$ Program Vocabulary**
+> sum of (distinct) unique operands and (distinct) unique operators 
+
+**$N:=N1 + N2$ length of the Program**
+
+**$V:=N \log_n(\eta) = (N1+N2) \log_n(\eta 1+\eta 2)$ Program Volume**
+
+**$D:=\frac{\eta 1}{2}\cdot \frac{N2}{\eta 2}$ Difficulty**
+> number of unique operators and total usage of operands
+
+**$E:= D\cdot V$ Effort** [Onyango]
 
 ---
 
@@ -81,3 +109,4 @@ CCC_q = \sum_{k=1}^{m} [S_k \times(W_c+W_n+W_i)_k]+(W_{tc}+W_{rc}+W_{cc}+W_{ad}+
 [CCMT](https://link.springer.com/chapter/10.1007/978-981-97-3559-4_8)(Page 101 to 112)
 [IEEE](https://www.computer.org/csdl/proceedings-article/isess/1997/00596008/12OmNBrV1Q4)
 [Chhillar](https://www.researchgate.net/profile/Shuchita-Bhasin/publication/267387521_A_New_Weighted_Composite_Complexity_Measure_for_Object-Oriented_Systems/links/5551a5f508ae956a5d25f99c/A-New-Weighted-Composite-Complexity-Measure-for-Object-Oriented-Systems.pdf)
+[Onyango](https://repository.mut.ac.ke/xmlui/handle/123456789/6419)
