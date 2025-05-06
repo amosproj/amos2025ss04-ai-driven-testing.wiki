@@ -6,10 +6,11 @@
 
 3. Code Complexity Measuring Tool: Using Cognitive Code Complexity (CCC), the following metrics are evaluated to calculate the code complexity: size, type of control structures, nesting level of control structures, inheritance level of statements, try-catch blocks, recursive calls, array declarations, compound conditions, and input/output statements. [CCMT]
 
-4. Institute of Electrical and Electronic Engineers: The extent to which comprehension and verification are obstructed by the design or implementation of a system or component. [IEEE]
+4. Institute of Electrical and Electronic Engineers: The extent to which the design or implementation of a system or component obstructs comprehension and verification. [IEEE]
 
 5. Halstead Software Science: Effort required in implementing or understanding the program. It is directly proportional to difficulty and volume. [Onyango]
 
+- Many more definitions exist, but these are the most applicable.
 ---
 
 ## 📊 How to measure
@@ -19,6 +20,9 @@
 Stop the time it takes for multiple developers to accurately interpret a snippet of code. [Ajami]
 
 **2. McCabe’s Cyclomatic Complexity:**
+
+<img src="https://github.com/user-attachments/assets/aeff7796-d6f4-46cd-ac78-1ec34f5a9efb" width="250" height="200"> [MCC]
+
 
 Generate a control flow graph $G$. Each node represents a block of sequential code with a single entry and exit. The edges represent the way the nodes are connected or follow after each other. Add an additional edge from the starting node to the ending node to connect the graph strongly.
 The number of nodes is represented as $n$. The number of edges is defined as $e$. The cyclomatic number $V(G)$ can be determined as follows:
@@ -72,7 +76,7 @@ CCC_q = \sum_{k=1}^{m} [S_k \times(W_c+W_n+W_i)_k]+(W_{tc}+W_{rc}+W_{cc}+W_{ad}+
 > for `and` and `or` the equal weight as the control structure they appear in.
 
 **$W_{io}:=$ Input/Output Statements**
-> $+=1$ for each input / output statement
+> $+=1$ for each input/output statement
 
 
 **5. Halstead Software Science:**
@@ -101,6 +105,8 @@ E = D\cdot V = [\frac{\eta 1}{2}\cdot \frac{N2}{\eta 2}] \cdot [N \;\log_n(\eta)
 **$E:= D\cdot V$ Effort** [Onyango]
 
 ---
+Some automated measuring Tools exist, like the Complexity Measurement Tool (CMT) and Code Metrics (CM), but these are not applicable for all programming languages.[Ogunrinde]
+---
 
 ## References
 
@@ -110,3 +116,4 @@ E = D\cdot V = [\frac{\eta 1}{2}\cdot \frac{N2}{\eta 2}] \cdot [N \;\log_n(\eta)
 [IEEE](https://www.computer.org/csdl/proceedings-article/isess/1997/00596008/12OmNBrV1Q4)
 [Chhillar](https://www.researchgate.net/profile/Shuchita-Bhasin/publication/267387521_A_New_Weighted_Composite_Complexity_Measure_for_Object-Oriented_Systems/links/5551a5f508ae956a5d25f99c/A-New-Weighted-Composite-Complexity-Measure-for-Object-Oriented-Systems.pdf)
 [Onyango](https://repository.mut.ac.ke/xmlui/handle/123456789/6419)
+[Ogunrinde](https://www.researchgate.net/profile/Akin-Solo/publication/346789931_Performance_Evaluation_of_a_Code_Complexity_Measurement_Tool_An_Empirical_Approach/links/5fd0d3bd299bf188d4049a1b/Performance-Evaluation-of-a-Code-Complexity-Measurement-Tool-An-Empirical-Approach.pdf)(Page 55-64)
