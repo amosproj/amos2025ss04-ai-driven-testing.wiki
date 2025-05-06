@@ -1,2 +1,37 @@
 Welcome to the amos2025ss04-ai-driven-testing wiki!
-This is a pure demo page, it will be updated in this sprint
+
+## Wiki Pages
+
+### Architecture
+- [Architecture](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Architecture)  
+  Overview of the system architecture and component interactions.
+
+### Metrics
+- [Code Complexity](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Code-Complexity)  
+  Description of the code complexity metrics that will be used for evaluation.
+
+### Language Models Considered
+A list of all language models evaluated for use in the project.
+
+- [DeepCoder](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/DeepCoder)  
+- [DeepSeek-Coder V1](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/DeepSeek%E2%80%90Coder-V1)  
+- [Google Gemma 3](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Google-Gemma-3)  
+- [Mistral AI](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Mistral-AI)  
+- [Phi-4 Mini](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Phi4%E2%80%90Mini)  
+- [Qwen 2.5 Coder](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Qwen-2.5-Coder)  
+- [StarCoder](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/StarCoder)  
+
+### General LLM Information
+
+- [LLM Research](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/LLM-Research)  
+  Background research and documentation on large language models.
+
+- [LLMs Incompatible With Our Project](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/LLMs-incompatibility-with-our-project)  
+  Overview of models that were evaluated but deemed unsuitable.
+
+### Integration Considerations
+
+- [Robot Framework](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Robot-Framework)  
+  Information about potential integration with the Robot Framework.
+
+The wiki is actively maintained. Additional content may be added as the project evolves.
