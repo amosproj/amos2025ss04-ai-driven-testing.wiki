@@ -6,7 +6,7 @@
 3. ```git push origin --tags```
 4. Go to: https://github.com/amosproj/amos2025ss04-ai-driven-testing/releases
 5. Draft a new release
-6. Choose a tag: **sprint-XX-release-canidate**
+6. Choose a tag: **sprint-XX-release-candidate**
 7. Generate release notes
 8. **Set as a pre-release**
 9. Publish release
