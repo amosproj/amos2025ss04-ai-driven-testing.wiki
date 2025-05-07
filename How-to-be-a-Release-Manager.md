@@ -1,6 +1,7 @@
 **Create a release canidate:**
 
-1. ```git checkout main```
+0. ```git checkout main```
+1. ```git pull origin main```
 2. ```git tag sprint-XX-release-candidate```
 3. ```git push origin --tags```
 4. Go to: https://github.com/amosproj/amos2025ss04-ai-driven-testing/releases
@@ -12,7 +13,8 @@
 
 **Create a release:**
 
-1. ```git checkout main```
+0. ```git checkout main```
+1. ```git pull origin main```
 2. ```git tag sprint-03-release```
 3. ```git push origin --tags```
 4. Go to: https://github.com/amosproj/amos2025ss04-ai-driven-testing/releases
