@@ -23,3 +23,7 @@
 7. Generate release notes
 8. **Set as the latest release**
 9. Publish release
+
+**Alternative:**
+You can also create a tag in github.
+![grafik](https://github.com/user-attachments/assets/f6e6034a-c8f2-4e2f-8d5c-ec55ee1dfe20)
