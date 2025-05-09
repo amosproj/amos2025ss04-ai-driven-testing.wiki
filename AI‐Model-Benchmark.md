@@ -17,6 +17,9 @@ LLM benchmarks consist of different Tests that evaluate a model. For this some s
 - few-shot = 5
 - The average of all subjects is taken as the final score
 
+**[ARC](https://arxiv.org/pdf/1803.05457)**
+- 7787 natural science questions for use on standardized tests
+
 ---
 
 # Problems:
