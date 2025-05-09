@@ -1,3 +1,12 @@
+#Basic understanding
+LLM benchmarks consist of different Tests that evaluate a model. For this some sample data is given with some parameters on how the test is to be run and the scoring can be determined by different measures such as accuracy (choosing correctly from a given set), recall (remembering past information) perplexity (How well model predicts) and more. The score is given in range 0-100.
+
+---
+# Multiple choice evaluations
+
+# Examples of multiple choice 
+---
+
 # Problems:
 **Bias**
 - query bias - not comprehensive or appropriately distributed
