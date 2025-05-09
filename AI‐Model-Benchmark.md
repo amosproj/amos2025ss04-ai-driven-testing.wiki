@@ -22,4 +22,6 @@
 
 [White](https://arxiv.org/abs/2406.19314) - LLM using previous Tests in training-Data
 
-[Ni](https://arxiv.org/abs/2406.06565) - Good overview of current landscape
+[Ni](https://arxiv.org/abs/2406.06565)
+
+[Lucek](https://m.youtube.com/watch?v=1JaL5eVqFq0) - Good overview and instructions how to run the different evaluations
