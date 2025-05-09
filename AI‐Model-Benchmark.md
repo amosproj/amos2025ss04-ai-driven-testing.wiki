@@ -1,10 +1,22 @@
-#Basic understanding
+# Basic understanding
+
 LLM benchmarks consist of different Tests that evaluate a model. For this some sample data is given with some parameters on how the test is to be run and the scoring can be determined by different measures such as accuracy (choosing correctly from a given set), recall (remembering past information) perplexity (How well model predicts) and more. The score is given in range 0-100.
 
 ---
 # Multiple choice evaluations
+- A common parameter in this area is "shot". This refers to providing an amount of question-answer sets as additional context for the actual questin.0-shot and few-shot with a number are commonly seen.
 
 # Examples of multiple choice 
+
+**[MMLU](https://m.youtube.com/watch?v=1JaL5eVqFq0)**
+- Tests multitask accuracy in Humanities, Social Sciences,STEM and other subjects. 
+- Questions from collage admissions, exam practice questions, University reader questions and others
+- Questions fall in diffarent kathegories: "Elementry", "High School", "Collage" and "Professional"
+- human accuracy is around "33" for unspecialised and expert level accuracy is "89.8" 
+- 15908  questions - 100 questions for each subject
+- few-shot = 5
+- The average of all subjects is taken as the final score
+
 ---
 
 # Problems:
