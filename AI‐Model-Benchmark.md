@@ -9,16 +9,24 @@ LLM benchmarks consist of different Tests that evaluate a model. For this some s
 # Examples of multiple choice 
 
 **[MMLU](https://m.youtube.com/watch?v=1JaL5eVqFq0)**
-- Tests multitask accuracy in Humanities, Social Sciences,STEM and other subjects. 
+- Tests multitask accuracy in Humanities, Social Sciences, STEM and other subjects. 
 - Questions from collage admissions, exam practice questions, University reader questions and others
-- Questions fall in diffarent kathegories: "Elementry", "High School", "Collage" and "Professional"
+- Questions fall in different categories: "Elementary", "High School", "Collage" and "Professional"
 - human accuracy is around "33" for unspecialised and expert level accuracy is "89.8" 
 - 15908  questions - 100 questions for each subject
 - few-shot = 5
 - The average of all subjects is taken as the final score
 
 **[ARC](https://arxiv.org/pdf/1803.05457)**
-- 7787 natural science questions for use on standardized tests
+- 7787 natural science questions for use on standardized tests, non-diagram, multiple choice
+- 2590 hard questions (that fail for retrieval and co-occurrence methods), 5197 easy
+- levels from 3dr grade to 9th grade, filtered from US templates
+- reasoning types: analogy, spatial, explanation, counterfactual, algebraic, comparison, logic, linguistic
+
+
+---
+# Usage
+
 
 ---
 
