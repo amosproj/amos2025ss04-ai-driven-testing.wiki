@@ -6,9 +6,9 @@ LLM benchmarks consist of different Tests that evaluate a model. For this some s
 # Multiple choice evaluations
 - A common parameter in this area is "shot". This refers to providing an amount of question-answer sets as additional context for the actual questin.0-shot and few-shot with a number are commonly seen.
 
-# Examples of multiple choice 
+# Multiple choice Datasets
 
-**[MMLU](https://m.youtube.com/watch?v=1JaL5eVqFq0)**
+**[MMLU dataset](https://arxiv.org/abs/2009.03300)**
 - Tests multitask accuracy in Humanities, Social Sciences, STEM and other subjects. 
 - Questions from collage admissions, exam practice questions, University reader questions and others
 - Questions fall in different categories: "Elementary", "High School", "Collage" and "Professional"
@@ -17,20 +17,32 @@ LLM benchmarks consist of different Tests that evaluate a model. For this some s
 - few-shot = 5
 - The average of all subjects is taken as the final score
 
-**[ARC](https://arxiv.org/pdf/1803.05457)**
+**[ARC dataset](https://arxiv.org/pdf/1803.05457)**
 - 7787 natural science questions for use on standardized tests, non-diagram, multiple choice
 - 2590 hard questions (that fail for retrieval and co-occurrence methods), 5197 easy
 - levels from 3dr grade to 9th grade, filtered from US templates
 - reasoning types: analogy, spatial, explanation, counterfactual, algebraic, comparison, logic, linguistic
 
-
 ---
 # Usage
+[Eleuther AI LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness)
+- Download library and use via command-line
+- More info on [arguments](https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/interface.md)
+- Example:
+`lm_eval --model hf --model_args pretrained=_huggingface path or local path_, dtype="float16" --tasks winograde, lambda_openai, arc_easy --batch_size 16 ...`
+- many specifications can be set like where to find the model, that tasks i.e. evaluations to run, how to configure the test and many more.
+- evaluations can be run in parallel, and many more configurations are possible.
+
 
 
 ---
 
 # Problems:
+**Inconsistent Testing prerequisites**
+- Different implementations on how the questions from a Dataset are presented may yield different results and scores.
+> Is a topic line included? Are keywords like "Question" and  "Choices" used?
+- TODO: rest of this article: [Fourrier]
+
 **Bias**
 - query bias - not comprehensive or appropriately distributed
 - grading bias
@@ -49,11 +61,14 @@ LLM benchmarks consist of different Tests that evaluate a model. For this some s
 - not publicly accessable[Ni]
 
 ---
-**Useful references:**
+#Useful references
+
 [Edirisinghe](https://ieeexplore.ieee.org/abstract/document/10844968) - quality of AI-Generated tests
 
 [White](https://arxiv.org/abs/2406.19314) - LLM using previous Tests in training-Data
 
 [Ni](https://arxiv.org/abs/2406.06565)
 
-[Lucek](https://m.youtube.com/watch?v=1JaL5eVqFq0) - Good overview and instructions how to run the different evaluations
+[Lucek](https://m.youtube.com/watch?v=1JaL5eVqFq0) - Good overview video and instructions how to run the different evaluations
+
+[Fourrier](https://huggingface.co/blog/open-llm-leaderboard-mmlu)
