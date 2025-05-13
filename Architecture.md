@@ -29,7 +29,7 @@ Delivers the final test scripts either as downloadable files or as text within t
 
 ## 3. Architecture Diagram
 
-![Architecture](https://github.com/user-attachments/assets/f8843873-d1c0-4176-bf1b-6aba4549fa28)
+![architecture1 drawio](https://github.com/user-attachments/assets/d1969861-e340-423e-908b-f1a7afaf8b24)
 
 
 ## 4. Technology Stack
