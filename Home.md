@@ -41,4 +41,9 @@ A list of all language models evaluated for use in the project.
 - [Robot Framework](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Robot-Framework)  
   Information about potential integration with the Robot Framework.
 
+### Project Contribution Infos
+
+- [How to be an AMOS Release Manager](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-be-a-Release-Manager)
+  How to do the weekly release
+
 The wiki is actively maintained. Additional content may be added as the project evolves.
