@@ -36,6 +36,9 @@ A list of all language models evaluated for use in the project.
 - [LLMs Incompatible With Our Project](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/LLMs-incompatibility-with-our-project)  
   Overview of models that were evaluated but deemed unsuitable.
 
+- [AI-Model Benchmarks](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/AI%E2%80%90Model-Benchmark)  
+  Standard Benchmarks used to evaluate LLMs
+
 ### Integration Considerations
 
 - [Robot Framework](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Robot-Framework)  
