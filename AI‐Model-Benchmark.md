@@ -23,8 +23,8 @@ LLM benchmarks consist of different Tests that evaluate a model. For this some s
 - levels from 3dr grade to 9th grade, filtered from US templates
 - reasoning types: analogy, spatial, explanation, counterfactual, algebraic, comparison, logic, linguistic
 
----
 # Usage
+
 [Eleuther AI LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness)
 - Download library and use via command-line
 - More info on [arguments](https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/interface.md)
@@ -58,10 +58,6 @@ LLM benchmarks consist of different Tests that evaluate a model. For this some s
 - less noise, because large samples -> little grading bias
 - expensive, slow, irreproducible
 - not publicly accessable[Ni]
-
----
-# Other
-[]
 
 ---
 #Useful references
