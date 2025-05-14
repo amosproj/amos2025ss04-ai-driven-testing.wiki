@@ -1,6 +1,7 @@
 # Basic understanding
 
 LLM benchmarks consist of different Tests that evaluate a model. For this some sample data is given with some parameters on how the test is to be run and the scoring can be determined by different measures such as accuracy (choosing correctly from a given set), recall (remembering past information) perplexity (How well model predicts) and more. The score is given in range 0-100.
+
 ---
 # Multiple choice evaluations
 - A common parameter in this area is "shot". This refers to providing an amount of question-answer sets as additional context for the actual question. 0-shot and few-shot with a number are commonly seen.
@@ -52,6 +53,15 @@ Bouth use n-gram co-occurrence statistics to evaluate how wel a sample matches a
 - We can use similar formulas to evaluate how close the generated test-code comes to our own example
 
 ---
+# Other evaluations
+
+**SonarCube or SonarCloud**
+- Collecting code metrics with platforms
+- Using LeetCode (Or tother code-training platforms) to generate testcases for their examples and seeing how many passed
+- Evaluating Complexity, in terms of Number of Methods, Cyclomatic Complexity and Cognitive complexity
+- How many Bugs can be detected, how many vulnerabilities can be detected
+[Tosi]
+---
 
 # Problems:
 **Bias**
@@ -84,5 +94,7 @@ Bouth use n-gram co-occurrence statistics to evaluate how wel a sample matches a
 
 [Fourrier](https://huggingface.co/blog/open-llm-leaderboard-mmlu)
 
-[Clement] (https://clementbm.github.io/theory/2021/12/23/rouge-bleu-scores.html)
+[Clement](https://clementbm.github.io/theory/2021/12/23/rouge-bleu-scores.html)
+
+[Tosi](https://www.mdpi.com/1999-5903/16/6/188)
 
