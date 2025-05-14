@@ -1,7 +1,6 @@
 # Basic understanding
 
 LLM benchmarks consist of different Tests that evaluate a model. For this some sample data is given with some parameters on how the test is to be run and the scoring can be determined by different measures such as accuracy (choosing correctly from a given set), recall (remembering past information) perplexity (How well model predicts) and more. The score is given in range 0-100.
-
 ---
 # Multiple choice evaluations
 - A common parameter in this area is "shot". This refers to providing an amount of question-answer sets as additional context for the actual question. 0-shot and few-shot with a number are commonly seen.
@@ -39,6 +38,18 @@ LLM benchmarks consist of different Tests that evaluate a model. For this some s
 - In few-shot cases, the order of the kontext examples might differ, resulting in different preferences for answering
 - If the evaluation is done in terms of "most probable out of A,B,C,D" or if the probabilities for the correct answer, concerning all answers is taken, the evaluation may also differ. [Fourrier]
 
+---
+[BLEU and ROUGE](https://clementbm.github.io/theory/2021/12/23/rouge-bleu-scores.html)
+Bouth use n-gram co-occurrence statistics to evaluate how wel a sample matches a reference.
+
+**Bilingual Evaluation Understudy (BLEU)**
+- Automatically evaluate mashine translation, by comparing how well the words match a human translation 
+
+**ROUGE**
+- measure how wella text is summarised 
+
+**Relevance for us**
+- We can use similar formulas to evaluate how close the generated test-code comes to our own example
 
 ---
 
