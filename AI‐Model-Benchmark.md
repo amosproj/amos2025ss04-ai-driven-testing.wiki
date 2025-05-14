@@ -4,7 +4,7 @@ LLM benchmarks consist of different Tests that evaluate a model. For this some s
 
 ---
 # Multiple choice evaluations
-- A common parameter in this area is "shot". This refers to providing an amount of question-answer sets as additional context for the actual questin.0-shot and few-shot with a number are commonly seen.
+- A common parameter in this area is "shot". This refers to providing an amount of question-answer sets as additional context for the actual question. 0-shot and few-shot with a number are commonly seen.
 
 # Multiple choice Datasets
 
@@ -33,15 +33,14 @@ LLM benchmarks consist of different Tests that evaluate a model. For this some s
 - many specifications can be set like where to find the model, that tasks i.e. evaluations to run, how to configure the test and many more.
 - evaluations can be run in parallel, and many more configurations are possible.
 
-
-
 ---
 
 # Problems:
 **Inconsistent Testing prerequisites**
 - Different implementations on how the questions from a Dataset are presented may yield different results and scores.
 > Is a topic line included? Are keywords like "Question" and  "Choices" used?
-- TODO: rest of this article: [Fourrier]
+- In few-shot cases, the order of the kontext examples might differ, resulting in different preferences for answering
+- If the evaluation is done in terms of "most probable out of A,B,C,D" or if the probabilities for the correct answer, concerning all answers is taken, the evaluation may also differ. [Fourrier]
 
 **Bias**
 - query bias - not comprehensive or appropriately distributed
@@ -59,6 +58,10 @@ LLM benchmarks consist of different Tests that evaluate a model. For this some s
 - less noise, because large samples -> little grading bias
 - expensive, slow, irreproducible
 - not publicly accessable[Ni]
+
+---
+# Other
+[]
 
 ---
 #Useful references
