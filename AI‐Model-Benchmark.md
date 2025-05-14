@@ -39,8 +39,8 @@ LLM benchmarks consist of different Tests that evaluate a model. For this some s
 - If the evaluation is done in terms of "most probable out of A,B,C,D" or if the probabilities for the correct answer, concerning all answers is taken, the evaluation may also differ. [Fourrier]
 
 ---
-[BLEU and ROUGE](https://clementbm.github.io/theory/2021/12/23/rouge-bleu-scores.html)
-Bouth use n-gram co-occurrence statistics to evaluate how wel a sample matches a reference.
+# BLEU and ROUGE
+Bouth use n-gram co-occurrence statistics to evaluate how wel a sample matches a reference.[Clement]
 
 **Bilingual Evaluation Understudy (BLEU)**
 - Automatically evaluate mashine translation, by comparing how well the words match a human translation 
@@ -83,3 +83,6 @@ Bouth use n-gram co-occurrence statistics to evaluate how wel a sample matches a
 [Lucek](https://m.youtube.com/watch?v=1JaL5eVqFq0) - Good overview video and instructions how to run the different evaluations
 
 [Fourrier](https://huggingface.co/blog/open-llm-leaderboard-mmlu)
+
+[Clement] (https://clementbm.github.io/theory/2021/12/23/rouge-bleu-scores.html)
+
