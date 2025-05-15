@@ -9,6 +9,9 @@
 6. Set **Set as a pre-release**
 7. Unset **Set as the latest release**
 8. Publish release
+
+## Create the Pull Request from Dev to Main
+
 9. Go to: https://github.com/amosproj/amos2025ss04-ai-driven-testing/compare
 10. Set **main** as base and **development** as compare
 11. Create pull request named prepare sprint-XX-release or something
