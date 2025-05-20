@@ -63,9 +63,9 @@
 
 - Example usage:  
   [https://github.com/ollama/ollama-python/tree/main/examples](https://github.com/ollama/ollama-python/tree/main/examples)
-- Official Ollama README:
+- Official Ollama README:\
   [https://github.com/ollama/ollama/blob/main/README.md](https://github.com/ollama/ollama/blob/main/README.md)
-- Official Ollama Docs:
+- Official Ollama Docs:\
   [https://github.com/ollama/ollama/blob/main/docs/README.md](https://github.com/ollama/ollama/blob/main/docs/README.md)
 
 ---
