@@ -12,7 +12,7 @@ Welcome to the amos2025ss04-ai-driven-testing wiki!
 - [Docker Runner](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Docker-Runner)  
   A Utility enabling docker containers to run sequentially on python
 
-- [Ollama Setup Information](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Possible-Ways-to-run-Ollama)
+- [Ollama Setup Information](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Possible-Ways-to-run-Ollama)\
   Possible ways to use Ollama to run LLMs
 
 
