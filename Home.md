@@ -57,8 +57,7 @@ Using the Command-Line Interface (main.py)
 
 ### Developer Guide
 
-(more detailed code design aspects.)  
-Sub-sections:  
+#### Sub-sections:  
 Backend Core Components Detailed Design:  
 LLMManager (llm_manager.py)  
 Execution Flow (execution.py)  
@@ -66,15 +65,9 @@ API Design (api.py)
 CLI Design (cli.py)  
 Model Configuration (allowed_models.json, model_manager.py): How models are defined and loaded.  
 
-Module System Internals:  
+#### Module System Internals:  
 ModuleBase (modules/base.py): The abstract base class contract.
 Module Manager (module_manager.py): Module loading (dynamic import, naming conventions), application logic.
-
-Guide on How to Create a New Module:
-(Steps involved.
-Using example_logger.py as the primary code example.
-Referencing metrics_collector.py for a more complex example.
-Re-emphasize the prompt_data/response_data dictionary contracts.)
 
 ### Integration Considerations
 
