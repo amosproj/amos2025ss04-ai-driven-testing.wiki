@@ -45,6 +45,16 @@ A list of all language models evaluated for use in the project.
 - [Docker Performance](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Docker-Performance)\
   Performance of different docker configurations when running LLMs
 
+### User Guide
+
+Introduction to the project's purpose from a user's perspective.
+Requirements: (Docker, Python/Conda).
+Setup Instructions:
+- Cloning the repository.
+- Setting up the Conda environment.
+- Ensuring Docker is running.
+Using the Command-Line Interface (main.py)
+
 ### Integration Considerations
 
 - [Robot Framework](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Robot-Framework)  
