@@ -1,5 +1,9 @@
 Welcome to the amos2025ss04-ai-driven-testing wiki!
 
+## User/Developer Guide
+
+[User and Developer Guide](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/User-Developer-Guide)\
+
 ## Wiki Pages
 
 ### Architecture
