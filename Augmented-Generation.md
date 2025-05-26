@@ -5,7 +5,7 @@ Augmented generation is the setting in which trained model gets an update to its
 I chose Retrieval Augmented Generation (RAG) for the following reasons:
 1. RAG allows us to access the specific files we want to create tests for, instead of the whole project as context. This enables us to stay within all necessary character limits for queries.
 2. The database can be modified easily, which is necessary for creating tests for continually changing code in development.
-3. The system is modular and can be easily adjusted.
+3. The sources used are provided by the retriever, which enables developers to better understand the generated response.
 
 # RAG works like this:
 ### Fill database:
@@ -25,5 +25,15 @@ I chose Retrieval Augmented Generation (RAG) for the following reasons:
 * The LLM takes this input and processes it. The internal state (Key Value Cache (KV-cache)) of the model after processing is captured and stored.
 * A user can submit a query in addition to the KV-cache. No extra reprocessing needs to occur for the KV-cache.
 
+### Fine tuning:
+* Retrain model on specific data.
+* This has high computational cost and dose not allow for dynamic changes.
+
+
 ---
+[Medium](https://priyanshuthetechintel.medium.com/rag-vs-cag-vs-fine-tuning-a-deep-dive-into-faster-smarter-knowledge-integration-f661002ac781) - This site goes into datail and explains the different approaches very nicely.
 [IBM] (https://www.youtube.com/watch?v=HdafI0t3sEY)
+[IBM2] (https://www.youtube.com/watch?v=00Q0G84kq3M)
+[pixegami] (https://www.youtube.com/watch?v=2TJxpyO3ei4)
+[Agentforce] (https://www.salesforce.com/eu/agentforce/what-is-rag/?d=701ed000000wZq4AAE&nc=701ed000000x22PAAQ&utm_content=701ed000000wZq4AAE&utm_source=google&utm_medium=paid_search&utm_campaign=21860714809&utm_adgroup=177401895771&utm_term=retrieval%20augmented%20generation&utm_matchtype=e&gclsrc=aw.ds&gad_source=1&gad_campaignid=21860714809&gclid=Cj0KCQjwotDBBhCQARIsAG5pinNYfZVoSXZBwGfch_mXzVyOICKdru7orCWDIKZNvk0aS1SUSW9aFMQaAqFEEALw_wcB)
+[Janssen] (https://dev.to/stephanj/the-power-of-full-project-context-using-llms-463c)
