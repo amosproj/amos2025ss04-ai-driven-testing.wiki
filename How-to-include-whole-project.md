@@ -14,6 +14,6 @@ I chose Retrieval Augmented Generation (RAG) for the following reasons:
 * If the database is not deleted, it is possible to add features like update the data when changes are made to the original files. It is also possible to not compare whether certain files already exist in a database and only add the "new" ones. These features are not jet present in the proof of concept.
 
 ### Prompt:
-Each user prompt is also sent to a RAG retriever. 
-This RAG retriever takes the prompt and sends it to the same embedding model, which performs a similarity search and returns the most relevant chunks that are likely to have the information necessary for the user's prompt. It is very important, that the same embedding model is used, otherwise the wrong chunks may be sent back as context.
-The information from these chunks can now be put into the context window of the LLM. 
+* Each user prompt is also sent to a RAG retriever. 
+* This RAG retriever takes the prompt and sends it to the same embedding model, which performs a similarity search and returns the most relevant chunks that are likely to have the information necessary for the user's prompt. It is very important, that the same embedding model is used, otherwise the wrong chunks may be sent back as context.
+* The information from these chunks can now be put into the context window of the LLM. 
