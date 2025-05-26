@@ -15,6 +15,9 @@ Welcome to the amos2025ss04-ai-driven-testing wiki!
 - [Ollama Setup Information](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Possible-Ways-to-run-Ollama)\
   Possible ways to use Ollama to run LLMs
 
+- [Web Interface](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-start-the-Webinterface-for-dummies:)\
+  Tutorial on how to start it
+
 
 ### Metrics
 - [Code Complexity](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Code-Complexity)  
