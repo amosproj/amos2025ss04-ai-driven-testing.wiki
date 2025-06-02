@@ -39,8 +39,13 @@ Break down the technologies used by each layer of the system.
 
 | Layer           | Technology                |
 |------------------|---------------------------|
-| Frontend         | TBD |
-| Backend          | TBD     |
+| Frontend         | cd frontend |
+|                  | npm install |
+|                  | npm start |
+| Backend          | conda env create -f backend/environment.yml |
+|                  | conda activate backend |
+|                  | docker run ollama/ollama pull mistral|
+|python backend/main.py     |
 | Database         | TBD  |
 | Media Processing | TBD         |
 | Messaging        | TBD                 |
