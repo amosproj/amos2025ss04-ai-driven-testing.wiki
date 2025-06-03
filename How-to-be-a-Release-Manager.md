@@ -1,7 +1,8 @@
 ## Create a release candidate:
+First make sure that the status is working. 
 
 1. Go to: https://github.com/amosproj/amos2025ss04-ai-driven-testing/releases
-2. Draft a new release
+2. Draft a new release 
 3. Make sure target is **development**
 4. Choose a tag &rarr; Create new tag: **sprint-XX-release-candidate**\
 ![grafik](https://github.com/user-attachments/assets/5b021eba-37ea-4590-a344-61e26ab023bb)
