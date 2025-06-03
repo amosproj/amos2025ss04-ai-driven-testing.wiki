@@ -27,7 +27,7 @@ Before you begin, ensure you have the necessary prerequisites and understand the
 *   **Backend Installation & Setup**: Step-by-step instructions to get the backend running locally using Conda or Python venv, including critical environment variable configuration for LLM API keys.
     *   [Go to Backend Installation and Setup Guide](./Backend-Installation-and-Setup)
 *   **Ollama Setup**: If you plan to use local models via Ollama.
-    *   [Ollama Setup Information](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Possible-Ways-to-run-Ollama)) 
+    *   [Ollama Setup Information](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Possible-Ways-to-run-Ollama) 
 
 ### 3. Using the Application
 
