@@ -1,9 +1,3 @@
-
----
-
-## Content for `./Model-Configuration-Design`
-
-```markdown
 # Model Configuration Design
 
 This document describes how Large Language Models (LLMs) are defined, configured, and managed within the backend system, primarily focusing on the `allowed_models.json` file and the logic that loads and uses it (potentially in `model_manager.py` or integrated within `main.py`/`api.py`).
