@@ -1,7 +1,17 @@
 ### User Guide
 
 Introduction to the project's purpose from a user's perspective.
-Requirements: (Docker, Python/Conda).
+
+Prerequisites:
+Python 3.12 
+Conda 
+Pip 
+Docker
+LLM API Keys or a running Ollama instance.
+
+
+Backend Installation and Setup
+
 Setup Instructions:
 - Cloning the repository.
 - Setting up the Conda environment.
