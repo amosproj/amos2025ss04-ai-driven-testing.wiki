@@ -17,7 +17,9 @@ I chose Retrieval Augmented Generation (RAG) for the following reasons:
 ### Prompt:
 * Each user prompt is also sent to a RAG retriever. 
 * This RAG retriever takes the prompt and sends it to the same embedding model, which performs a similarity search and returns the most relevant chunks that are likely to have the information necessary for the user's prompt. It is very important, that the same embedding model is used, otherwise the wrong chunks may be sent back as context.
-* The information from these chunks can now be put into the context window of the LLM. 
+* The information from these chunks can now be put into the context window of the LLM
+
+![RAG explanation](https://github.com/user-attachments/assets/5578123b-ae9e-47a6-801e-d4d15cda8000)
 
 # Alternatives:
 ### CAG: 
