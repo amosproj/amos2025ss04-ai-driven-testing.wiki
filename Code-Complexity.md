@@ -31,6 +31,42 @@ The number of nodes is represented as $n$. The number of edges is defined as $e$
 An alternative to this is measuring the predicates (or decisions) p in the code. Predicates can consist of more than one condition (e.g. if C1 and C2).
 > $V(G) = p + 1$.
 
+The established norm for calculation the cyclomatic complexity in software is based on this concept, but slightly different in its execution.
+A node $n$ is an individual command or line of code that dose not contain a decision. An edge $e$ is the connection between nodes. The amount of connected components $p$ can be understood of the number of routes to the end of a control-flow-graph or as the amount of isolated sections in a graph.
+> Basic cyclomatic complexity: $V(G) = e-n+2p$
+
+> Counting decision points: $V(G) = p + 1$
+
+> Summing up predicate nodes: $V(G) = p + 1$
+
+Specifics of decision points:
+* every `if` and `else if` is a decision point. The `else` is not a decision point.
+* a loop setup `while` or `for` is a decision point. They can be interpreted as `if -> continue loop` and `else -> exit loop`
+* nested `if` statements count as individual decision points
+[Marilyn]
+
+example:
+> `if(A and B): do something`
+
+> `else: do something different`
+
+> would result in $V(G)=2$, since $p=1$
+
+> but 
+
+> `if(A):`
+
+>    `if(B):do something`
+
+>    `else: do nothing`
+
+> `else: do something different`
+
+> would result in $V(G)=3$, since $p=2$
+
+
+
+
 There exist some counting rules for common code constructs that can help determine $V(G)$ if the equations are too difficult to determine.
 [MCC]
 
@@ -117,3 +153,4 @@ E = D\cdot V = [\frac{\eta 1}{2}\cdot \frac{N2}{\eta 2}] \cdot [N \;\log_n(\eta)
 [Chhillar](https://www.researchgate.net/profile/Shuchita-Bhasin/publication/267387521_A_New_Weighted_Composite_Complexity_Measure_for_Object-Oriented_Systems/links/5551a5f508ae956a5d25f99c/A-New-Weighted-Composite-Complexity-Measure-for-Object-Oriented-Systems.pdf)
 [Onyango](https://repository.mut.ac.ke/xmlui/handle/123456789/6419)
 [Ogunrinde](https://www.researchgate.net/profile/Akin-Solo/publication/346789931_Performance_Evaluation_of_a_Code_Complexity_Measurement_Tool_An_Empirical_Approach/links/5fd0d3bd299bf188d4049a1b/Performance-Evaluation-of-a-Code-Complexity-Measurement-Tool-An-Empirical-Approach.pdf)(Page 55-64)
+[Marilyn](https://jellyfish.co/library/cyclomatic-complexity/)
