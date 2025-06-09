@@ -1,99 +1,270 @@
 # User and Developer Guide
 
-Welcome to the AI-Driven Testing project! This guide provides information for both users looking to utilize the application and developers aiming to understand or contribute to its development.
+Welcome to the User and Developer Guide for the AMOS SS 2025 AI-Driven Testing project! This guide provides information on how to use the application and how to contribute to its development.
 
-## User Guide
-
-This section helps you get started with using the AI-Driven Testing tool.
-
-### 1. Introduction
-The AI-Driven Testing project aims to simplify and accelerate the creation of unit tests for Python code snippets by leveraging the power of Large Language Models (LLMs). It allows users to provide code, select an LLM, and receive generated test cases.
-
-*   **Target Audience**: Developers, QA engineers, and students looking to automate unit test generation or explore AI applications in software testing.
-*   **Key Features**:
-    *   Automated unit test generation for Python code.
-    *   Support for multiple LLMs (e.g., OpenAI models, Anthropic models, local models via Ollama).
-    *   Choice of testing frameworks (e.g., pytest, unittest).
-    *   Ability to provide code dependencies to inform test generation.
-    *   Accessible via a backend API and a Command-Line Interface (CLI).
-    *   A web interface for interactive use.
-
-### 2. Getting Started
-
-Before you begin, ensure you have the necessary prerequisites and understand the setup process.
-
-*   **Prerequisites**: A detailed list of what you'll need.
-    *   [See Full Prerequisites](./Prerequisites)
-*   **Backend Installation & Setup**: Step-by-step instructions to get the backend running locally using Conda or Python venv, including critical environment variable configuration for LLM API keys.
-    *   [Go to Backend Installation and Setup Guide](./Backend-Installation-and-Setup)
-*   **Ollama Setup**: If you plan to use local models via Ollama.
-    *   [Ollama Setup Information](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Possible-Ways-to-run-Ollama) 
-
-### 3. Using the Application
-
-Once set up, you can interact with the AI-Driven Testing tool in several ways:
-
-*   **Via the Web Interface**: For an interactive, browser-based experience.
-    *   [How to Start the Web Interface](./How-to-start-the-Webinterface-for-dummies) (This links to your existing page)
-*   **Running the Backend API**: Learn how to start the core backend service.
-    *   [See Running the Backend API](./Running-the-Backend-API)
-*   **Using the Command-Line Interface (CLI)**: For developers who prefer terminal-based interaction with the backend.
-    *   [Go to CLI Usage Guide](./CLI-Usage-Guide)
-*   **Using the Backend API Directly**: For integrating the test generation capabilities into other applications or scripts.
-    *   [Go to Backend API Reference](./Backend-API-Reference)
+## Table of Contents
+1.  [For Users](#for-users)
+    *   [1.1 What is this Project?](#11-what-is-this-project)
+    *   [1.2 Getting Started as a User](#12-getting-started-as-a-user)
+    *   [1.3 Using the Web Interface](#13-using-the-web-interface)
+    *   [1.4 Using the Backend API Directly](#14-using-the-backend-api-directly)
+2.  [For Developers](#for-developers)
+    *   [2.1 Getting Started as a Developer](#21-getting-started-as-a-developer)
+    *   [2.2 Understanding the Project Structure](#22-understanding-the-project-structure)
+    *   [2.3 Development Workflows](#23-development-workflows)
+    *   [2.4 Code Quality & Testing](#24-code-quality--testing)
+    *   [2.5 Contributing](#25-contributing)
+    *   [2.6 Key Technologies & Tools Summary](#26-key-technologies--tools-summary)
+3.  [Troubleshooting](#troubleshooting)
+4.  [Further Information](#further-information)
 
 ---
 
-## Developer Guide
+## 1. For Users
 
-This section provides technical details about the project's architecture, components, and development practices for those looking to understand the internals or contribute.
+This section is for anyone who wants to use the AI-Driven Testing application.
 
-### 1. System Architecture
-An overview of the system's components and how they interact.
-*   [View System Architecture](./Architecture) (This links to your existing page, which should be expanded)
+### 1.1 What is this Project?
+This project aims to leverage Large Language Models (LLMs) to automatically generate test code for existing software. You can provide a piece of code, and the system will attempt to create relevant unit tests for it using an AI model of your choice (from a list of supported models). It aims to simplify the process of creating initial test suites or extending existing ones by leveraging the code understanding and generation capabilities of various Large Language Models.
 
-### 2. Backend Core Components - Detailed Design
-Dive deeper into the specific modules and logic within the backend:
+The primary way to interact with the system is through a web interface, which communicates with a backend service that manages the LLMs.
 
-*   **API Design (`main.py`)**: Understand the structure of the FastAPI application, its endpoints, and data models.
-    *   [See API Design Details](./Backend-API-Design)
-*   **LLM Manager (`llm_manager.py`)**: How the system creates and manages connections to different Large Language Models.
-    *   [See LLM Manager Design](./LLM-Manager-Design)
-*   **Model Configuration (`allowed_models.json`, `model_manager.py`)**: How LLM models are defined, listed, and loaded.
-    *   [See Model Configuration Design](./Model-Configuration-Design)
-*   **CLI Design (`cli.py`)**: The internal workings of the command-line interface.
-    *   [See CLI Internals](./CLI-Design)
-*   **Prompt Design (`prompt.txt`)**: How prompts are constructed to guide the LLMs in generating tests.
-    *   [See Prompt Design Details](./Prompt-Design)
-*   **Execution Flow (`execution.py`)**: *(If applicable, describe its role)*
-    *   [See Execution Flow Details](./Execution-Flow-Design)
-*   **Module System Internals (`module_manager.py`, `modules/base.py`)**: *(If applicable, describe the module system)*
-    *   [See Module System Design](./Module-System-Design)
+### 1.2 Getting Started as a User
 
-### 3. Language Models
-Research, considerations, and performance related to the LLMs used in this project:
+#### Prerequisites
+*   **Docker:** You'll need Docker installed and running on your machine if you plan to run the entire application stack locally. This is because the AI models run inside Docker containers managed by our backend.
+    *   [Install Docker](https://docs.docker.com/get-started/get-docker/)
+*   **Web Browser:** A modern web browser (like Chrome, Firefox, Edge, Safari) to access the web interface.
 
-*   **Language Models Considered**: A list of LLMs evaluated.
-    *   [See Language Models Considered](./Language-Models-Considered) (Links to your existing page)
-*   **LLM Research**: Background research and documentation on LLMs.
-    *   [See LLM Research](./LLM-Research) (Links to your existing page)
-*   **LLMs Incompatible With Our Project**: Models evaluated but deemed unsuitable.
-    *   [See Incompatible LLMs](./LLMs-Incompatible-With-Our-Project) (Links to your existing page)
-*   **AI Model Benchmarks**: Standard benchmarks for LLM evaluation.
-    *   [See AI Model Benchmarks](./AI-Model-Benchmarks) (Links to your existing page)
+#### Running the Application Locally (Recommended for Users)
+The easiest way to run the full application (frontend and backend) locally is using Docker Compose:
 
-### 4. Build, Deployment, and CI/CD
-Information on how to build the project, deploy it, and understand the continuous integration/continuous deployment pipelines.
+1.  **Clone the Repository:**
+    ```bash
+    git clone https://github.com/amosproj/amos2025ss04-ai-driven-testing.git
+    cd amos2025ss04-ai-driven-testing
+    ```
 
-*   [Go to Build and Deployment Guide](./Build-and-Deployment-Guide)
-*   [Understand our CI/CD Pipeline (GitHub Actions)](./CLi-Pipline) (Links to your existing "CLI Pipeline" page, which should be expanded to cover GitHub Actions workflows)
+2.  **Start the Application:**
+    From the **root directory** of the cloned project (where `docker-compose.yml` is located), run:
+    ```bash
+    docker-compose up -d
+    ```
+    This command will build the necessary Docker images (if not already built) and start the frontend and backend services in detached mode (`-d`). The first time you run this, it might take a while as Docker downloads base images and builds the application images. Subsequent starts will be much faster.
 
-### 5. Code Quality and Standards
-*   **Code Complexity**: Metrics and definitions used for evaluating code complexity.
-    *   [See Code Complexity](./Code-Complexity) (Links to your existing page)
-*   **Contribution Guidelines**: (Consider adding a page for how to contribute, branching strategy, coding standards if not covered elsewhere)
-    *   [See Contribution Guidelines](./Contributing)
+3.  **Accessing the Web Interface:**
+    Once the containers are up and running, open your web browser and navigate to:
+    [http://localhost:3000](http://localhost:3000)
+
+    The backend API (which the frontend talks to) will be available at `http://localhost:8000`. You can explore its interactive documentation (Swagger UI) at [http://localhost:8000/docs](http://localhost:8000/docs).
+
+4.  **Stopping the Application:**
+    To stop the application, run the following command from the project root directory:
+    ```bash
+    docker-compose down
+    ```
+
+### 1.3 Using the Web Interface
+*(This section provides a general guide. For detailed UI screenshots and specific operational steps, please refer to the dedicated [[Web Interface]] Wiki page if available, or explore the UI once running.)*
+
+1.  **Overview:** The web interface (accessible at [http://localhost:3000](http://localhost:3000) when run locally) allows you to interact with the AI to generate tests.
+2.  **Providing Code:** Paste the Python code for which you want to generate tests into the designated input area.
+3.  **Writing a Prompt:** Instruct the AI on what you want it to do. For example:
+    *   "Write unit tests for the following Python function."
+    *   "Generate test cases covering edge conditions for this class."
+    *(See `backend/prompt.txt` for a good example prompt used in this project).*
+4.  **Selecting a Model (if available):** The UI might allow you to choose from a list of available AI models. Each model may have different strengths. The list of available models is defined by the project administrators (see [[Language Models Considered]] for more on the models).
+5.  **Submitting:** Send your code and prompt to the backend.
+6.  **Receiving Output:** The AI will process your request, and the generated test code (usually in Markdown format, including a Python code block) will be displayed.
+7.  **Review and Use:**
+    *   Carefully review the generated test code. AI-generated tests may not always be perfect or cover all scenarios.
+    *   You can copy the Python code block from the Markdown output and integrate it into your project's test suite (e.g., save it as a `.py` file). The generated tests primarily use Python's `unittest` framework, as seen in the example outputs (e.g., `backend/output-*.md` files).
+
+### 1.4 Using the Backend API Directly
+For advanced users or for integration purposes, you can interact with the backend API directly.
+*   The backend API, built with FastAPI, automatically generates interactive documentation (Swagger UI), typically accessible at `http://localhost:8000/docs` when the backend is running.
+*   Key endpoints include:
+    *   `GET /models`: Lists available LLMs.
+    *   `POST /prompt`: Sends a prompt to a specified LLM.
+    *   `POST /shutdown`: Stops a running LLM container.
+*   Refer to the `backend/README.md` for more details on the API. For the detailed structure of request and response data (like `PromptData` and `ResponseData`), see `backend/schemas.py`.
 
 ---
 
-This Wiki is actively maintained. Please refer to the individual linked pages for the most detailed and up-to-date information.
+## 2. For Developers
+
+This section provides guidance for developers who want to contribute to the project, understand its internals, or set up a development environment.
+
+### 2.1 Getting Started as a Developer
+
+#### Prerequisites
+*   **Git:** For version control.
+*   **Docker:** Essential for running and managing Ollama containers and for the Dockerized application setup. [Install Docker](https://docs.docker.com/get-started/get-docker/).
+*   **Conda:** For managing Python environments for the backend. [Install Anaconda/Miniconda](https://www.anaconda.com/download).
+*   **Node.js:** For frontend development (includes npm). [Install Node.js](https://nodejs.org/).
+*   **Python:** Version specified in `backend/environment.yml` (e.g., 3.13.2).
+
+#### Cloning the Repository
+```bash
+git clone https://github.com/amosproj/amos2025ss04-ai-driven-testing.git
+cd amos2025ss04-ai-driven-testing
+```
+
+#### Project Setup (Automated)
+The easiest way to set up your development environment is to use the provided `setup.sh` script (run from the project root). Before running, ensure the script is executable:
+```bash
+chmod +x setup.sh
+./setup.sh
+```
+This script will:
+1.  Create or update the Conda environment for the backend (named `backend`, as defined in `backend/environment.yml`).
+2.  Install Node.js dependencies for the frontend (by running `npm install` in the `frontend/` directory).
+
+After running `setup.sh`, remember to activate the Conda environment for backend work:
+```bash
+conda activate backend
+```
+
+#### Pre-commit Hooks
+This step is crucial for maintaining code consistency across contributions. This project uses pre-commit hooks to maintain code quality (formatting with Black, linting with Flake8, and running Pytests). It's highly recommended to install and use them:
+1.  Ensure pre-commit is installed: `pip install pre-commit` (preferably in your global Python or a shared tools environment).
+2.  Install the hooks (run from the project root): `pre-commit install`
+
+Now, the hooks will run automatically before each commit.
+
+### 2.2 Understanding the Project Structure
+*(For a detailed visual and component interaction overview, please see the [[Architecture]] Wiki page.)*
+
+The project is a monorepo containing several key parts:
+
+*   **Root Directory:** Contains overall project configurations (e.g., `.gitignore`, `.dockerignore`), service orchestration (`docker-compose.yml`), developer setup (`setup.sh`), code quality tools configurations (`pyproject.toml`, `.flake8`, `.pre-commit-config.yaml`), main test runner configuration (`pytest.ini`), and the main `README.md`.
+*   **`frontend/`:** The React/TypeScript frontend application. Uses React, TypeScript, Material-UI, and Emotion. It has its own `Dockerfile` for building a production image that serves static assets. Key files: `package.json` (dependencies, scripts), `src/` (React components), `public/` (static assets like `index.html`).
+*   **`backend/`:** The Python/FastAPI backend service that manages LLMs via Ollama. Key class `LLMManager` in `llm_manager.py` handles Dockerized Ollama instances. Uses `ollama-models/` (mounted as a volume, ignored by Git) for persistent Ollama model storage.
+    *   `Dockerfile`: For building the backend API image.
+    *   `api.py`: FastAPI application definition and API endpoints.
+    *   `schemas.py`: Pydantic data models for API requests/responses.
+    *   `environment.yml`: Conda environment definition.
+    *   `allowed_models.json`: Configuration for supported LLMs.
+    *   `module_manager.py`: Enables a plugin system for pre/post-processing prompts and responses via modules in a `backend/modules/` subdirectory.
+    *   `cli.py`, `execution.py`, `main.py`: For CLI interaction and orchestrating the LLM pipeline.
+*   **`ai-driven-testing/`:** This appears to be a distinct Python application (potentially the primary system under test for the AI, or a showcase application using AI for testing). It has its own dependencies (`Flask`, `numpy`, `pandas` as per its `requirements.txt`) and tests (in `ai-driven-testing/tests/` run by `pytest` as per `pytest.ini`). Key files: `src/`, `tests/`, `config/`, `requirements.txt`, `setup.py`.
+*   **`ExampleTests/`:** This directory is specifically for the research and development aspect of **generating unit tests using various LLMs for a predefined set of Python programs.**
+    *   `pythonTestPrograms/`: Contains `correct_python_programs/` (targets for test generation), `faulty_python_programs/`, and `python_testcases/` (which includes reference `unittest` scripts using `load_testdata.py` from JSON test cases).
+    *   `Scripts/`: Python scripts to automate these test generation experiments (e.g., `run_test_creation_for_all_models.py`).
+    *   `generatedTests/`: Stores the output (generated tests) from various LLMs.
+    *   `llm_list.txt`, `README_tests`: Configuration and methodology for these experiments.
+*   **`python-test-cases/` (Root level):** Contains simple, standalone Python scripts (`test_case_one.py` to `test_case_five.py`) likely used for basic demonstrations or initial testing of AI capabilities.
+
+### 2.3 Development Workflows
+
+#### Running the Full Stack (Frontend + Backend)
+The recommended way for integrated development is using Docker Compose:
+```bash
+docker-compose up
+```
+(Remove `-d` to see logs from both frontend and backend services).
+*   Frontend will be at `http://localhost:3000`.
+*   Backend API will be at `http://localhost:8000` (Swagger docs at `http://localhost:8000/docs`).
+Changes to frontend or backend code might require rebuilding the respective image (`docker-compose build <service_name>`) or restarting the service, depending on how live-reloading is configured within the containers (Uvicorn's `--reload` for backend and React's Fast Refresh for frontend are typically used).
+
+#### Backend Development
+1.  Activate the Conda environment: `conda activate backend`.
+2.  Navigate to the `backend/` directory.
+3.  Run the FastAPI server directly using Uvicorn:
+    ```bash
+    uvicorn api:app --reload --port 8000
+    ```
+    This provides hot-reloading for backend code changes.
+4.  When running `uvicorn api:app --reload` directly, ensure your local Docker daemon is running, as `LLMManager` will attempt to control Ollama Docker containers. You might need to manually pull Ollama models if not using the full Docker Compose setup which automates this via `LLMManager` calls triggered by API usage.
+
+#### Frontend Development
+1.  Navigate to the `frontend/` directory.
+2.  Install dependencies if you haven't already: `npm install`.
+3.  Start the React development server:
+    ```bash
+    npm start
+    ```
+    This usually opens the application in your browser at `http://localhost:3000` and provides hot-reloading for frontend code changes.
+4.  Ensure the backend API is running (either via Docker Compose or directly on port 8000) for the frontend to function fully. The frontend development server will typically proxy API requests to the backend.
+
+### 2.4 Code Quality & Testing
+
+*   **Formatting:** Use `black` for Python code formatting. It's integrated into pre-commit hooks. Configuration is in `pyproject.toml`.
+    To run manually:
+    ```bash
+    black .
+    ```
+*   **Linting:** Use `flake8` for Python linting. Also integrated into pre-commit. Configuration is in `.flake8`.
+    To run manually:
+    ```bash
+    flake8 .
+    ```
+*   **Running Tests:**
+    *   **For the `ai-driven-testing/` application:** Pytest is used. Configuration is in `pytest.ini`.
+        ```bash
+        pytest
+        ```
+        (Run from the root directory, or as configured in `pytest.ini` to target `ai-driven-testing/tests`).
+    *   **For `ExampleTests/` and `python-test-cases/`:**
+        *   The test generation scripts in `ExampleTests/Scripts/` are run directly, like `python ExampleTests/Scripts/main.py [args...]`.
+        *   The reference tests for the algorithms in `ExampleTests/pythonTestPrograms/python_testcases/` (e.g., `test_bitcount.py`) are `unittest`-based and can be run as `python ExampleTests/pythonTestPrograms/python_testcases/test_bitcount.py`.
+        *   Standalone examples in `python-test-cases/` are run directly, e.g., `python python-test-cases/test_case_one.py`.
+    *   Pre-commit hooks will also attempt to run `pytest -q` on every commit (targeting tests defined in `pytest.ini`).
+
+### 2.5 Contributing
+*   Follow the established code style (enforced by Black and Flake8).
+*   Ensure all tests pass before committing/pushing (pre-commit hooks help with this).
+*   For new features or bug fixes, consider creating an issue first to discuss the changes.
+*   Submit changes via Pull Requests.
+*   Refer to specific contribution guidelines if they exist on other Wiki pages (e.g., "How to be an AMOS Release Manager").
+
+### 2.6 Key Technologies & Tools Summary
+*   **Backend:** Python, FastAPI, Uvicorn, Conda, Docker, Ollama, `docker-py` (Python Docker SDK), Pydantic, (potentially LangChain for advanced LLM workflows).
+*   **Frontend:** React, TypeScript, Node.js/npm, Material-UI, Emotion.
+*   **LLMs:** Various open-source models managed via Ollama (e.g., Mistral, Gemma, DeepSeek, Qwen, Phi4 - see `backend/allowed_models.json`).
+*   **Testing Frameworks:** `unittest` (for LLM-generated tests and reference tests in `ExampleTests`), `pytest` (for the `ai-driven-testing/` application).
+*   **Code Quality:** Black (formatter), Flake8 (linter), Pre-commit (git hooks).
+*   **Version Control:** Git.
+*   **Orchestration:** Docker Compose.
+
+---
+
+## 3. Troubleshooting
+
+*   **`docker-compose up` fails:**
+    *   Ensure Docker Desktop (or Docker Engine) is running.
+    *   Check for port conflicts (e.g., if port 3000 or 8000 is already in use on your host).
+    *   Look at the error messages from Docker Compose for specific issues (e.g., Dockerfile errors, network problems).
+*   **Backend API (`localhost:8000`) not reachable:**
+    *   Check the logs of the `backend` service: `docker-compose logs backend`.
+    *   Ensure the Conda environment inside the backend container was set up correctly.
+    *   Verify Ollama containers (if managed by `LLMManager`) are starting correctly. Check `LLMManager` output if running the backend directly.
+*   **Frontend (`localhost:3000`) shows errors or doesn't connect to backend:**
+    *   Check browser developer console for errors.
+    *   Check logs of the `frontend` service: `docker-compose logs frontend`.
+    *   Ensure the backend API is running and accessible from the frontend container (Docker Compose network `backend` should handle this via service name `http://backend:8000`).
+*   **Conda environment issues:**
+    *   Ensure `backend/environment.yml` is correctly formatted.
+    *   Try removing and recreating the environment: `conda env remove -n backend` then re-run `setup.sh` or `conda env create -f backend/environment.yml`.
+*   **LLM Issues:**
+    *   If `LLMManager` has trouble pulling models or starting Ollama:
+        *   Check your internet connection.
+        *   Ensure you have enough disk space for Ollama models.
+        *   Check Docker daemon logs and `LLMManager` output for errors.
+        *   Consult Ollama's own documentation for issues with specific models. Try pulling the model manually via the Ollama CLI first (`ollama pull <model_id>`) to isolate issues.
+
+---
+
+## 4. Further Information
+
+For more detailed information on specific components or aspects of the project, please refer to the following Wiki pages and project README files:
+
+*   **Project Overview & Goals:** [[Home]] (Wiki Main Page), Main Project `README.md`
+*   **System Architecture:** [[Architecture]], `docker-compose.yml` (for service orchestration)
+*   **Backend Details:** `backend/README.md`, [[Ollama Setup Information]]
+    *   API Endpoints: `http://localhost:8000/docs` (when backend is running)
+*   **Frontend Details:** `frontend/README.md` (if it exists), [[Web Interface]]
+*   **AI Test Generation Experiments:** `ExampleTests/README_tests`
+*   **LLM Information:** [[Language Models Considered]], [[LLMs Incompatible With Our Project]], [[LLM Research]]
+*   **Continuous Integration:** [[CLI Pipeline]]
+*   **Code Quality & Conventions:** `pyproject.toml` (Black), `.flake8` (Flake8), `.pre-commit-config.yaml`
