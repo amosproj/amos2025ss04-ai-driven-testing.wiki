@@ -46,9 +46,8 @@ The system is composed of several key components that work together:
 
 ## 3. Architecture Diagram
 
-*(Please ensure this diagram is updated to reflect the components described above and their interactions. The diagram should clearly show data flow from User -> Frontend -> Backend API -> LLMManager -> Ollama Containers -> LLMs, and back, including the role of ModuleManager and data storage.)*
 
-![architecture1 drawio](https://github.com/user-attachments/assets/784e5a59-6654-447c-bbeb-65e5f418ed96)
+![architecture1 drawio](https://github.com/user-attachments/assets/784e5a59-6654-447c-bbeb-65e5f418ed96)  
 *(High-level system architecture showing user interaction with the frontend, which communicates with the backend API. The backend manages LLM operations via Ollama running in Docker containers.)*
 
 ---
