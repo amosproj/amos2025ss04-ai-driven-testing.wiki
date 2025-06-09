@@ -65,7 +65,7 @@ The easiest way to run the full application (frontend and backend) locally is us
     ```
 
 ### 1.3 Using the Web Interface
-*(This section provides a general guide. For detailed UI screenshots and specific operational steps, please refer to the dedicated [[Web Interface]] Wiki page if available, or explore the UI once running.)*
+*(This section provides a general guide. For detailed UI screenshots and specific operational steps, please refer to the dedicated [[How to start the Webinterface for dummies:]] Wiki page if available, or explore the UI once running.)*
 
 1.  **Overview:** The web interface (accessible at [http://localhost:3000](http://localhost:3000) when run locally) allows you to interact with the AI to generate tests.
 2.  **Providing Code:** Paste the Python code for which you want to generate tests into the designated input area.
@@ -73,7 +73,7 @@ The easiest way to run the full application (frontend and backend) locally is us
     *   "Write unit tests for the following Python function."
     *   "Generate test cases covering edge conditions for this class."
     *(See `backend/prompt.txt` for a good example prompt used in this project).*
-4.  **Selecting a Model (if available):** The UI might allow you to choose from a list of available AI models. Each model may have different strengths. The list of available models is defined by the project administrators (see [[Language Models Considered]] for more on the models).
+4.  **Selecting a Model (if available):** The UI might allow you to choose from a list of available AI models. Each model may have different strengths. The list of available models is defined on the wiki under the title 'Language Models Considered' for more on the models).
 5.  **Submitting:** Send your code and prompt to the backend.
 6.  **Receiving Output:** The AI will process your request, and the generated test code (usually in Markdown format, including a Python code block) will be displayed.
 7.  **Review and Use:**
@@ -261,10 +261,10 @@ For more detailed information on specific components or aspects of the project, 
 
 *   **Project Overview & Goals:** [[Home]] (Wiki Main Page), Main Project `README.md`
 *   **System Architecture:** [[Architecture]], `docker-compose.yml` (for service orchestration)
-*   **Backend Details:** `backend/README.md`, [[Ollama Setup Information]]
+*   **Backend Details:** `backend/README.md`, [[Possible Ways to run Ollama]]
     *   API Endpoints: `http://localhost:8000/docs` (when backend is running)
-*   **Frontend Details:** `frontend/README.md` (if it exists), [[Web Interface]]
+*   **Frontend Details:** `frontend/README.md` (if it exists), [[How to start the Webinterface for dummies:]]
 *   **AI Test Generation Experiments:** `ExampleTests/README_tests`
-*   **LLM Information:** [[Language Models Considered]], [[LLMs Incompatible With Our Project]], [[LLM Research]]
-*   **Continuous Integration:** [[CLI Pipeline]]
+*   **LLM Information:** Language Models Considered, [[LLMs incompatibility with our project]], [[LLM Research]]
+*   **Continuous Integration:** [[CLi Pipline]]
 *   **Code Quality & Conventions:** `pyproject.toml` (Black), `.flake8` (Flake8), `.pre-commit-config.yaml`
