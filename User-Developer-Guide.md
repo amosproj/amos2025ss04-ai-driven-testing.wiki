@@ -266,5 +266,5 @@ For more detailed information on specific components or aspects of the project, 
 *   **Frontend Details:** `frontend/README.md` (if it exists), [[How to start the Webinterface for dummies:]]
 *   **AI Test Generation Experiments:** `ExampleTests/README_tests`
 *   **LLM Information:** Language Models Considered, [[LLMs incompatibility with our project]], [[LLM Research]]
-*   **Continuous Integration:** [[CLi Pipline]]
+*   **Continuous Integration:** [[CLI Pipeline]]
 *   **Code Quality & Conventions:** `pyproject.toml` (Black), `.flake8` (Flake8), `.pre-commit-config.yaml`
