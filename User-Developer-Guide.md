@@ -147,7 +147,7 @@ The project is a monorepo containing several key parts:
     *   `allowed_models.json`: Configuration for supported LLMs.
     *   `module_manager.py`: Enables a plugin system for pre/post-processing prompts and responses via modules in a `backend/modules/` subdirectory.
     *   `cli.py`, `execution.py`, `main.py`: For CLI interaction and orchestrating the LLM pipeline.
-*   **`ai-driven-testing/`:** This appears to be a distinct Python application (potentially the primary system under test for the AI, or a showcase application using AI for testing). It has its own dependencies (`Flask`, `numpy`, `pandas` as per its `requirements.txt`) and tests (in `ai-driven-testing/tests/` run by `pytest` as per `pytest.ini`). Key files: `src/`, `tests/`, `config/`, `requirements.txt`, `setup.py`.
+*   **`ai-driven-testing/`:** This directory contains the primary Python application (built with Flask, NumPy, Pandas) that this project aims to generate tests for using the AI/LLM backend.
 *   **`ExampleTests/`:** This directory is specifically for the research and development aspect of **generating unit tests using various LLMs for a predefined set of Python programs.**
     *   `pythonTestPrograms/`: Contains `correct_python_programs/` (targets for test generation), `faulty_python_programs/`, and `python_testcases/` (which includes reference `unittest` scripts using `load_testdata.py` from JSON test cases).
     *   `Scripts/`: Python scripts to automate these test generation experiments (e.g., `run_test_creation_for_all_models.py`).
@@ -263,7 +263,7 @@ For more detailed information on specific components or aspects of the project, 
 *   **System Architecture:** [[Architecture]], `docker-compose.yml` (for service orchestration)
 *   **Backend Details:** `backend/README.md`, [[Possible Ways to run Ollama]]
     *   API Endpoints: `http://localhost:8000/docs` (when backend is running)
-*   **Frontend Details:** `frontend/README.md` (if it exists), [[How to start the Webinterface for dummies:]]
+*   **Frontend Details:** [[How to start the Webinterface for dummies:]]
 *   **AI Test Generation Experiments:** `ExampleTests/README_tests`
 *   **LLM Information:** Language Models Considered, [[LLMs incompatibility with our project]], [[LLM Research]]
 *   **Continuous Integration:** [[CLI Pipeline]]
