@@ -10,7 +10,7 @@ Welcome to the amos2025ss04-ai-driven-testing wiki!
 - [Architecture](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Architecture)  
   Overview of the system architecture and component interactions.
 
-- [CLi Pipeline](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLi-Pipline)  
+- [CLI Pipeline](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLI-Pipeline)  
   Overview over the continous integration pipeline for the project.
 
 - [Docker Runner](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Docker-Runner)  
