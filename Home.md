@@ -22,6 +22,17 @@ Welcome to the amos2025ss04-ai-driven-testing wiki!
 - [Web Interface](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-start-the-Webinterface-for-dummies:)\
   Tutorial on how to start it
 
+- [Backend API Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Backend-API-Design)\
+  
+- [Backend Installation and Setup}(https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Backend-Installation-and-Setup)
+
+- [Build and Deployment Guide](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Build-and-Deployment-Guide)
+
+- [CLI Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLI-Design)
+
+- [CLI Pipeline](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLI-Pipeline)
+
+- [Contributing](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Contributing)
 
 ### Metrics
 - [Code Complexity](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Code-Complexity)  
