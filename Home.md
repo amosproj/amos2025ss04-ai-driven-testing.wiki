@@ -32,7 +32,11 @@ Welcome to the amos2025ss04-ai-driven-testing wiki!
 
 - [CLI Pipeline](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLI-Pipeline)
 
-- [Contributing](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Contributing)
+- [How to Include a project as context](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Include-a-project-as-context)
+
+- [Model Configuration Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Model-Configuration-Design)
+
+- [Model System Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Module-System-Design)
 
 ### Metrics
 - [Code Complexity](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Code-Complexity)  
@@ -48,6 +52,7 @@ A list of all language models evaluated for use in the project.
 - [Phi-4 Mini](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Phi4%E2%80%90Mini)  
 - [Qwen 2.5 Coder](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Qwen-2.5-Coder)  
 - [StarCoder](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/StarCoder)  
+- [Tinyllama](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/TinyLlama:-A-Compact-1.1B-Parameter-Language-Model)
 
 ### General LLM Information
 
@@ -63,6 +68,10 @@ A list of all language models evaluated for use in the project.
 - [Docker Performance](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Docker-Performance)\
   Performance of different docker configurations when running LLMs
 
+- [Evaluating LLM Responses to Spelling Errors](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Evaluating-Large-Language-Model-Responses-to-Spelling-Errors)
+
+- [Prompt Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Prompt-Design)
+
 ### Integration Considerations
 
 - [Robot Framework](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Robot-Framework)  
@@ -72,5 +81,11 @@ A list of all language models evaluated for use in the project.
 
 - [How to be an AMOS Release Manager](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-be-a-Release-Manager)  
   How to do the weekly release
+
+- [Contributing](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Contributing)
+
+- [Prerequisites](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Prerequisites)
+
+- [User Developer Guide](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/User-Developer-Guide)
 
 The wiki is actively maintained. Additional content may be added as the project evolves.
