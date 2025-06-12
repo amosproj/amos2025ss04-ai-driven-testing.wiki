@@ -3,7 +3,7 @@
 
 ---
 # Control Flow Code coverage
-( CodeCover)
+[CodeCover](http://codecover.org/) a Java library in this study
 
 Statement Coverage (block coverage)
 - Each statement executed at leas once. Here a statement constitutes any code-snippet, where information is written or evaluated 
@@ -41,6 +41,8 @@ TODO:
 # Method 3
 [Gligoric]
 
+---
+# Popular libraries for python
 
 ---
 # Alternatives / extensions / problems
