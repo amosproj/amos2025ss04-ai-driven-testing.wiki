@@ -134,7 +134,6 @@ This option allows you to run the backend Python application directly using a Co
     *   Remember that any Ollama Docker containers started by the `LLMManager` might still be running if not explicitly shut down (e.g., via API calls to `/shutdown` or if the backend script handles cleanup on exit). The `docker-compose down` command (from Option 1) is more comprehensive for stopping everything defined in the `docker-compose.yml`.
 
 ---
-*(The rest of the User Guide: 1.3 Using the Web Interface and 1.4 Using the Backend API Directly, can remain largely the same as they describe interaction once the services are accessible, regardless of how they were started, though you might add notes if URLs differ slightly between setups.)*
 
 ### 1.3 Using the Web Interface
 *(This section provides a general guide. For detailed UI screenshots and specific operational steps, please refer to the dedicated [[How to start the Webinterface for dummies:]] Wiki page if available, or explore the UI once running.)*
