@@ -5,17 +5,17 @@
 # Control Flow Code coverage
 [CodeCover](http://codecover.org/) a Java library in this study
 
-Statement Coverage (block coverage)
+### Statement Coverage (block coverage)
 - Each statement executed at leas once. Here a statement constitutes any code-snippet, where information is written or evaluated 
 - `a=5` is 1 statement; `if x > 0:` is 1 statement, `print(x)` is 1 statement
 - The most basic form of code coverage
 
-Branch Coverage
+### Branch Coverage
 - Examines all branches
 - Here both `true` and `false` cases of a decision point are examined
 - Better measure than Statement Coverage
 
-MC/DC Coverage (Modified Condition-Decision Coverage)
+### MC/DC Coverage (Modified Condition-Decision Coverage)
 - Tests, that each atomic condition can independently affect the decision outcome
 - implemented in CodeCover -> Term COverage
 
@@ -29,7 +29,7 @@ TODO: 5
 # Data Flow code coverage
 Evaluate variable occurrences: definitions where a value is assigned as `def` $d$ and use where a value $v$ is referred / read as `use` $u$.
 
-def-use pair coverage
+### def-use pair coverage
 - The DUA$(d, u, v)$ pair is marked as satisfactory. The last $d$ recorded is seen as the definition that reaches $u$.
 - Use DUA-FORENSICS
 [Memmati]
