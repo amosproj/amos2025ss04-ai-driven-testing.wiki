@@ -19,7 +19,7 @@
 - Tests, that each atomic condition can independently affect the decision outcome
 - implemented in CodeCover -> Term COverage
 
-Loop Coverage
+### Loop Coverage
 - Test weather loops are being covered more than once.
 
 [Memmati]
