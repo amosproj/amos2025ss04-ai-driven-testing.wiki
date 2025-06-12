@@ -2,7 +2,7 @@
 **Test adequacy criteria**: quality of test, with higher quality test suits detecting more faults. Code coverage is a subcategory.
 
 ---
-# Control Flow Code coverage[Memmati]
+# Control Flow Code coverage
 ( CodeCover)
 
 Statement Coverage (block coverage)
@@ -22,11 +22,25 @@ MC/DC Coverage (Modified Condition-Decision Coverage)
 Loop Coverage
 - Test weather loops are being covered more than once.
 
+[Memmati]
+
+TODO: 5
 ---
 # Data Flow code coverage
+Evaluate variable occurrences: definitions where a value is assigned as `def` $d$ and use where a value $v$ is referred / read as `use` $u$.
+
+def-use pair coverage
+- The DUA$(d, u, v)$ pair is marked as satisfactory. The last $d$ recorded is seen as the definition that reaches $u$.
+- Use DUA-FORENSICS
+[Memmati]
+
+TODO:
+[Santelices]
 
 ---
 # Method 3
+[Gligoric]
+
 
 ---
 # Alternatives / extensions / problems
@@ -41,3 +55,8 @@ Loop Coverage
 # Sources
 [Vanoverberghe](https://link.springer.com/chapter/10.1007/978-3-642-27660-6_44)
 [Memmati](https://ieeexplore.ieee.org/abstract/document/7272926)
+
+TODO:
+[Santelices](https://dl.acm.org/doi/abs/10.1145/1321631.1321682)
+[Santelices2](https://dl.acm.org/doi/abs/10.1145/2487568.2487574)
+[Gligoric](https://dl.acm.org/doi/abs/10.1145/2483760.2483769)
