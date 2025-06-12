@@ -73,7 +73,7 @@ This is the easiest and recommended method for users to run the full application
     This will stop and remove the containers.
 
 ### 1.3 Using the Web Interface
-*(This section provides a general guide. For detailed UI screenshots and specific operational steps, please refer to the dedicated [[How to start the Webinterface for dummies]] Wiki page if available, or explore the UI once running.)*
+*(This section provides a general guide. For detailed UI screenshots and specific operational steps, please refer to the dedicated [[How to start the Webinterface for dummies:]] Wiki page if available, or explore the UI once running.)*
 
 1.  **Overview:** The web interface (accessible at [http://localhost:3000](http://localhost:3000) when run locally) allows you to interact with the AI to generate tests.
 2.  **Providing Code:** Paste the Python code (or other supported language code, if applicable) for which you want to generate tests into the designated input area.
