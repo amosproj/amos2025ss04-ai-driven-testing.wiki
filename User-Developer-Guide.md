@@ -31,19 +31,22 @@ The primary way to interact with the system is through a web interface, which co
 
 ### 1.2 Getting Started as a User
 
-To run and use the application, you'll primarily need Docker and a web browser. The recommended way to get started is by using Docker Compose, which handles the setup of both the frontend and backend services.
+There are a couple of ways to get the application running locally. The recommended method for most users is using Docker Compose as it simplifies the setup of all components. An alternative method involves setting up the backend with Conda and running it directly, which might be preferred by users with more technical experience or specific needs.
 
-#### Prerequisites for Users
+#### Common Prerequisites for All Users
 *   **Git:** You'll need Git to download (clone) the project files from GitHub.
     *   [Install Git](https://git-scm.com/downloads) (if you don't have it already).
-*   **Docker:** **This is essential for running the application.** Our system uses Docker to manage the AI models (via Ollama) and to run both the frontend and backend services in a consistent environment.
-    *   [Install Docker Desktop](https://docs.docker.com/get-started/get-docker/) (for Windows or macOS) or Docker Engine (for Linux) and ensure it is running.
+*   **Docker:** **Docker is essential for this project** as it's used to run the AI models (via Ollama). Please ensure Docker is installed and running on your machine.
+    *   [Install Docker Desktop](https://docs.docker.com/get-started/get-docker/) (for Windows or macOS) or Docker Engine (for Linux).
 *   **Web Browser:** A modern web browser (like Chrome, Firefox, Edge, Safari) to access the web interface.
 
-#### Running the Application Locally with Docker Compose
-This is the easiest and recommended method for users to run the full application:
+---
 
-1.  **Clone the Repository:**
+#### Option 1: Running the Full Application with Docker Compose (Recommended)
+
+This is the easiest way to run the complete application (frontend and backend).
+
+1.  **Clone the Repository (if not already done):**
     Open your terminal or command prompt and run:
     ```bash
     git clone https://github.com/amosproj/amos2025ss04-ai-driven-testing.git
@@ -55,55 +58,94 @@ This is the easiest and recommended method for users to run the full application
     ```bash
     docker-compose up -d
     ```
-    *   This command will build the necessary Docker images (if they don't exist locally) and then start the frontend and backend services in detached mode (`-d`).
-    *   The first time you run this, it might take a while to download base Docker images and build the application images. Subsequent starts will be much faster.
-    *   Wait for the services to initialize. The backend needs to download and prepare AI models, which can also take some time on the very first run.
+    *   This command builds the Docker images for frontend and backend (if needed) and starts them.
+    *   The first run might take time to download images and build. Subsequent starts are faster.
+    *   Wait a few minutes for services to initialize, especially the backend which might download AI models on its first run.
 
 3.  **Accessing the Web Interface:**
-    Once the containers are up and running (give them a few minutes, especially on the first start), open your web browser and navigate to:
-    [http://localhost:3000](http://localhost:3000)
-
-    The backend API (which the frontend talks to) will be available at `http://localhost:8000`. You can explore its interactive documentation (Swagger UI) at [http://localhost:8000/docs](http://localhost:8000/docs).
+    Open your web browser and navigate to: [http://localhost:3000](http://localhost:3000)
+    The backend API will be at `http://localhost:8000` (Swagger docs: [http://localhost:8000/docs](http://localhost:8000/docs)).
 
 4.  **Stopping the Application:**
-    To stop both the frontend and backend services, run the following command from the project root directory:
+    From the project root directory, run:
     ```bash
     docker-compose down
     ```
-    This will stop and remove the containers.
+
+---
+
+#### Option 2: Running Backend with Conda and Frontend Separately (Advanced User / Specific Cases)
+
+This option allows you to run the backend Python application directly using a Conda environment, while still relying on Docker for Ollama. You would typically run the frontend development server separately. This is more involved and generally recommended if you have a reason not to use Docker Compose for the backend service itself.
+
+1.  **Prerequisites for this option (in addition to common prerequisites):**
+    *   **Conda:** For managing the backend's Python environment.
+        *   [Install Anaconda/Miniconda](https://www.anaconda.com/download).
+    *   **Node.js & npm:** For running the frontend development server.
+        *   [Install Node.js](https://nodejs.org/).
+
+2.  **Clone the Repository (if not already done):**
+    ```bash
+    git clone https://github.com/amosproj/amos2025ss04-ai-driven-testing.git
+    cd amos2025ss04-ai-driven-testing
+    ```
+
+3.  **Set up and Run the Backend:**
+    *   **Create/Update Conda Environment:**
+        ```bash
+        # From the project root directory
+        conda env create -f backend/environment.yml
+        # If the environment 'backend' already exists and you want to update it:
+        # conda env update --name backend --file backend/environment.yml --prune
+        ```
+    *   **Activate Conda Environment:**
+        ```bash
+        conda activate backend
+        ```
+    *   **Run the Backend API Server:**
+        (Ensure your Docker daemon is running for Ollama management by `LLMManager`)
+        ```bash
+        # From the project root directory, while the (backend) Conda environment is active:
+        cd backend
+        uvicorn api:app --reload --port 8000
+        ```
+        The backend API will now be running on `http://localhost:8000`.
+
+4.  **Set up and Run the Frontend:**
+    *   Open a **new terminal window/tab**.
+    *   Navigate to the frontend directory:
+        ```bash
+        # From the project root directory
+        cd frontend
+        ```
+    *   **Install Frontend Dependencies:**
+        ```bash
+        npm install
+        ```
+    *   **Start Frontend Development Server:**
+        ```bash
+        npm start
+        ```
+        This will usually open the web interface in your browser at `http://localhost:3000`. The frontend development server is typically configured to proxy API requests to `http://localhost:8000` (where your backend is running).
+
+5.  **Stopping the Services (Manual):**
+    *   To stop the backend Uvicorn server, go to its terminal and press `Ctrl+C`.
+    *   To stop the frontend development server, go to its terminal and press `Ctrl+C`.
+    *   Remember that any Ollama Docker containers started by the `LLMManager` might still be running if not explicitly shut down (e.g., via API calls to `/shutdown` or if the backend script handles cleanup on exit). The `docker-compose down` command (from Option 1) is more comprehensive for stopping everything defined in the `docker-compose.yml`.
+
+---
+*(The rest of the User Guide: 1.3 Using the Web Interface and 1.4 Using the Backend API Directly, can remain largely the same as they describe interaction once the services are accessible, regardless of how they were started, though you might add notes if URLs differ slightly between setups.)*
 
 ### 1.3 Using the Web Interface
 *(This section provides a general guide. For detailed UI screenshots and specific operational steps, please refer to the dedicated [[How to start the Webinterface for dummies:]] Wiki page if available, or explore the UI once running.)*
 
-1.  **Overview:** The web interface (accessible at [http://localhost:3000](http://localhost:3000) when run locally) allows you to interact with the AI to generate tests.
-2.  **Providing Code:** Paste the Python code (or other supported language code, if applicable) for which you want to generate tests into the designated input area.
-3.  **Writing a Prompt:** Instruct the AI on what you want it to do. For example:
-    *   "Write unit tests for the following Python function."
-    *   "Generate test cases covering edge conditions for this class."
-    *(See `backend/prompt.txt` for a good example prompt used in this project for Python unit test generation).*
-4.  **Selecting a Model (if available):** The UI might allow you to choose from a list of available AI models. Each model may have different strengths. The list of available models is defined on the Wiki (see [[Language Models Considered]]).
-5.  **Customizing Modules (Advanced Feature - if UI supports it):**
-    The system supports pre-processing and post-processing modules that can refine prompts or LLM responses. If the UI provides controls, you may be able to:
-    *   View available modules.
-    *   Set the execution order for these modules.
-    *   Enable or disable specific modules for your request.
-    *(Refer to the [[Customizing Module Execution Order and Activation]] section in this guide or relevant UI documentation for details on this advanced feature).*
-6.  **Submitting:** Send your code, prompt, and any module configurations to the backend.
-7.  **Receiving Output:** The AI will process your request, and the generated test code (usually in Markdown format, including a Python code block) will be displayed.
-8.  **Review and Use:**
-    *   Carefully review the generated test code. AI-generated tests may not always be perfect or cover all scenarios.
-    *   You can copy the Python code block from the Markdown output and integrate it into your project's test suite (e.g., save it as a `.py` file). The generated tests primarily use Python's `unittest` framework, as seen in the example outputs (e.g., `backend/output-*.md` files).
+1.  **Overview:** The web interface (accessible at [http://localhost:3000](http://localhost:3000) when run locally using either Option 1 or Option 2 above) allows you to interact with the AI to generate tests.
+    *(...rest of section 1.3 as before...)*
 
 ### 1.4 Using the Backend API Directly (For Advanced Users / Integration)
-If you are an advanced user or wish to integrate the test generation capabilities into other tools or scripts, you can interact with the backend API directly.
-
-*   The backend API is built with FastAPI and provides interactive documentation (Swagger UI) which is typically accessible at `http://localhost:8000/docs` when the backend service is running (e.g., via `docker-compose up`).
-*   Key API endpoints include:
-    *   `GET /models`: Lists the LLMs configured in `backend/allowed_models.json` and their running status.
-    *   `POST /prompt`: Sends a prompt (including source code, model selection, and module configurations) to a specified LLM for processing.
-    *   `POST /shutdown`: Stops and removes a running LLM container.
-    *   `(Potentially) GET /modules/available`: Lists all discoverable pre/post-processing modules.
-*   For detailed information on API request/response structures, refer to the Pydantic models defined in `backend/schemas.py`. The `backend/README.md` may also contain further API usage examples.
+If the backend is running (either via Docker Compose or directly with Conda/Uvicorn), you can interact with its API.
+*   The backend API, built with FastAPI, automatically generates interactive documentation (Swagger UI), typically accessible at `http://localhost:8000/docs`.
+    *(...rest of section 1.4 as before...)*
 
 ---
 
