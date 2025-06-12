@@ -3,6 +3,7 @@
 
 ---
 # Control Flow Code coverage
+This focuses on the individual decision nodes, the atomic sections, not the entire block.
 [CodeCover](http://codecover.org/) a Java library in this study
 
 ### Statement Coverage (block coverage)
@@ -31,14 +32,23 @@ Evaluate variable occurrences: definitions where a value is assigned as `def` $d
 
 ### def-use pair coverage
 - The DUA$(d, u, v)$ pair is marked as satisfactory. The last $d$ recorded is seen as the definition that reaches $u$.
-- Use DUA-FORENSICS
+- Use DUA-FORENSICS [Santelices]
+> static analysis - before execution of test
+> dynamic analysis - during execution
+> reporting - determine DUA with statistic & dynamic analysis
 [Memmati]
 
 TODO:
 [Santelices]
 
 ---
-# Method 3
+# Path-Based Coverage
+test entire sequences. This usually has exponential growth.
+
+### intra-method paths (IMP)
+- 
+
+
 [Gligoric]
 
 ---
