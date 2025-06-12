@@ -1,15 +1,43 @@
 # General definition
+**Test adequacy criteria**: quality of test, with higher quality test suits detecting more faults. Code coverage is a subcategory.
 
-# Method 1
+---
+# Control Flow Code coverage[Memmati]
+( CodeCover)
 
-# Method 2
+Statement Coverage (block coverage)
+- Each statement executed at leas once. Here a statement constitutes any code-snippet, where information is written or evaluated 
+- `a=5` is 1 statement; `if x > 0:` is 1 statement, `print(x)` is 1 statement
+- The most basic form of code coverage
 
+Branch Coverage
+- Examines all branches
+- Here both `true` and `false` cases of a decision point are examined
+- Better measure than Statement Coverage
+
+MC/DC Coverage (Modified Condition-Decision Coverage)
+- Tests, that each atomic condition can independently affect the decision outcome
+- implemented in CodeCover -> Term COverage
+
+Loop Coverage
+- Test weather loops are being covered more than once.
+
+---
+# Data Flow code coverage
+
+---
 # Method 3
 
-# Alternatives / extensions
-## State Coverage [Vanoverberghe]
+---
+# Alternatives / extensions / problems
+### State Coverage [Vanoverberghe]
 - measure how well the code executes specifications
 
+### Research
+- Even for 100% code coverage 7% to 35% of faults may be undetected[Memmati]
+- other or complementary techniques should also be considered.
 
+---
 # Sources
 [Vanoverberghe](https://link.springer.com/chapter/10.1007/978-3-642-27660-6_44)
+[Memmati](https://ieeexplore.ieee.org/abstract/document/7272926)
