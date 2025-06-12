@@ -22,7 +22,7 @@ Welcome to the User and Developer Guide for the AMOS SS 2025 AI-Driven Testing p
 
 ## 1. For Users
 
-This section is for anyone who wants to use the AI-Driven Testing application.
+This section is for anyone who wants to use the AI-Driven Testing application to generate test code.
 
 ### 1.1 What is this Project?
 This project aims to leverage Large Language Models (LLMs) to automatically generate test code for existing software. You can provide a piece of code, and the system will attempt to create relevant unit tests for it using an AI model of your choice (from a list of supported models). It aims to simplify the process of creating initial test suites or extending existing ones by leveraging the code understanding and generation capabilities of various Large Language Models.
@@ -31,15 +31,20 @@ The primary way to interact with the system is through a web interface, which co
 
 ### 1.2 Getting Started as a User
 
-#### Prerequisites
-*   **Docker:** You'll need Docker installed and running on your machine if you plan to run the entire application stack locally. This is because the AI models run inside Docker containers managed by our backend.
-    *   [Install Docker](https://docs.docker.com/get-started/get-docker/)
+To run and use the application, you'll primarily need Docker and a web browser. The recommended way to get started is by using Docker Compose, which handles the setup of both the frontend and backend services.
+
+#### Prerequisites for Users
+*   **Git:** You'll need Git to download (clone) the project files from GitHub.
+    *   [Install Git](https://git-scm.com/downloads) (if you don't have it already).
+*   **Docker:** **This is essential for running the application.** Our system uses Docker to manage the AI models (via Ollama) and to run both the frontend and backend services in a consistent environment.
+    *   [Install Docker Desktop](https://docs.docker.com/get-started/get-docker/) (for Windows or macOS) or Docker Engine (for Linux) and ensure it is running.
 *   **Web Browser:** A modern web browser (like Chrome, Firefox, Edge, Safari) to access the web interface.
 
-#### Running the Application Locally (Recommended for Users)
-The easiest way to run the full application (frontend and backend) locally is using Docker Compose:
+#### Running the Application Locally with Docker Compose
+This is the easiest and recommended method for users to run the full application:
 
 1.  **Clone the Repository:**
+    Open your terminal or command prompt and run:
     ```bash
     git clone https://github.com/amosproj/amos2025ss04-ai-driven-testing.git
     cd amos2025ss04-ai-driven-testing
@@ -50,44 +55,55 @@ The easiest way to run the full application (frontend and backend) locally is us
     ```bash
     docker-compose up -d
     ```
-    This command will build the necessary Docker images (if not already built) and start the frontend and backend services in detached mode (`-d`). The first time you run this, it might take a while as Docker downloads base images and builds the application images. Subsequent starts will be much faster.
+    *   This command will build the necessary Docker images (if they don't exist locally) and then start the frontend and backend services in detached mode (`-d`).
+    *   The first time you run this, it might take a while to download base Docker images and build the application images. Subsequent starts will be much faster.
+    *   Wait for the services to initialize. The backend needs to download and prepare AI models, which can also take some time on the very first run.
 
 3.  **Accessing the Web Interface:**
-    Once the containers are up and running, open your web browser and navigate to:
+    Once the containers are up and running (give them a few minutes, especially on the first start), open your web browser and navigate to:
     [http://localhost:3000](http://localhost:3000)
 
     The backend API (which the frontend talks to) will be available at `http://localhost:8000`. You can explore its interactive documentation (Swagger UI) at [http://localhost:8000/docs](http://localhost:8000/docs).
 
 4.  **Stopping the Application:**
-    To stop the application, run the following command from the project root directory:
+    To stop both the frontend and backend services, run the following command from the project root directory:
     ```bash
     docker-compose down
     ```
+    This will stop and remove the containers.
 
 ### 1.3 Using the Web Interface
-*(This section provides a general guide. For detailed UI screenshots and specific operational steps, please refer to the dedicated [[How to start the Webinterface for dummies:]] Wiki page if available, or explore the UI once running.)*
+*(This section provides a general guide. For detailed UI screenshots and specific operational steps, please refer to the dedicated [[How to start the Webinterface for dummies]] Wiki page if available, or explore the UI once running.)*
 
 1.  **Overview:** The web interface (accessible at [http://localhost:3000](http://localhost:3000) when run locally) allows you to interact with the AI to generate tests.
-2.  **Providing Code:** Paste the Python code for which you want to generate tests into the designated input area.
+2.  **Providing Code:** Paste the Python code (or other supported language code, if applicable) for which you want to generate tests into the designated input area.
 3.  **Writing a Prompt:** Instruct the AI on what you want it to do. For example:
     *   "Write unit tests for the following Python function."
     *   "Generate test cases covering edge conditions for this class."
-    *(See `backend/prompt.txt` for a good example prompt used in this project).*
-4.  **Selecting a Model (if available):** The UI might allow you to choose from a list of available AI models. Each model may have different strengths. The list of available models is defined on the wiki under the title 'Language Models Considered' for more on the models).
-5.  **Submitting:** Send your code and prompt to the backend.
-6.  **Receiving Output:** The AI will process your request, and the generated test code (usually in Markdown format, including a Python code block) will be displayed.
-7.  **Review and Use:**
+    *(See `backend/prompt.txt` for a good example prompt used in this project for Python unit test generation).*
+4.  **Selecting a Model (if available):** The UI might allow you to choose from a list of available AI models. Each model may have different strengths. The list of available models is defined on the Wiki (see [[Language Models Considered]]).
+5.  **Customizing Modules (Advanced Feature - if UI supports it):**
+    The system supports pre-processing and post-processing modules that can refine prompts or LLM responses. If the UI provides controls, you may be able to:
+    *   View available modules.
+    *   Set the execution order for these modules.
+    *   Enable or disable specific modules for your request.
+    *(Refer to the [[Customizing Module Execution Order and Activation]] section in this guide or relevant UI documentation for details on this advanced feature).*
+6.  **Submitting:** Send your code, prompt, and any module configurations to the backend.
+7.  **Receiving Output:** The AI will process your request, and the generated test code (usually in Markdown format, including a Python code block) will be displayed.
+8.  **Review and Use:**
     *   Carefully review the generated test code. AI-generated tests may not always be perfect or cover all scenarios.
     *   You can copy the Python code block from the Markdown output and integrate it into your project's test suite (e.g., save it as a `.py` file). The generated tests primarily use Python's `unittest` framework, as seen in the example outputs (e.g., `backend/output-*.md` files).
 
-### 1.4 Using the Backend API Directly
-For advanced users or for integration purposes, you can interact with the backend API directly.
-*   The backend API, built with FastAPI, automatically generates interactive documentation (Swagger UI), typically accessible at `http://localhost:8000/docs` when the backend is running.
-*   Key endpoints include:
-    *   `GET /models`: Lists available LLMs.
-    *   `POST /prompt`: Sends a prompt to a specified LLM.
-    *   `POST /shutdown`: Stops a running LLM container.
-*   Refer to the `backend/README.md` for more details on the API. For the detailed structure of request and response data (like `PromptData` and `ResponseData`), see `backend/schemas.py`.
+### 1.4 Using the Backend API Directly (For Advanced Users / Integration)
+If you are an advanced user or wish to integrate the test generation capabilities into other tools or scripts, you can interact with the backend API directly.
+
+*   The backend API is built with FastAPI and provides interactive documentation (Swagger UI) which is typically accessible at `http://localhost:8000/docs` when the backend service is running (e.g., via `docker-compose up`).
+*   Key API endpoints include:
+    *   `GET /models`: Lists the LLMs configured in `backend/allowed_models.json` and their running status.
+    *   `POST /prompt`: Sends a prompt (including source code, model selection, and module configurations) to a specified LLM for processing.
+    *   `POST /shutdown`: Stops and removes a running LLM container.
+    *   `(Potentially) GET /modules/available`: Lists all discoverable pre/post-processing modules.
+*   For detailed information on API request/response structures, refer to the Pydantic models defined in `backend/schemas.py`. The `backend/README.md` may also contain further API usage examples.
 
 ---
 
