@@ -18,7 +18,7 @@ This focuses on the individual decision nodes, the atomic sections, not the enti
 
 ### MC/DC Coverage (Modified Condition-Decision Coverage)
 - Tests, that each atomic condition can independently affect the decision outcome
-- implemented in CodeCover -> Term COverage
+- implemented in CodeCover -> Term Coverage
 
 ### Loop Coverage
 - Test weather loops are being covered more than once.
@@ -31,7 +31,7 @@ TODO: 5
 Evaluate variable occurrences: definitions where a value is assigned as `def` $d$ and use where a value $v$ is referred / read as `use` $u$.
 
 ### def-use pair coverage
-- The DUA$(d, u, v)$ pair is marked as satisfactory. The last $d$ recorded is seen as the definition that reaches $u$.
+- The DUA $(d, u, v)$ pair is marked as satisfactory. The last $d$ recorded is seen as the definition that reaches $u$.
 - Use DUA-FORENSICS [Santelices]
 > static analysis - before execution of test
 > dynamic analysis - during execution
@@ -45,14 +45,16 @@ TODO:
 # Path-Based Coverage
 test entire sequences. This usually has exponential growth.
 
-### intra-method paths (IMP)
-- 
+### Intra-method paths (IMP)
+- Test each Path of a method. Start at beginning of method and end at return. The nested methods are not included. 
+- loop-tests, and recursions would add an infinite amount of test. => this is a theoretical idear of path-based coverage
 
-
+### Acyclic intra-method paths (AIMP)
+- bound path by considering only acrylic paths of IMP
+- treat loops as single decision points. Do not consider recursion as different paths.
 [Gligoric]
+> We might be able to mearure this with pytest_cov.plugin [PytestCovPlugin](https://github.com/pytest-dev/pytest-cov)
 
----
-# Popular libraries for python
 
 ---
 # Alternatives / extensions / problems
