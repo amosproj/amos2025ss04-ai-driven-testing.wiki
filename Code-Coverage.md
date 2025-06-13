@@ -33,13 +33,24 @@ Evaluate variable occurrences: definitions where a value is assigned as `def` $d
 ### def-use pair coverage
 - The DUA $(d, u, v)$ pair is marked as satisfactory. The last $d$ recorded is seen as the definition that reaches $u$.
 - Use DUA-FORENSICS [Santelices]
+- basically these DUA pairs can be used to check what possible values can be defined at $d$ and if all values $v$ are handled/ valid in $u$. The coverage shud 
 > static analysis - before execution of test
 > dynamic analysis - during execution
 > reporting - determine DUA with statistic & dynamic analysis
-[Memmati]
+[Memmati][Santelices]
 
-TODO:
-[Santelices]
+### Static Data Flow Testing
+- A flow diagram is created, tracking the static definitions and usages of variables. 
+- The anomalies discovered here include defined, but unused variables, used but undefined variables and variables that are defined twice before use. [Geeksforgeeks] [Lambdatest]
+
+
+### Dynamic Data Flow Testing
+- During (test-)code execution create the flow diagram and analiese for the same anomalies as in Static Data Flow Testing
+[Lambdatest]
+
+### Implementation Ideas:
+TODO
+
 
 ---
 # Path-Based Coverage
@@ -61,6 +72,8 @@ test entire sequences. This usually has exponential growth.
 ### State Coverage [Vanoverberghe]
 - measure how well the code executes specifications
 
+### Test Coverage
+
 ### Research
 - Even for 100% code coverage 7% to 35% of faults may be undetected[Memmati]
 - other or complementary techniques should also be considered.
@@ -74,3 +87,5 @@ TODO:
 [Santelices](https://dl.acm.org/doi/abs/10.1145/1321631.1321682)
 [Santelices2](https://dl.acm.org/doi/abs/10.1145/2487568.2487574)
 [Gligoric](https://dl.acm.org/doi/abs/10.1145/2483760.2483769)
+[Lambdatest](https://www.lambdatest.com/learning-hub/data-flow-testing)
+[Geeksforgeeks](https://www.geeksforgeeks.org/data-flow-testing/)
