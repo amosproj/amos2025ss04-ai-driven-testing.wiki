@@ -25,7 +25,7 @@ This focuses on the individual decision nodes, the atomic sections, not the enti
 
 [Memmati]
 
-TODO: 5
+
 ---
 # Data Flow code coverage
 Evaluate variable occurrences: definitions where a value is assigned as `def` $d$ and use where a value $v$ is referred / read as `use` $u$.
@@ -33,15 +33,19 @@ Evaluate variable occurrences: definitions where a value is assigned as `def` $d
 ### def-use pair coverage
 - The DUA $(d, u, v)$ pair is marked as satisfactory. The last $d$ recorded is seen as the definition that reaches $u$.
 - Use DUA-FORENSICS [Santelices]
-- basically these DUA pairs can be used to check what possible values can be defined at $d$ and if all values $v$ are handled/ valid in $u$. The coverage shud 
+- basically these DUA pairs can be used to check what possible values can be defined at $d$ and if all values $v$ are handled/ valid in $u$. The coverage should 
 > static analysis - before execution of test
+
 > dynamic analysis - during execution
+
 > reporting - determine DUA with statistic & dynamic analysis
+
 [Memmati][Santelices]
 
 ### Static Data Flow Testing
 - A flow diagram is created, tracking the static definitions and usages of variables. 
-- The anomalies discovered here include defined, but unused variables, used but undefined variables and variables that are defined twice before use. [Geeksforgeeks] [Lambdatest]
+- The anomalies discovered here include defined, but unused variables, used but undefined variables and variables that are defined twice before use.
+[Geeksforgeeks] [Lambdatest]
 
 
 ### Dynamic Data Flow Testing
@@ -49,7 +53,10 @@ Evaluate variable occurrences: definitions where a value is assigned as `def` $d
 [Lambdatest]
 
 ### Implementation Ideas:
-TODO
+The most beneficial would be to test Static Data Flow on the response code, since we want to measure how good the responses are.
+1. Create the flow diagram for the response-code
+2. Check if any of the anomalies appear, note how many variables are created and how many are used, note how 
+> Personal Opinion: Since the unit-test of our test_cases have little to no variables, this type of coverage test is a sanity-check on the response. It is suited for test that are more complex (for example integration-test, ui-test, ...), where many variables have to be created in the test. In my experience, the models we use do do not write code with these anomalies.
 
 
 ---
@@ -64,6 +71,9 @@ test entire sequences. This usually has exponential growth.
 - bound path by considering only acrylic paths of IMP
 - treat loops as single decision points. Do not consider recursion as different paths.
 [Gligoric]
+
+### Implementation Ideas:
+Use 
 > We might be able to mearure this with pytest_cov.plugin [PytestCovPlugin](https://github.com/pytest-dev/pytest-cov)
 
 
