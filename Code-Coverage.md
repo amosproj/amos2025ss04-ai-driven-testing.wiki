@@ -52,12 +52,13 @@ Evaluate variable occurrences: definitions where a value is assigned as `def` $d
 - During (test-)code execution create the flow diagram and analiese for the same anomalies as in Static Data Flow Testing
 [Lambdatest]
 
-### Implementation Ideas:
+
+
+## Implementation Ideas:
 The most beneficial would be to test Static Data Flow on the response code, since we want to measure how good the responses are.
 1. Create the flow diagram for the response-code
 2. Check if any of the anomalies appear, note how many variables are created and how many are used, note how 
 > Personal Opinion: Since the unit-test of our test_cases have little to no variables, this type of coverage test is a sanity-check on the response. It is suited for test that are more complex (for example integration-test, ui-test, ...), where many variables have to be created in the test. In my experience, the models we use do do not write code with these anomalies.
-
 
 ---
 # Path-Based Coverage
@@ -72,9 +73,21 @@ test entire sequences. This usually has exponential growth.
 - treat loops as single decision points. Do not consider recursion as different paths.
 [Gligoric]
 
-### Implementation Ideas:
-Use 
-> We might be able to mearure this with pytest_cov.plugin [PytestCovPlugin](https://github.com/pytest-dev/pytest-cov)
+## Implementation Ideas:
+AIMP is the best we can measure in this cathegory. It might be possible to measure this with an existing python library. Here we track how many of the possible paths have been traversed. We might be able to mearure this with a library.
+>  pytest_cov.plugin [PytestCovPlugin](https://github.com/pytest-dev/pytest-cov)
+
+> [Coverage.py](https://www.browserstack.com/guide/coverage-py)
+
+> [Pytest-Cov](https://pytest-cov.readthedocs.io/en/latest/)
+
+> [Radon](https://radon.readthedocs.io/en/latest/)
+
+If we can not use a library this is the approach I would take:
+1. Create the control-flow graph of the prompt-code. This may use the same mechanisms as our mcc or ccc implementation. Importantly: a decision node is any form of `if-else`. If there is an `elseif`, then count `if-elseif` and `elseif-else` as two individual dissension nodes. Loops count as one dissension node, entering or not entering the loop-body. Recursions are not counted as dissension points and may be disregarded.
+2. Split the graph into individual paths
+2. During the execution of the test-code (extracted response) "count" how many of the paths are traversed with the test and mark them
+3. Display the findings.
 
 
 ---
