@@ -18,13 +18,16 @@ This focuses on the individual decision nodes, the atomic sections, not the enti
 
 ### MC/DC Coverage (Modified Condition-Decision Coverage)
 - Tests, that each atomic condition can independently affect the decision outcome
-- implemented in CodeCover -> Term Coverage
 
 ### Loop Coverage
 - Test weather loops are being covered more than once.
 
 [Memmati]
 
+## Implementation Ideas:
+I think it should be very simple to implement branch coverage with most testing libraries. This should be testing the coverage of the response code on the prompt code. This is very basic but very necessary.
+Loop coverage is also standard to have in addition to branch coverage. 
+If possible and easy, we can probably also add MC/DC, but this would be "going the exstra mile" and not 100% necessary.
 
 ---
 # Data Flow code coverage
@@ -98,17 +101,17 @@ If we can not use a library this is the approach I would take:
 ### Test Coverage
 
 ### Research
-- Even for 100% code coverage 7% to 35% of faults may be undetected[Memmati]
+- Even for 100% code coverage 7% to 35% of faults may be undetected[Hemmati]
 - other or complementary techniques should also be considered.
+- code coverage is not as prevalent in industry, since it adds computational cost[Ivankovio]
 
 ---
 # Sources
 [Vanoverberghe](https://link.springer.com/chapter/10.1007/978-3-642-27660-6_44)
-[Memmati](https://ieeexplore.ieee.org/abstract/document/7272926)
-
-TODO:
+[Hemmati](https://ieeexplore.ieee.org/abstract/document/7272926)
 [Santelices](https://dl.acm.org/doi/abs/10.1145/1321631.1321682)
 [Santelices2](https://dl.acm.org/doi/abs/10.1145/2487568.2487574)
 [Gligoric](https://dl.acm.org/doi/abs/10.1145/2483760.2483769)
 [Lambdatest](https://www.lambdatest.com/learning-hub/data-flow-testing)
 [Geeksforgeeks](https://www.geeksforgeeks.org/data-flow-testing/)
+[Ivankovio](https://dl.acm.org/doi/abs/10.1145/3338906.3340459)
