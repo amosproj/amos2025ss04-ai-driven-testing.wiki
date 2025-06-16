@@ -99,6 +99,7 @@ If we can not use a library this is the approach I would take:
 - measure how well the code executes specifications
 
 ### Test Coverage
+- qualitative metric, that shows how well the requirements are being tested for. The focus is on how well the software dose what it is supposed to do, not on how many lines of the code are tested. This is a holistic approach on the product. It is usually part of integration-testing (testing weather things work together).[Gireesh]
 
 ### Research
 - Even for 100% code coverage 7% to 35% of faults may be undetected[Hemmati]
@@ -115,3 +116,4 @@ If we can not use a library this is the approach I would take:
 [Lambdatest](https://www.lambdatest.com/learning-hub/data-flow-testing)
 [Geeksforgeeks](https://www.geeksforgeeks.org/data-flow-testing/)
 [Ivankovio](https://dl.acm.org/doi/abs/10.1145/3338906.3340459)
+[Gireesh](https://www.accelq.com/blog/code-coverage-vs-test-coverage/)
