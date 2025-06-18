@@ -55,7 +55,5 @@ The primary method for deploying the built application is by running the Docker 
 
 ```bash
 docker run -d -p 8000:8000 \
-  -e OPENAI_API_KEY="your_actual_openai_api_key" \
-  -e ANTHROPIC_API_KEY="your_actual_anthropic_api_key" \
   -e OLLAMA_BASE_URL="http://host.docker.internal:11434" \
   --name my-ai-testing-app amos-ai-testing-backend
