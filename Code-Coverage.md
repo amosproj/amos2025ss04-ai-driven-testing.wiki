@@ -95,8 +95,8 @@ If we can not use a library this is the approach I would take:
 
 ---
 # Alternatives / extensions / problems
-### State Coverage [Vanoverberghe]
-- measure how well the code executes specifications
+### State Coverage 
+- measure how well the code executes specifications [Vanoverberghe]
 
 ### Test Coverage
 - qualitative metric, that shows how well the requirements are being tested for. The focus is on how well the software dose what it is supposed to do, not on how many lines of the code are tested. This is a holistic approach on the product. It is usually part of integration-testing (testing weather things work together).[Gireesh]
