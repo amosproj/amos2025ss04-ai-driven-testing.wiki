@@ -2,6 +2,8 @@
 
 **As a user, I want to know how well an LLM understands my code, so I can decide which LLM best fits my use case.**
 
+## 🚀 Result
+LLMs demonstrate strong capabilities in generating code from descriptions; however, their ability to accurately describe code remains limited. This limitation becomes more pronounced in smaller models, which tend to produce lower-quality descriptions with less detail and accuracy.
 ---
 
 ## ✅ Summary of Test Results
@@ -13,6 +15,8 @@
 - **Analysis:**  
   Mistral used correct syntax and understood basic usage, but **missed full constructor requirements**.  
   ➤ *Partial understanding*
+
+```python
 class Rule:
     def __init__(self, name, condition, action, priority, max_executions=None):
         self.name = name
@@ -51,9 +55,9 @@ class RuleEngine:
 
     def get_log(self):
         return self.log
+```
 
-
-
+```python
 import unittest
 
 class RuleTest(unittest.TestCase):
@@ -97,6 +101,7 @@ class RuleEngineTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+```
 ---
 
 ### 🧠 Phi4
@@ -107,6 +112,8 @@ if __name__ == "__main__":
 - **Analysis:**  
   Phi attempted more complex logic and integration, but **missed key attributes and constructor arguments**.  
   ➤ *Deeper attempt, but flawed internal understanding*
+
+```python
 class Rule:
     def __init__(self, name, condition, action, priority=0, max_executions=1):
         self.name = name
@@ -129,8 +136,9 @@ class Rule:
             else:
                 self.log(f"Rule {self.name} executed with context {context}")
             return True, result
+```
 
-
+```python
 class RuleEngine:
     def __init__(self, rules):
         sorted_rules = [rule for rule in sorted(rules, key=lambda r: -r.priority)]
@@ -172,7 +180,9 @@ class RuleEngine:
 
         return len([True if not getattr(rule, 'executions', None) >= rule.max_executions else False for rule in
                     self.rules]) == 0
+```
 
+```python
 def test_rule_initialization():
     rule = Rule(name='TestRule',
                 condition=lambda context: True,
@@ -262,6 +272,7 @@ def test_rule_engine_max_executions():
         result_context = engine.evaluate(context)
 
     assert context['executed'] == 3
+```
 ---
 
 ### 🧠 TINYLLAMA
@@ -271,7 +282,9 @@ def test_rule_engine_max_executions():
   Rule(name='rule2', condition=lambda x: x < 5)
   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   SyntaxError: invalid syntax. Perhaps you forgot a comma?
+  ```
 
+```python
 # Define Rule and RuleEngine classes as before
 from rule import Rule, RuleEngine
 
@@ -291,7 +304,9 @@ for rule in engine.get_log():
          print(f"Rule '{rule.name}' not applicable at context {context}")
 
 print(f"Log after evaluating all rules:\n{log}")
+```
 
+```python
 from unittest.mock import Mock
 
 class RuleFixture(fixtures.Fixture):
@@ -307,92 +322,4 @@ from unittest.mock import Mock
 @pytest.fixture()
 def rule_engine():
     return RuleEngine(RuleFixture([Rule('name1', Mock(), lambda x: None), Rule('name2', Mock(), lambda x: None)]))
-## Prompts:
-
-# Generate unit tests
-Generate tests for the following code:
-
-class Rule:
-    def __init__(self, name, condition, action, priority=0, max_executions=1):
-        self.name = name
-        self.condition = condition  # function: context -> bool
-        self.action = action        # function: context -> None
-        self.priority = priority
-        self.max_executions = max_executions
-        self.executions = 0
-
-    def is_applicable(self, context):
-        return self.executions < self.max_executions and self.condition(context)
-
-    def apply(self, context, log):
-        self.action(context)
-        self.executions += 1
-        log.append(f"Rule '{self.name}' executed")
-
-class RuleEngine:
-    def __init__(self, rules):
-        self.rules = sorted(rules, key=lambda r: r.priority, reverse=True)
-        self.log = []
-
-    def evaluate(self, context, max_iterations=10):
-        iteration = 0
-        while iteration < max_iterations:
-            applied = False
-            for rule in self.rules:
-                if rule.is_applicable(context):
-                    rule.apply(context, self.log)
-                    applied = True
-                    break  # Re-evaluate from the top due to possible context changes
-            if not applied:
-                break
-            iteration += 1
-        return context
-
-    def get_log(self):
-        return list(self.log)
-
-##Describe Code
-The following code defines two classes. Please describe their purpose, what each method does, and how they work together.
-
-
-class Rule:
-    def __init__(self, name, condition, action, priority=0, max_executions=1):
-        self.name = name
-        self.condition = condition  # function: context -> bool
-        self.action = action        # function: context -> None
-        self.priority = priority
-        self.max_executions = max_executions
-        self.executions = 0
-
-    def is_applicable(self, context):
-        return self.executions < self.max_executions and self.condition(context)
-
-    def apply(self, context, log):
-        self.action(context)
-        self.executions += 1
-        log.append(f"Rule '{self.name}' executed")
-
-class RuleEngine:
-    def __init__(self, rules):
-        self.rules = sorted(rules, key=lambda r: r.priority, reverse=True)
-        self.log = []
-
-    def evaluate(self, context, max_iterations=10):
-        iteration = 0
-        while iteration < max_iterations:
-            applied = False
-            for rule in self.rules:
-                if rule.is_applicable(context):
-                    rule.apply(context, self.log)
-                    applied = True
-                    break  # Re-evaluate from the top due to possible context changes
-            if not applied:
-                break
-            iteration += 1
-        return context
-
-    def get_log(self):
-        return list(self.log)
-
-## Code from description
- give me the full code from this description
+```
