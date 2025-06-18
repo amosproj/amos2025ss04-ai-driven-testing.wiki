@@ -371,7 +371,7 @@ class RuleEngine:
 ```
 
 
-## Describe Code
+# Describe Code
 The following code defines two classes. Please describe their purpose, what each method does, and how they work together.
 
 
@@ -416,5 +416,5 @@ class RuleEngine:
     def get_log(self):
         return list(self.log)
 ```
-## Code from description
+# Code from description
  give me the full code from this description
