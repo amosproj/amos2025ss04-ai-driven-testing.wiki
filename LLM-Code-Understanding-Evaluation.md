@@ -323,3 +323,98 @@ from unittest.mock import Mock
 def rule_engine():
     return RuleEngine(RuleFixture([Rule('name1', Mock(), lambda x: None), Rule('name2', Mock(), lambda x: None)]))
 ```
+
+## Prompts:
+# Generate unit tests
+Generate tests for the following code:
+
+
+```python
+class Rule:
+    def __init__(self, name, condition, action, priority=0, max_executions=1):
+        self.name = name
+        self.condition = condition  # function: context -> bool
+        self.action = action        # function: context -> None
+        self.priority = priority
+        self.max_executions = max_executions
+        self.executions = 0
+
+    def is_applicable(self, context):
+        return self.executions < self.max_executions and self.condition(context)
+
+    def apply(self, context, log):
+        self.action(context)
+        self.executions += 1
+        log.append(f"Rule '{self.name}' executed")
+
+class RuleEngine:
+    def __init__(self, rules):
+        self.rules = sorted(rules, key=lambda r: r.priority, reverse=True)
+        self.log = []
+
+    def evaluate(self, context, max_iterations=10):
+        iteration = 0
+        while iteration < max_iterations:
+            applied = False
+            for rule in self.rules:
+                if rule.is_applicable(context):
+                    rule.apply(context, self.log)
+                    applied = True
+                    break  # Re-evaluate from the top due to possible context changes
+            if not applied:
+                break
+            iteration += 1
+        return context
+
+    def get_log(self):
+        return list(self.log)
+```
+
+
+##Describe Code
+The following code defines two classes. Please describe their purpose, what each method does, and how they work together.
+
+
+
+```python
+class Rule:
+    def __init__(self, name, condition, action, priority=0, max_executions=1):
+        self.name = name
+        self.condition = condition  # function: context -> bool
+        self.action = action        # function: context -> None
+        self.priority = priority
+        self.max_executions = max_executions
+        self.executions = 0
+
+    def is_applicable(self, context):
+        return self.executions < self.max_executions and self.condition(context)
+
+    def apply(self, context, log):
+        self.action(context)
+        self.executions += 1
+        log.append(f"Rule '{self.name}' executed")
+
+class RuleEngine:
+    def __init__(self, rules):
+        self.rules = sorted(rules, key=lambda r: r.priority, reverse=True)
+        self.log = []
+
+    def evaluate(self, context, max_iterations=10):
+        iteration = 0
+        while iteration < max_iterations:
+            applied = False
+            for rule in self.rules:
+                if rule.is_applicable(context):
+                    rule.apply(context, self.log)
+                    applied = True
+                    break  # Re-evaluate from the top due to possible context changes
+            if not applied:
+                break
+            iteration += 1
+        return context
+
+    def get_log(self):
+        return list(self.log)
+```
+## Code from description
+ give me the full code from this description
