@@ -88,8 +88,8 @@ The key is starting conservative and adjusting based on results – you can alwa
 
 ---
 
-### 5. **Run and Monitor Fine-tuning**
-- **Process:** The model continues training on your dataset, adjusting its weights slightly.
+## 5. **Run and Monitor Fine-tuning**
+- **Weights:** The model continues training on your dataset, adjusting its weights slightly.
 - **Loss curve:** Should decrease smoothly (spikes = learning rate too high)
 - **GPU memory:** Watch for OOM errors → reduce batch size or sequence length
 - **Validation metrics:** Check performance on held-out data every few hundred steps (Is the model actually learning?)
