@@ -13,3 +13,18 @@ Fine-tuning a large language model (LLM) means starting with a pre-trained model
 | Continue pre-training (domain-adaptive pre-training, DAPT) | 100 % | Same as SFT but often sharded across many GPUs | Best when data is unlabeled but domain-specific (legal corpora, medical papers). | Requires lots of compute. | DeepSpeed-Megatron, MosaicML, Megatron-LM |
 
 ---
+
+### 2 Collect & prepare training data
+
+Data type        | Typical size | Format
+-----------------|--------------|--------
+Instruction → answer pairs | 500 – 20 k rows | JSONL, CSV
+Chat transcripts          | 1 k – 100 k turns | OpenAI “messages” or Alpaca format
+Domain texts (DAPT)       | 10 M + tokens    | Plain text, one doc per line
+
+Best practices  
+- Curate *high-quality* answers – the model will copy them.  
+- Deduplicate, remove copyrighted or PII content.  
+- Keep the input/output style identical to production prompts.  
+- For classification tasks store *both* the raw text and the desired label.
+
