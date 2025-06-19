@@ -115,7 +115,16 @@ $$y = \frac{x-\overline{x}}{\sqrt(Var(x) + \epsilon)} \times \gamma + \beta$$
 > RMS Norm: $$y = \frac{x}{RMS(x)} \times \gamma + \beta$$
 > with $\overline{x}$ = mean, $\gamma$ = gain factor, $\beta$ = bias term
 
-The most common approach is pre-layer normalization and using the Layer Norm
+The most common approach is pre-layer normalization and using the Layer Norm [Talebi]
+
+## Activation functions
+= control in what manner a Layer-path should respond, based on a given weight.
+There exist many variants, with Gaussian Error Linear Unit (GeLU) being the most widely used [Zhao](https://arxiv.org/pdf/2303.18223)
+> Examples: GeLU, ReLU, Swish, SwiGLU, GeGLU
+
+## Positional Embeddings
+= placement of tokens in vector-space by embedding functions. This is necessary for better token correspondence and better understanding of the context.
+These can be set at the beginning [Vaswani] or be dynamically adjustable, known as relative position representations [Shaw](https://arxiv.org/pdf/1803.02155)
 
 ---
 # 3. Training at Scale
