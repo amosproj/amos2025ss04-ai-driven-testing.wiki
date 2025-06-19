@@ -56,7 +56,8 @@ Byte-Pair Encoding (BPE) tokenization [Gage](https://www.semanticscholar.org/pap
 Unigram tokenization [Kudo](https://arxiv.org/abs/1804.10959)
 > Start with large set of possible sub-strings and subsequently remove until expected vocabulary size is reached. Uses Viterbi algorithm optimally splits words into tokens, measure how well the vocab can explain the training data, remove about 10% of tokens for each step. This is used by T5 & mBART
 
-
+SentencePiece [Kudo,Richardson](https://arxiv.org/abs/1808.06226)
+> An open source combination of BPE and Unigram tokenization. This has an existing python library. [sentencepiece](https://pypi.org/project/sentencepiece/)
 
 ---
 # 2. Model Architecture
