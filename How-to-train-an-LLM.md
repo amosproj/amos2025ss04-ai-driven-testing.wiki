@@ -63,7 +63,7 @@ SentencePiece [Kudo,Richardson](https://arxiv.org/abs/1808.06226)
 # 2. Model Architecture
 
 ## Transformers
-= a network-architecture  based on attention mechanisms. They are used instead of recurrences or convolutions, since they are more parallelize and require less time to train.
+= a network-architecture  based on self-attention mechanisms. This is the component that actually decides what token in a given set has the highest correspondence with the query-token. Transformers translate tokens into semantic representations.
 
 [Vaswani](https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf)
 
@@ -79,30 +79,43 @@ Attention function:
 - The weight-calculation is usually done using SoftMax
 
 Self-attention:
-
-
+Is a specific way of calculating the attention, by comparing the query to each token in the context. The use of self-attention layers allow for instead of recurrences or convolutions allows for parallelization and improved 
 [Vaswani]
 
 
 ### Types of Transformers
 Encoder-only 
-- translates tokens into semantic representations
 - with reference to self-attention from the tokens
 > task: text classification
 
 Decoder-only 
-- encoder without self-attention with future elements
+- encoder without self-attention to future elements
 - generate one element at a time
 - auto-regressive = consuming previous generated symbol as additional input
-- performs multi-head attention over the output of the encoder stack
 > task: text generation
 
 Encoder-decoder 
 - combine both & allow cross-attention
-- 
 > task: translation
 
 [Talebi], [Vaswani]
+
+## Residual Connections
+= the act of passing intermediate training data through tho deeper layers and sipping some layers. 
+The benefit is that this allows for gradual development of the layers weights, thereby reducing over-fitting or overspecialized paths. The disadvantage of this approach is that an echo of the less trained data is present in the higher levels, witch introduces a bias to the weights. There are methods to work around this, but those exceed the scope of this wiki-entry.
+The most common approach is to use residual connections. 
+[Zhang](https://arxiv.org/pdf/2404.10947)
+
+## Layer Normalization
+= resale values between layers.
+- Where to normalize: before or after the layer?
+- How to normalize: Using the Layer Norm or the Root Means Square Norm?
+> Layer Norm:
+$$y = \frac{x-\overline{x}}{\sqrt(Var(x) + \epsilon)} \times \gamma + \beta$$
+> RMS Norm: $$y = \frac{x}{RMS(x)} \times \gamma + \beta$$
+> with $\overline{x}$ = mean, $\gamma$ = gain factor, $\beta$ = bias term
+
+The most common approach is pre-layer normalization and using the Layer Norm
 
 ---
 # 3. Training at Scale
