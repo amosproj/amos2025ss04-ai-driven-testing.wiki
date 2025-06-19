@@ -1,1 +1,15 @@
-draft
+# Finetuning
+Fine-tuning a large language model (LLM) means starting with a pre-trained model (GPT, Llama, Mistral, etc.) and training it further on your own data so the model better matches your needs (tone, domain jargon, task format, etc.).  Conceptually you are “refining” an already fluent model rather than teaching it language from scratch.
+
+---
+
+### 1 Choose a fine-tuning strategy
+
+| Strategy | Updated parameters | Typical GPU RAM | Strengths | Trade-offs | Popular libs / tools |
+|----------|--------------------|-------------------|-----------|------------|----------------------|
+| LoRA / Q-LoRA | 0.1 – 1 % | 6 – 24 GB | Cheap, fast, works on consumer GPUs, keeps base weights frozen | Slight quality gap vs. full SFT on some tasks. | Hugging Face PEFT, bitsandbytes |
+| Adapters / Prefix-Tuning | 0.1 – 1 % | 6 – 24 GB | Very small add-on weights (can be swaped/combined at runtime) | Prefix-tuning inserts fixed tokens before each prompt, reducing the available context.. | HF PEFT, AdapterHub |
+| Full fine-tune (supervised fine-tune, SFT) | 100 % | ≈ 2 GB × (model B-params) (70 B → 140 GB) | Maximum quality; can alter every weight. | Expensive; risk of over-fitting or catastrophic forgetting. | HF Trainer, DeepSpeed |
+| Continue pre-training (domain-adaptive pre-training, DAPT) | 100 % | Same as SFT but often sharded across many GPUs | Best when data is unlabeled but domain-specific (legal corpora, medical papers). | Requires lots of compute. | DeepSpeed-Megatron, MosaicML, Megatron-LM |
+
+---
