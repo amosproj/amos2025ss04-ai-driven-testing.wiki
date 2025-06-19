@@ -138,8 +138,12 @@ While training, it is advisable, that the training-loss and value-loss stay almo
 # 3. Training at Scale
 Pre-Training, Training, Fine-Tuning,...
 
+TODO: [Talebi](https://www.youtube.com/watch?v=ZLbVdvOoTKM)
+
 ---
 # 4. Evaluation
+
+TODO:
 
 ---
 # Recommended approach
@@ -147,8 +151,12 @@ Pre-Training, Training, Fine-Tuning,...
 ## Train a small language Model (SLM) with specific smaller datasets
 An example is given in the step by step walk through on how to train a SLM with the tiny-stories Dataset. [Dandekar](https://www.youtube.com/watch?v=pOFcwcwtv3k) This also includes a Codelab. [DandekarCode](https://colab.research.google.com/drive/1k4G3G5MxYLxawmPfAknUN7dbbmyqldQv?usp=sharing) We could take this code, and add a few more data-sets for code generation in python, markdown, ... and train on that.
 
+TODO: add a better, more in-depth instruction for what to change with the given code, to be able to train our own model.
+
 ---
 ### Other Sources
 - a good overview [Talebi](https://www.youtube.com/watch?v=ZLbVdvOoTKM)
 - an immensly useful paper [Zhao](https://arxiv.org/pdf/2303.18223)
 - an example of going through the code of a GPT [Karpathy](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=5307s)
+
+TODO: ad graphical elements, to better understand the process.
