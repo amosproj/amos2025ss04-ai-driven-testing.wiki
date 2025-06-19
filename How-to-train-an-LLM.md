@@ -62,6 +62,48 @@ SentencePiece [Kudo,Richardson](https://arxiv.org/abs/1808.06226)
 ---
 # 2. Model Architecture
 
+## Transformers
+= a network-architecture  based on attention mechanisms. They are used instead of recurrences or convolutions, since they are more parallelize and require less time to train.
+
+[Vaswani](https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf)
+
+### Attention
+Attention function:
+- spotlighting the most important parts of an input
+- receives a *Query* (elements to process, an individual token), *Keys* (elements to compare against, the other tokens in context) and *Values* (information about the tokens) and outputs the *Weights* (scoring of keys)
+>Example for the sentence: "The animal didn't cross the street because it was too tired"
+> *Query*: The word "it"
+> *Keys*: All words in the sentence ("The", "animal", "didn't", etc.)
+> *Values*: The actual information about each word
+> *Weights*: Higher for "animal" (because that's what "it" refers to), lower for other words
+- The weight-calculation is usually done using SoftMax
+
+Self-attention:
+
+
+[Vaswani]
+
+
+### Types of Transformers
+Encoder-only 
+- translates tokens into semantic representations
+- with reference to self-attention from the tokens
+> task: text classification
+
+Decoder-only 
+- encoder without self-attention with future elements
+- generate one element at a time
+- auto-regressive = consuming previous generated symbol as additional input
+- performs multi-head attention over the output of the encoder stack
+> task: text generation
+
+Encoder-decoder 
+- combine both & allow cross-attention
+- 
+> task: translation
+
+[Talebi], [Vaswani]
+
 ---
 # 3. Training at Scale
 Pre-Training, Training, Fine-Tuning,...
@@ -79,3 +121,4 @@ An example is given in the step by step walk through on how to train a SLM with 
 ### Other Sources
 - a good overview [Talebi](https://www.youtube.com/watch?v=ZLbVdvOoTKM)
 - an immensly useful paper [Zhao](https://arxiv.org/pdf/2303.18223)
+- an example of going through the code of a GPT [Karpathy](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=5307s)
