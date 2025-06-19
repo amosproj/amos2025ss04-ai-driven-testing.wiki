@@ -81,9 +81,17 @@ Fine-tuning requires setting several key parameters that control how the model l
 - Longer sequences need more GPU memory
 
 ### LoRA-specific settings
-- **Rank**: 8-16 for most tasks, 32-64 for complex domains
+- **Rank**: 8-16 for most tasks (cheap), 32-64 for complex domains (expensive)
 - **Alpha**: Usually 2× the rank (r=16 → alpha=32)
 
 The key is starting conservative and adjusting based on results – you can always retrain with different settings if needed.
+
+---
+
+### 5. **Run and Monitor Fine-tuning**
+- **Process:** The model continues training on your dataset, adjusting its weights slightly.
+- **Loss curve:** Should decrease smoothly (spikes = learning rate too high)
+- **GPU memory:** Watch for OOM errors → reduce batch size or sequence length
+- **Validation metrics:** Check performance on held-out data every few hundred steps (Is the model actually learning?)
 
 ---
