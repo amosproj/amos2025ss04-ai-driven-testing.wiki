@@ -3,7 +3,7 @@ Fine-tuning a large language model (LLM) means starting with a pre-trained model
 
 ---
 
-### 1 Choose a fine-tuning strategy
+## 1 Choose a fine-tuning strategy
 
 | Strategy | Updated parameters | Typical GPU RAM | Strengths | Trade-offs | Popular libs / tools |
 |----------|--------------------|-------------------|-----------|------------|----------------------|
@@ -14,7 +14,7 @@ Fine-tuning a large language model (LLM) means starting with a pre-trained model
 
 ---
 
-### 2 Collect & prepare training data
+## 2 Collect & prepare training data
 
 Data type        | Typical size | Format
 -----------------|--------------|--------
@@ -54,5 +54,36 @@ Best practices
 
 ### Recommendation
 Start with **Hugging Face Transformers** unless you have specific needs. It handles 90% of use cases and has the best learning resources.
+
+---
+
+## 4. Configure training hyperparameters
+
+Fine-tuning requires setting several key parameters that control how the model learns from your data.
+
+### Essential parameters
+
+**Learning rate** (how fast the model learns)
+- Full fine-tuning: 1e-5 to 5e-5 (small steps to avoid breaking existing knowledge)
+- LoRA: 1e-4 to 3e-4 (can be more aggressive since base model stays frozen)
+- Too high → model forgets everything, too low → barely learns anything
+
+**Batch size** (how many examples to process at once)
+- Start with 1-4 per GPU (limited by memory)
+- Use gradient accumulation to simulate larger batches: `effective_batch = batch_size × accumulation_steps`
+
+**Epochs** (how many times to see the entire dataset)
+- Usually 1-3 epochs is enough
+- More epochs risk overfitting (memorizing instead of learning)
+
+**Sequence length** (maximum input/output length)
+- Match your expected use case (512 for short tasks, 2048+ for long documents)
+- Longer sequences need more GPU memory
+
+### LoRA-specific settings
+- **Rank**: 8-16 for most tasks, 32-64 for complex domains
+- **Alpha**: Usually 2× the rank (r=16 → alpha=32)
+
+The key is starting conservative and adjusting based on results – you can always retrain with different settings if needed.
 
 ---
