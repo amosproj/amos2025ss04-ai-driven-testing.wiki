@@ -28,3 +28,31 @@ Best practices
 - Keep the input/output style identical to production prompts.  
 - For classification tasks store *both* the raw text and the desired label.
 
+---
+
+## 3. Select a fine-tuning framework
+
+**For beginners:** Hugging Face Transformers
+- Most popular, best documentation
+- Works with almost all models
+- Built-in LoRA support via PEFT
+
+**For speed:** Unsloth  
+- 2-5x faster training
+- Great for consumer GPUs
+- Simple setup
+
+**For GPT models:** OpenAI API
+- No local setup needed
+- Just upload data and pay per token
+- Limited to OpenAI's models
+
+**For large-scale:** DeepSpeed
+- Multi-GPU distributed training
+- Complex but powerful
+- Overkill for most projects
+
+### Recommendation
+Start with **Hugging Face Transformers** unless you have specific needs. It handles 90% of use cases and has the best learning resources.
+
+---
