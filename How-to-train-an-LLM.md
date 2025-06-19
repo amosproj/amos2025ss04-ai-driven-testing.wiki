@@ -8,17 +8,18 @@ The last section makes reference to how we can evaluate the quality of our train
 # 1. Data Curation
 
 ##  Data sources
-In general, a great resource as an overview on Datasources to use, check out section 3.2 in [Zhao](arXiv:2303.18223).
+In general, a great resource as an overview on data sources to use, check out [Zhao 3.2](https://arxiv.org/pdf/2303.18223).
 ### Scrape the internet
 - This provides a large variety
 - There are copy right problems, since we do not have explicit permissions. (This might interfere with our Open Source approach.)
 
 ### Public datasets
 These can be open-source and even per-curated.
-- [Common Crawl] - scraping of internet curated
-- [Colossal Clean Crawled Corpus (C4)]
+- [Common Crawl](https://commoncrawl.org/latest-crawl) - scraping of internet curated
+- [Colossal Clean Crawled Corpus (C4)](https://www.tensorflow.org/datasets/catalog/c4) filtered versions of Common Crawl
 - [The Pile](https://arxiv.org/abs/2101.00027) - 800GM Dataset of diverse text
 - [Hugging Face Datasets](https://huggingface.co/docs/datasets/en/index) - Finding datasets
+- ect.
 
 ### Use an LLM to generate a dataset
 This falls under a legal grey-area, since it is technically only open-source, if the LLM was not exclusively trained on open-source Data.
@@ -28,8 +29,35 @@ An example is [AlpacaDataCleaned](https://github.com/gururise/AlpacaDataCleaned)
 Mixing multiple datasets is the most common for LLMs. Mixing generalized data and specialized data is common. There has not jet been an exact proportion that works best specific tasks. [Zhao 4.1](https://arxiv.org/pdf/2303.18223)
 
 ## Data Preprocessing
+This step is to remove noisy, redundant, irrelevant, and potentially toxic data [Zhao 4.1]
+- Language based filtering (only keep data on languages that will be used)
+- Metric based filtering (focus on data you are interested in, using quantification and mathematical operations)
+- Statistic based filtering (tweak statistical distribution, on punctuation, symbol-to-word-ration, sentence-length)
+- Keyword based filtering (identify and remove distracting elements)
 
-[Talebi]
+### De-duplication
+- at different granularity, to reduce repetitive patterns and reduce chance of over-fitting
+
+### Privacy Reduction
+- remove personally identifiable information from data, with for instance keyword spotting
+
+## Tokenization
+Decide on a minimum segment for tokens, the building blocks of a language. [Zhao 4.1]
+- word-based tokenization (dominant, but can be different for the same input in some languages and generates a large vocabulary of low-frequency words, which makes training difficult)
+- character tokenization
+- subword tokenizers (widely used for transformer based LMs, segmentation into logically coherent patterns in words)
+
+It is usually better to use a tokenizer trained on the pre-training corpus
+
+### Subword tokenizers
+Byte-Pair Encoding (BPE) tokenization [Gage](https://www.semanticscholar.org/paper/A-new-algorithm-for-data-compression-Gage/1aa9c0045f1fe8c79cce03c7c14ef4b4643a21f8), [Sennrich](https://arxiv.org/abs/1508.07909)
+> Start with basic symbols & iteratively combine pairs of two that have the highest frequency of appearing together. The origional tokens persist. This is used by  GPT-2, BART, and LLaMA.
+
+Unigram tokenization [Kudo](https://arxiv.org/abs/1804.10959)
+> Start with large set of possible sub-strings and subsequently remove until expected vocabulary size is reached. Uses Viterbi algorithm optimally splits words into tokens, measure how well the vocab can explain the training data, remove about 10% of tokens for each step. This is used by T5 & mBART
+
+
+
 ---
 # 2. Model Architecture
 
@@ -49,3 +77,4 @@ An example is given in the step by step walk through on how to train a SLM with 
 ---
 ### Other Sources
 - a good overview [Talebi](https://www.youtube.com/watch?v=ZLbVdvOoTKM)
+- an immensly useful paper [Zhao](https://arxiv.org/pdf/2303.18223)
