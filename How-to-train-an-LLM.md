@@ -126,6 +126,14 @@ There exist many variants, with Gaussian Error Linear Unit (GeLU) being the most
 = placement of tokens in vector-space by embedding functions. This is necessary for better token correspondence and better understanding of the context.
 These can be set at the beginning [Vaswani] or be dynamically adjustable, known as relative position representations [Shaw](https://arxiv.org/pdf/1803.02155)
 
+## Size
+The size of the model is determined by how large the token amount of the training data is and how long the model is trained. 
+If the model is too big or trained too long, it can easily over-fit but if it is too small or not trained long enough it can under-perform.
+A rough estimate for the sweet-spot for Large Models is $20$ tokens per model parameter. This estimation can help prevent under-fitting models, resulting in better smaller models.
+Even if the current push is towards bigger models, for the same data-set, a correctly trained model with a fraction of the parameters outperforms a model that has not been trained long enough.
+[Hoffmann](https://arxiv.org/pdf/2203.15556)
+While training, it is advisable, that the training-loss and value-loss stay almost the same. once they start to diverge, the model is being over-fitted. [Dandekar](https://www.youtube.com/watch?v=pOFcwcwtv3k)
+
 ---
 # 3. Training at Scale
 Pre-Training, Training, Fine-Tuning,...
