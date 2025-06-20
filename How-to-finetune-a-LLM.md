@@ -235,7 +235,16 @@ Instead of fine-tuning, we should leverage **lighter-weight methods**:
 | **Domain Patterns** | Single function handling | Template-based generation for different test types |
 | **Data Collection** | Test examples in `ExampleTests/` | Curate high-quality examples for future use |
 
-TODO REFERENCE AND SUGGESST THAT THIS COULD RESULT IN BETTER RESULTS: https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Benefits-of-chaining-LLMs
+#### LLM Chaining: A Superior Alternative
+
+Rather than fine-tuning a single model, implementing **LLM chaining** as described in our [Benefits of Chaining LLMs](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Benefits-of-chaining-LLMs) documentation could yield better results. This approach offers:
+
+- **Iterative refinement** through compiler and test runner feedback loops
+- **Specialized models** for different subtasks (test generation, error fixing, merging)
+- **Measurable improvements** with mutation coverage increasing from 0% to >80%
+- **No training required** - works with existing pre-trained models
+
+The chaining architecture with feedback loops naturally addresses many quality issues that fine-tuning attempts to solve, but without the associated overhead of training, data curation, and model maintenance. And the chance of an improvement in performance is significantly higher in the case of LLM Changing than with LLM Fine-tuning for our use case.
 
 ### Recommendation Timeline
 
