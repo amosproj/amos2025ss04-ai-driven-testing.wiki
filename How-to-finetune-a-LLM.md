@@ -165,13 +165,6 @@ The key is starting conservative and adjusting based on results – you can alwa
 3. **Monitor production**: Log failures → add to training set → retrain monthly
 4. **Know when to stop**: < 2% improvement = diminishing returns
 
-### Red flags to watch for
-
-- Model completes training examples word-for-word → overfitting
-- Outputs become repetitive or nonsensical → learning rate too high
-- Training loss drops but validation loss increases → stop training
-- Model can't answer "What is 2+2?" anymore → catastrophic forgetting
-
 ---
 
 ## 9. **When NOT to fine-tune**
