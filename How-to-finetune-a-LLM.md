@@ -3,7 +3,7 @@ Fine-tuning a large language model (LLM) means starting with a pre-trained model
 
 ---
 
-## 1 Choose a fine-tuning strategy
+## 1. Choose a fine-tuning strategy
 
 | Strategy | Updated parameters | Typical GPU RAM | Strengths | Trade-offs | Popular libs / tools |
 |----------|--------------------|-------------------|-----------|------------|----------------------|
@@ -14,7 +14,7 @@ Fine-tuning a large language model (LLM) means starting with a pre-trained model
 
 ---
 
-## 2 Collect & prepare training data
+## 2. Collect & prepare training data
 
 Data type        | Typical size | Format
 -----------------|--------------|--------
@@ -90,20 +90,20 @@ The key is starting conservative and adjusting based on results – you can alwa
 
 ## 5. **Run and Monitor Fine-tuning**
 
-### What happens during training:
+### What happens during training
 
 - The model continues training on your dataset, adjusting its weights slightly
 - Loss curve should decrease smoothly (spikes = learning rate too high)
 - GPU memory usage stays constant
 - Validation metrics show if the model is actually learning
 
-### Key metrics to watch:
+### Key metrics to watch
 
 - Training loss: Should go down over time
 - Validation loss: Should also decrease but may plateau (if it goes up = overfitting)
 - Perplexity: Lower is better (measures how "surprised" the model is by test data)
 
-### Common issues:
+### Common issues
 
 - Loss explodes → reduce learning rate
 - Loss plateaus immediately → increase learning rate or check data format
@@ -114,13 +114,13 @@ The key is starting conservative and adjusting based on results – you can alwa
 
 ## 6. **Evaluate**
 
-### Qualitative evaluation:
+### Qualitative evaluation
 
 - Test with real examples from your use case
 - Compare outputs to the base model
 - Check for overfitting (does it only work on training examples?)
 
-### Quantitative evaluation:
+### Quantitative evaluation
 
 - Hold out 10-20% of data for testing
 - Measure task-specific metrics (accuracy, F1, etc.)
@@ -130,14 +130,14 @@ The key is starting conservative and adjusting based on results – you can alwa
 
 ## 7. **Deploy**
 
-### Key considerations: 
+### Key considerations
 
 - **Model size**: LoRA adapters are tiny (MBs), full models are large (GBs)
 - **Inference speed**: Full fine-tuned models may be slower due to larger size
 - **Version control**: Track which adapter/model version is deployed
 - **Rollback strategy**: Keep base model as fallback
 
-### Deploy with Ollama:
+### Deploy with Ollama
 
 - Export your model to GGUF format:
 - If using LoRA, merge it with the base model first
@@ -147,4 +147,31 @@ The key is starting conservative and adjusting based on results – you can alwa
 
 ---
 
-## 8. ****
+## 8. **Common pitfalls and how to iterate**
+
+### Quick diagnosis guide
+
+| Problem | Symptoms | Fix |
+|---------|----------|-----|
+| **Bad training data** | Model outputs errors, weird formatting | Review 100 samples, filter low-quality examples |
+| **Overfitting** | Perfect on training, fails on new inputs | Use fewer epochs (1-2), add dropout, more diverse data |
+| **Catastrophic forgetting** | Can't do basic tasks anymore | Use LoRA instead of full fine-tune, mix in general data (10-20%) |
+| **Out of memory** | CUDA OOM errors | Enable gradient checkpointing, use QLoRA, reduce batch size |
+
+### Iteration workflow
+
+1. **Start small**: 500 examples + LoRA → test results
+2. **Scale what works**: More data → higher rank → full fine-tune
+3. **Monitor production**: Log failures → add to training set → retrain monthly
+4. **Know when to stop**: < 2% improvement = diminishing returns
+
+### Red flags to watch for
+
+- Model completes training examples word-for-word → overfitting
+- Outputs become repetitive or nonsensical → learning rate too high
+- Training loss drops but validation loss increases → stop training
+- Model can't answer "What is 2+2?" anymore → catastrophic forgetting
+
+---
+
+## 9. **When NOT to fine-tune**
