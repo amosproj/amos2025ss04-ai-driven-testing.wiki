@@ -1,9 +1,5 @@
 # Theoretical approach
-To train an LLM, we need to decide on the following steps: 
-First the Data curation, where Data is prepared / scraped / attained and assembled in a format that is useful for training and context.
-The second step is deciding on the Architecture of the model. This encompasses the way the model is set up to handel data and how to create connections between data-subsets
-In the third section we discuss how to feasibly use libraries to train on a cluster
-The last section makes reference to how we can evaluate the quality of our trained model.
+Training an LLM is a science. This entry gives a brief overview, to familiarize you with the core concepts and vocabulary. It is not possible to go into detail for every section. If you want to only read a part, I would advise you to only read the practical approach and refer to other sections when needed.
 ---
 # 1. Data Curation
 
@@ -136,9 +132,49 @@ While training, it is advisable, that the training-loss and value-loss stay almo
 
 ---
 # 3. Training at Scale
-Pre-Training, Training, Fine-Tuning,...
+## Optimization Setting
 
-TODO: [Talebi](https://www.youtube.com/watch?v=ZLbVdvOoTKM)
+### Batch Training
+- not dealing with the entire data set at once, but splitting it into batches and computing Gradients for these
+
+### Learning Rate
+= How fast/much the weights are adjusted/ how much influence an individual round of training has
+- the initial phase should have a low Learning rate, to not overshoot, the middle should have a peak learning rate and the end should reduce the learning rate again, to be more stable.
+
+### Optimizer
+- scale the way the gradients are adjusted
+
+### Stability
+- Check-pointing - save snapshots of artifacts to be able to resume at intermediate points
+- Weight Decay - penalize large parameter values
+- Gradient Clipping - rescale large values with gradients
+
+## Scalable Training Techniques
+### Mixed Precision Training
+Using 16-bit floating point data types whenever possible and 32-bit only when necessary
+
+### 3D Parallelisim
+Using multiple techniques to efficiently parallelize
+**Pipeline Parallelism**
+- distribute transformer layers across multiple GPUs
+- Distribute training data, such that each GPU can do forward and backward propagation on its data. The resulting gradients are then aggregated
+> this is very scalable and already implemented by popular deep-learning  libraries such as TensorFlow and PyTorch
+
+**Model Parallelism**
+- distribute different layers into one GPU.
+- there are ways to do this by padding multiple batches of data and asynchronous gradient updates
+
+**Tensor parallelism**
+- Decompose Tensors (parameter matrecies) into multiple GPUs.
+- This allows for faster matrix-matrix multiplication.
+> An example of an open-source implementation is Megatron-LM
+
+### Redundancy decreasing
+- optimize states, gradients, parameter partitioning to allow for better separation of data into different GPUs and reduce cross-GPU communication.
+- ZeRO, FSDP and activation recomputation techniques can be used here.
+> Implementations can be found in DeepSpeed, PyTourch and Megatron-LM
+
+[Zhao 4.3](https://arxiv.org/pdf/2303.18223)
 
 ---
 # 4. Evaluation
@@ -146,7 +182,7 @@ TODO: [Talebi](https://www.youtube.com/watch?v=ZLbVdvOoTKM)
 TODO:
 
 ---
-# Recommended approach
+# Practical approach
 
 ## Train a small language Model (SLM) with specific smaller datasets
 An example is given in the step by step walk through on how to train a SLM with the tiny-stories Dataset. [Dandekar](https://www.youtube.com/watch?v=pOFcwcwtv3k) This also includes a Codelab. [DandekarCode](https://colab.research.google.com/drive/1k4G3G5MxYLxawmPfAknUN7dbbmyqldQv?usp=sharing) We could take this code, and add a few more data-sets for code generation in python, markdown, ... and train on that.
