@@ -89,26 +89,21 @@ The key is starting conservative and adjusting based on results – you can alwa
 ---
 
 ## 5. **Run and Monitor Fine-tuning**
-- **Weights:** The model continues training on your dataset, adjusting its weights slightly.
-- **Loss curve:** Should decrease smoothly (spikes = learning rate too high)
-- **GPU memory:** Watch for OOM errors → reduce batch size or sequence length
-- **Validation metrics:** Check performance on held-out data every few hundred steps (Is the model actually learning?)
 
-What happens during training:
+### What happens during training:
 
 - The model continues training on your dataset, adjusting its weights slightly
 - Loss curve should decrease smoothly (spikes = learning rate too high)
 - GPU memory usage stays constant
 - Validation metrics show if the model is actually learning
 
-Key metrics to watch:
+### Key metrics to watch:
 
 - Training loss: Should go down over time
 - Validation loss: Should also decrease but may plateau (if it goes up = overfitting)
 - Perplexity: Lower is better (measures how "surprised" the model is by test data)
-- Task-specific metrics: Accuracy, F1, BLEU, etc. depending on your use case
 
-Common issues:
+### Common issues:
 
 - Loss explodes → reduce learning rate
 - Loss plateaus immediately → increase learning rate or check data format
@@ -116,3 +111,40 @@ Common issues:
 - Model outputs garbage → check data preprocessing, ensure correct tokenizer
 
 ---
+
+## 6. **Evaluate**
+
+### Qualitative evaluation:
+
+- Test with real examples from your use case
+- Compare outputs to the base model
+- Check for overfitting (does it only work on training examples?)
+
+### Quantitative evaluation:
+
+- Hold out 10-20% of data for testing
+- Measure task-specific metrics (accuracy, F1, etc.)
+- Run A/B tests against the base model
+
+---
+
+## 7. **Deploy**
+
+### Key considerations: 
+
+- **Model size**: LoRA adapters are tiny (MBs), full models are large (GBs)
+- **Inference speed**: Full fine-tuned models may be slower due to larger size
+- **Version control**: Track which adapter/model version is deployed
+- **Rollback strategy**: Keep base model as fallback
+
+### Deploy with Ollama:
+
+- Export your model to GGUF format:
+- If using LoRA, merge it with the base model first
+- Convert to GGUF format using llama.cpp conversion tools
+- Choose quantization level (q4_K_M for balanced size/quality)
+- Create Ollama Modelfile (Define model path, temperature, context window size and system prompt if needed
+
+---
+
+## 8. ****
