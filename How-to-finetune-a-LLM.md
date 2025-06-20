@@ -94,4 +94,25 @@ The key is starting conservative and adjusting based on results – you can alwa
 - **GPU memory:** Watch for OOM errors → reduce batch size or sequence length
 - **Validation metrics:** Check performance on held-out data every few hundred steps (Is the model actually learning?)
 
+What happens during training:
+
+- The model continues training on your dataset, adjusting its weights slightly
+- Loss curve should decrease smoothly (spikes = learning rate too high)
+- GPU memory usage stays constant
+- Validation metrics show if the model is actually learning
+
+Key metrics to watch:
+
+- Training loss: Should go down over time
+- Validation loss: Should also decrease but may plateau (if it goes up = overfitting)
+- Perplexity: Lower is better (measures how "surprised" the model is by test data)
+- Task-specific metrics: Accuracy, F1, BLEU, etc. depending on your use case
+
+Common issues:
+
+- Loss explodes → reduce learning rate
+- Loss plateaus immediately → increase learning rate or check data format
+- OOM errors → reduce batch size, sequence length, or use gradient checkpointing
+- Model outputs garbage → check data preprocessing, ensure correct tokenizer
+
 ---
