@@ -193,3 +193,74 @@ Before you pull that trigger, walk through this checklist - if you answer **yes*
 
 ### The golden rule:
 Fine-tune only when you need the model to **consistently behave differently** across thousands of interactions, and simpler methods have failed. It's a powerful tool, but often a sledgehammer where a scalpel would do.
+
+---
+
+## 10. Fine-tuning for the AMOS AI-Driven Testing Project
+
+### Project Context
+
+The AMOS AI-Driven Testing project develops an **AI-powered testing system** that automatically generates unit tests for Python code. The system:
+
+- Uses various **pre-trained LLMs** (Mistral, DeepSeek, Qwen, etc.) via Ollama
+- Generates **structured unit tests** in pytest/unittest format
+- Evaluates **code complexity** (CCC/MCC) before and after test generation
+- Collects **performance metrics** including syntax validity and generation time
+- Provides a **modular architecture** for extensions
+- Runs **on-premise** without external API dependencies
+
+### Should We Fine-tune? **Probably NOT** ❌
+
+After analyzing the project requirements and current capabilities, multiple factors argue **against fine-tuning**:
+
+#### The "No Fine-tuning" Checklist
+
+| Criterion | Applies to AMOS? | Explanation |
+|-----------|------------------|-------------|
+| **Prompt engineering achieves >90% quality** | ✅ YES | Generated tests are already structurally correct and executable |
+| **Less than 100-200 excellent examples** | ✅ YES | We have many test cases but lack curated "perfect" training pairs |
+| **Task is specific and structured** | ✅ YES | Unit test generation follows clear patterns (import → class → test methods) |
+| **Low expected traffic** | ✅ YES | Academic project, not millions of requests |
+| **Frequent base model updates** | ✅ YES | The Ollama models we use are regularly updated and improved, which means our fine-tuned models can quickly become outdated |
+
+### Better Alternatives for Our Project
+
+Instead of fine-tuning, we should leverage **lighter-weight methods**:
+
+| Improvement Area | Current Status | Recommended Solution |
+|-----------------|----------------|---------------------|
+| **Prompt Optimization** | Basic prompts implemented | Systematic prompt engineering with few-shot examples |
+| **Context Enhancement** | Context-size calculator available | RAG system for similar test patterns |
+| **Quality Control** | Syntax validation implemented | Extended post-processing modules (Compiler + Test Runner) |
+| **Domain Patterns** | Single function handling | Template-based generation for different test types |
+| **Data Collection** | Test examples in `ExampleTests/` | Curate high-quality examples for future use |
+
+TODO REFERENCE AND SUGGESST THAT THIS COULD RESULT IN BETTER RESULTS: https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Benefits-of-chaining-LLMs
+
+### Recommendation Timeline
+
+**Short-term (Current Sprints)**
+- Focus on prompt optimization and RAG implementation
+- Enhance post-processing modules
+- Collect and manually curate high-quality test examples
+- No fine-tuning investment
+
+**Medium-term (After Data Collection)**
+- If we accumulate 1000+ verified examples, consider a **LoRA pilot** on a small model (e.g., Qwen2.5-Coder 3B)
+- Success criterion: ≥5% improvement in test pass rate vs. prompt-only approach
+
+**Long-term**
+- Full fine-tuning only if we have 10k+ verified examples
+- Consider domain-adaptive pre-training for Python testing specifically
+
+### Conclusion
+
+For the AMOS AI-Driven Testing project, fine-tuning represents **engineering overhead without proportional benefits**. The structured nature of unit test generation, already good baseline performance, and academic project constraints all argue against the complexity of a fine-tuning setup.
+
+**Final Recommendation**: Focus efforts on **prompt engineering, RAG integration, and enhanced post-processing modules**. These approaches are:
+- Faster to implement
+- More flexible to adapt
+- Require no special hardware
+- Likely to deliver better results for our specific use case
+
+Fine-tuning remains a future option once we have accumulated sufficient high-quality training data, but it should not be a priority for the current project phase.
