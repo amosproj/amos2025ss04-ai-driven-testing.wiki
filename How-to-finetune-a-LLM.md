@@ -168,3 +168,28 @@ The key is starting conservative and adjusting based on results – you can alwa
 ---
 
 ## 9. **When NOT to fine-tune**
+
+Fine-tuning is expensive to build, run and maintain.  
+Before you pull that trigger, walk through this checklist - if you answer **yes** to any item, use a lighter technique instead.
+
+| Question | Why it vetoes fine-tuning | Better alternative |
+|----------|--------------------------|--------------------|
+| Can prompt engineering or a few shot examples already reach ≥ 90 % of the desired quality? | You’re paying compute to hard-code what a prompt can express for free. | System / few-shot prompts, JSON mode |
+| Do you have fewer than **100–200** *excellent* examples? | The model will memorize, not generalize. | Few-shot prompting, RAG |
+| Does the task depend on facts that change daily / weekly? | Fine-tuning bakes information at train-time - outdated the moment you finish. | RAG, function calling to live APIs |
+| Is the goal to “teach” brand-new factual knowledge? | FT mostly adjusts *style*; it does not inject large knowledge graphs. | RAG, external knowledge bases |
+| Will the model need to stay in sync with a frequently updated base model? | Every upstream model release forces you to repeat the FT loop. | Stick with stock model + prompts |
+| Is the expected traffic low (≤ a few hundred calls / day)? | Engineering overhead outweighs runtime gains. | Prompting |
+
+### Cheat-sheet of lighter methods
+
+| Need | Drop-in solution |
+|------|-----------------|
+| Domain-specific facts | Retrieval-Augmented Generation (RAG) |
+| Deterministic JSON / XML output | Constrained decoding or structured prompts |
+| Corporate tone / style | System prompt + 2–3 in-context examples |
+| Up-to-the-minute data | Function calling ↔ APIs / databases |
+| Multistep workflows | Orchestration frameworks (LangChain, LangGraph, semantic-kernels) |
+
+### The golden rule:
+Fine-tune only when you need the model to **consistently behave differently** across thousands of interactions, and simpler methods have failed. It's a powerful tool, but often a sledgehammer where a scalpel would do.
