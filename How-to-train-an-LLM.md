@@ -60,6 +60,7 @@ SentencePiece [Kudo,Richardson](https://arxiv.org/abs/1808.06226)
 
 ## Transformers
 = a network-architecture  based on self-attention mechanisms. This is the component that actually decides what token in a given set has the highest correspondence with the query-token. Transformers translate tokens into semantic representations.
+![Transformer explanation](https://github.com/user-attachments/assets/5753cd4a-a1ed-4c29-8613-b06e92a79d46)
 
 [Vaswani](https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf)
 
@@ -175,11 +176,6 @@ Using multiple techniques to efficiently parallelize
 > Implementations can be found in DeepSpeed, PyTourch and Megatron-LM
 
 [Zhao 4.3](https://arxiv.org/pdf/2303.18223)
-
----
-# 4. Evaluation
-
-TODO:
 
 ---
 # Practical approach
