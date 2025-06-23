@@ -45,6 +45,7 @@ Evaluate the feasibility of running AI-based projects (especially LLMs) in Conti
 | Scalable | Works with self-hosted GPU runners |
 
 📚 Sources
+
 [Ollama Docs – Running Ollama in CI](https://github.com/ai-action/ollama-action)
 
 [GitHub Actions Documentation](https://docs.github.com/en/actions)
