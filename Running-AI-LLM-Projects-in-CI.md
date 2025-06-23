@@ -44,3 +44,15 @@ Evaluate the feasibility of running AI-based projects (especially LLMs) in Conti
 | Reusable | Prebuilt image can be shared across projects |
 | Scalable | Works with self-hosted GPU runners |
 
+📚 Sources
+[Ollama Docs – Running Ollama in CI](https://github.com/ai-action/ollama-action)
+
+[GitHub Actions Documentation](https://docs.github.com/en/actions)
+
+[awesome-local-llms (GitHub)](https://github.com/Mooler0410/LLMs-Local-LLMs)
+
+[ExecutionAgent by Jxmecy](https://github.com/Jxmecy/execution_agent)
+
+[Using Docker with GitHub Actions](https://docs.github.com/en/actions/publishing-packages/publishing-docker-images)
+
+[Self-hosted GitHub Runners](https://docs.github.com/en/actions/hosting-your-own-runners/about-self-hosted-runners)
