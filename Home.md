@@ -54,6 +54,7 @@ A list of all language models evaluated for use in the project.
 - [StarCoder](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/StarCoder)  
 - [Tinyllama](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/TinyLlama:-A-Compact-1.1B-Parameter-Language-Model)
 - [Qwen3](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Qwen3)
+- [OpenHermes2.5](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/OpenHermes-2.5)
 - [Smollm2](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Smollm2)
 
 ### General LLM Information
