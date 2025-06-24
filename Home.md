@@ -77,6 +77,10 @@ A list of all language models evaluated for use in the project.
 
 - [Benefits of chaining LLMs](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Benefits-of-chaining-LLMs)
 
+- [How to finetune a LLM](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-finetune-a-LLM)
+
+- [How to train an LLM](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-train-an-LLM)
+
 ### Integration Considerations
 
 - [Robot Framework](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Robot-Framework)  
