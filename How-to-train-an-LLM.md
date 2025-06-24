@@ -180,6 +180,9 @@ Using multiple techniques to efficiently parallelize
 ---
 # Practical approach
 
+## Best approach for our project
+In our case, we do not need a general Large-language-model. We need a language-model that is trained on englich, python-code, mark-down-code and mabey some 
+
 ## Train a small language Model (SLM) with specific smaller datasets
 An example is given in the step by step walk through on how to train a SLM with the tiny-stories Dataset. [Dandekar](https://www.youtube.com/watch?v=pOFcwcwtv3k) This also includes a Codelab. [DandekarCode](https://colab.research.google.com/drive/1k4G3G5MxYLxawmPfAknUN7dbbmyqldQv?usp=sharing) We could take this code, and add a few more data-sets for code generation in python, markdown, ... and train on that.
 
