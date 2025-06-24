@@ -191,6 +191,10 @@ Here the [TinyStories](https://arxiv.org/pdf/2305.07759) dataset is loaded. It i
 We should add additional data bases, for our specific use-case.
 
 ### Step 2: Tokenize the Dataset
+The dataset is transformed from normal language into encodings. This works in a similar way as the embedding model in [RAG](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Include-a-project-as-context). The tokenized and encoded data is then separated into batches/ shards, to have modular handling. Here the data is also split into `train`, `validation` and `test` sections. 
+
+### Step 3: Create Input-Output batches for the dataset
+A memory-map is created, to prevent memory leeks (from the wrong category) when accessing files. Input and output sequences are randomly created from the batches. The output sequence is always by one to the input data, as seen in the image on Transformers (Section 2)
 
 
 TODO: add a better, more in-depth instruction for what to change with the given code, to be able to train our own model.
