@@ -28,7 +28,7 @@ To enable iterative refinement, use the `--iterations` flag when running the mai
 python backend/main.py --model <model_index> --prompt_file <your_prompt.txt> --iterations <number_of_passes>
 ```
 
-*   `--iterations <number_of_passes>`: Specifies the total number of passes. For example, `--iterations 2` will perform the initial generation and one refinement pass.
+*   `--iterations <number_of_passes>`: Specifies the total number of passes. For example, `--iterations 2` will perform the initial generation and one refinement pass. 
 *   If the `--iterations` flag is omitted, it defaults to `1`, preserving the standard single-pass behavior.
 
 **Example: Two-Pass Refinement**
