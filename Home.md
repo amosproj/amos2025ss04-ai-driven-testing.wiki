@@ -38,6 +38,8 @@ Welcome to the amos2025ss04-ai-driven-testing wiki!
 
 - [Model System Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Module-System-Design)
 
+- [[Iterative Refinement (Multi‐Pass Generation)]]
+
 ### Metrics
 - [Code Complexity](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Code-Complexity)  
   Description of the code complexity metrics that will be used for evaluation.
