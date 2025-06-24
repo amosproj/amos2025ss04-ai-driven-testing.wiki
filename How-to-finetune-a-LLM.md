@@ -266,6 +266,8 @@ The chaining architecture with feedback loops naturally addresses many quality i
 - Full fine-tuning only if we have 10k+ verified examples
 - Consider domain-adaptive pre-training for Python testing specifically
 
+---
+
 ## 10. Conclusion
 
 For the AMOS AI-Driven Testing project, fine-tuning represents **engineering overhead without proportional benefits**. The structured nature of unit test generation, already good baseline performance, and academic project constraints all argue against the complexity of a fine-tuning setup.
