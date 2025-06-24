@@ -21,6 +21,8 @@ Best practices
 
 ## 2. Select a fine-tuning framework and strategy
 
+A fine-tuning framework is the “bread machine” that loads the model, feeds it your data, handles gradients and saves the new weights—so you don’t write hundreds of lines of PyTorch glue.
+
 ### Framework
 
 **For beginners:** Hugging Face Transformers
@@ -46,7 +48,7 @@ Best practices
 ### Recommendation
 Start with **Hugging Face Transformers** unless you have specific needs. It handles 90% of use cases and has the best learning resources.
 
-### Strategy
+### Strategy (what you actually change)
 
 | Strategy | Updated parameters | Typical GPU RAM | Strengths | Trade-offs | Popular libs / tools |
 |----------|--------------------|-------------------|-----------|------------|----------------------|
@@ -55,9 +57,11 @@ Start with **Hugging Face Transformers** unless you have specific needs. It hand
 | Full fine-tune (supervised fine-tune, SFT) | 100 % | ≈ 2 GB × (model B-params) (70 B → 140 GB) | Maximum quality; can alter every weight. | Expensive; risk of over-fitting or catastrophic forgetting. | HF Trainer, DeepSpeed |
 | Continue pre-training (domain-adaptive pre-training, DAPT) | 100 % | Same as SFT but often sharded across many GPUs | Best when data is unlabeled but domain-specific (legal corpora, medical papers). | Requires lots of compute. | DeepSpeed-Megatron, MosaicML, Megatron-LM |
 
+**Rule**: Unless you know exactly why you need something else, use Hugging Face + LoRA.
+
 ---
 
-## 4. Configure training hyperparameters
+## 3. Configure training hyperparameters
 
 Fine-tuning requires setting several key parameters that control how the model learns from your data.
 
@@ -88,7 +92,7 @@ The key is starting conservative and adjusting based on results – you can alwa
 
 ---
 
-## 5. **Run and Monitor Fine-tuning**
+## 4. **Run and Monitor Fine-tuning**
 
 ### What happens during training
 
@@ -112,7 +116,7 @@ The key is starting conservative and adjusting based on results – you can alwa
 
 ---
 
-## 6. **Evaluate**
+## 5. **Evaluate**
 
 ### Qualitative evaluation
 
@@ -128,7 +132,7 @@ The key is starting conservative and adjusting based on results – you can alwa
 
 ---
 
-## 7. **Deploy**
+## 6. **Deploy**
 
 ### Key considerations
 
@@ -147,7 +151,7 @@ The key is starting conservative and adjusting based on results – you can alwa
 
 ---
 
-## 8. **Common pitfalls and how to iterate**
+## 7. **Common pitfalls and how to iterate**
 
 ### Quick diagnosis guide
 
@@ -167,7 +171,7 @@ The key is starting conservative and adjusting based on results – you can alwa
 
 ---
 
-## 9. **When NOT to fine-tune**
+## 8. **When NOT to fine-tune**
 
 Fine-tuning is expensive to build, run and maintain.  
 Before you pull that trigger, walk through this checklist - if you answer **yes** to any item, use a lighter technique instead.
@@ -196,7 +200,7 @@ Fine-tune only when you need the model to **consistently behave differently** ac
 
 ---
 
-## 10. Fine-tuning for the AMOS AI-Driven Testing Project
+## 9. Fine-tuning for the AMOS AI-Driven Testing Project
 
 ### Project Context
 
@@ -262,7 +266,7 @@ The chaining architecture with feedback loops naturally addresses many quality i
 - Full fine-tuning only if we have 10k+ verified examples
 - Consider domain-adaptive pre-training for Python testing specifically
 
-### Conclusion
+## 10. Conclusion
 
 For the AMOS AI-Driven Testing project, fine-tuning represents **engineering overhead without proportional benefits**. The structured nature of unit test generation, already good baseline performance, and academic project constraints all argue against the complexity of a fine-tuning setup.
 
