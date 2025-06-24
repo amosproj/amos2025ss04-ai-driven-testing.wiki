@@ -194,10 +194,30 @@ We should add additional data bases, for our specific use-case.
 The dataset is transformed from normal language into encodings. This works in a similar way as the embedding model in [RAG](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Include-a-project-as-context). The tokenized and encoded data is then separated into batches/ shards, to have modular handling. Here the data is also split into `train`, `validation` and `test` sections. 
 
 ### Step 3: Create Input-Output batches for the dataset
-A memory-map is created, to prevent memory leeks (from the wrong category) when accessing files. Input and output sequences are randomly created from the batches. The output sequence is always by one to the input data, as seen in the image on Transformers (Section 2)
+A memory-map is created, to prevent memory leeks (from the wrong category) when accessing files. Input and output sequences are randomly created from the batches. The output sequence is always by one to the input data, as seen in the image on Transformers (Section 2 Image purple)
 
+### Step 4: Define the LM Model Architecture
+multiple calsses and functions are combined into a Transformer `Block()` with the order `LayerNorm → Self-Attention → LayerNorm → MLP`
 
-TODO: add a better, more in-depth instruction for what to change with the given code, to be able to train our own model.
+The classes are defined as follows:
+-  First is the Layer-norm (Section 2). 
+- The CausalSelfAttention() is the implementation of self-assertion (Section 2 Image Orange). Here Multi-Head Attention is used, to capture different aspects of the input sequence simultaneously and capture multiple types of relationships.
+- The Multi-Layer Perceptron (MLP) expands the dimensions, applies the activation function and then contracts the size back to the original (Section 2 Image blue)
+
+After defining the individual Transformer Blocks, the Generative Pre-trained Transformer (GPT) configuration is set and the model structure is initialized. The GPT class defines methods for initialization, generating new tokens based on input
+
+### Step 5: Define the loss function
+This measures how far the models predictions are away from the current state
+
+### Step 6 & 7: Define LM Training Configuration
+- set core training Parameters
+- optimize execution for hardware
+- set learning rate components with a scheduler
+
+### Step 8: (Pre-)train the LM
+- execute the training loop for the given data
+- save the model state after each iteration of the loop
+- make sure that train_loss and validation_loss stay similar, to avoid over-fitting
 
 ---
 ### Other Sources
