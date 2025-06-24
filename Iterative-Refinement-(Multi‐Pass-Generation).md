@@ -1,5 +1,3 @@
-# Iterative Refinement (Multi-Pass Generation)
-
 This page describes the iterative processing feature, which enables the system to use a Large Language Model's (LLM) output as the input for a subsequent query. This creates a powerful loop for refining results, performing self-correction, or chaining sequential tasks.
 
 ## 1. Overview
