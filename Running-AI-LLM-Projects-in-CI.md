@@ -7,7 +7,7 @@ Evaluate the feasibility of running AI-based projects (especially LLMs) in Conti
 - Running AI models, especially LLMs, inside CI pipelines **is feasible and increasingly common**.
 - Projects like [Ollama](https://ollama.com) and `transformers` support containerized execution, making them well-suited for CI integration.
 - Self-hosted runners with GPU support allow for local inference workloads within CI jobs.
-- A **strong and reusable approach** is to **Dockerize your AI project**, so it can be run across different GitHub Actions pipelines as a prebuilt image.
+- A **strong and reusable approach** is to **Dockerize tge AI project**, so it can be run across different GitHub Actions pipelines as a prebuilt image. However, we do need appropriate modules for the interaction with the CI-Pipeline
 
 ---
 
@@ -35,7 +35,7 @@ Evaluate the feasibility of running AI-based projects (especially LLMs) in Conti
 
 ### 📦 Recommended Approach: Dockerize the AI Project
 
-**Dockerizing your app** makes it:
+**Dockerizing the app** makes it:
 
 | Benefit | Description |
 |---------|-------------|
