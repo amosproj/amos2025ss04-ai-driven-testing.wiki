@@ -19,7 +19,7 @@ First make sure that the status is working.
 
 ## Release the release candidate:
 
-1. When decided to release (by PO or Devs, TBD): Merge pull request into **main**
+1. When decided to release (by PO): Merge pull request into **main**
 1. Go to: https://github.com/amosproj/amos2025ss04-ai-driven-testing/releases
 2. Draft a new release
 3. Make sure target is **main**
