@@ -224,5 +224,3 @@ This measures how far the models predictions are away from the current state
 - a good overview [Talebi](https://www.youtube.com/watch?v=ZLbVdvOoTKM)
 - an immensly useful paper [Zhao](https://arxiv.org/pdf/2303.18223)
 - an example of going through the code of a GPT [Karpathy](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=5307s)
-
-TODO: ad graphical elements, to better understand the process.
