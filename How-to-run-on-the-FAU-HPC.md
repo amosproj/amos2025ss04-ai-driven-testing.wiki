@@ -1,5 +1,6 @@
 # Instructions for dummies:
-0. Get an account.
+0. Get an account. TODO: Somebody of our team already organized this, so we can just ask them how the process was for completion sake. 
+You can get an account via ...
 
 1. FAU Students can log in to the [HCP Portal](https://portal.hpc.fau.de/) with a connection via their "Benutzererkennung".
 There you can accept pending invitations and your account will be set up within the next day.
@@ -10,6 +11,7 @@ I think we need to run on [TinyGPU](https://doc.nhr.fau.de/clusters/tinygpu/) si
 
 3. Connect
 While off campus (not in FAU.fm or Eduram): cshpc.rrze.fau.de 
+When on campus: 
 
 
 # How the cluster works (very basic understanding)
