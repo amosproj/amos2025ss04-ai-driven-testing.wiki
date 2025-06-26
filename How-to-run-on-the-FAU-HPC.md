@@ -1,8 +1,29 @@
 # Instructions for dummies:
+0. Get an account.
+
 1. FAU Students can log in to the [HCP Portal](https://portal.hpc.fau.de/) with a connection via their "Benutzererkennung".
+There you can accept pending invitations and your account will be set up within the next day.
+Once your account has been set up, you can also view it here. 
 
 2. Choosing what cluster to run on. 
 I think we need to run on [TinyGPU](https://doc.nhr.fau.de/clusters/tinygpu/) since the others require more specific application forums and may shoot above our use-case.
+
+3. Connect
+While off campus (not in FAU.fm or Eduram): cshpc.rrze.fau.de 
+
+
+# How the cluster works (very basic understanding)
+"All clusters at NHR@FAU use the [batch system Slurm](https://doc.nhr.fau.de/batch-processing/batch_system_slurm/) for resource management and job scheduling.
+When logging into an HPC system, you are placed on a login node. From there, you can manage your data, set up your workflow, and prepare and submit jobs."
+
+A **batch-job** consist of resource requirements, max job runtime, setup of environment, commands for applications to run. This is written into the job script.
+
+`sbatch [options] <job_script>`
+
+We will probilby urse tinygpu, so we should use `sbatch.tinygpu` instead of `sbatch`.
+
+After submission, sbatch will output a unique job ID
+
 
 # Definitions for better understanding:
 **NHR user** 
