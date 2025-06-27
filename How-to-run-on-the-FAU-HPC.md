@@ -1,29 +1,30 @@
 # Instructions:
-0. Get an account. TODO: Somebody of our team already organized this, so we can just ask them how the process was for completion sake. 
+### 0. Get an account. 
+TODO: Somebody of our team already organized this, so we can just ask them how the process was for completion sake. 
 You can get an account via ...
 
-1. FAU Students can log in to the [HCP-Portal](https://portal.hpc.fau.de/ui/user) with a connection via their "Benutzererkennung".
+### 1.HCP-Portal
+FAU Students can log in to the [HCP-Portal](https://portal.hpc.fau.de/ui/user) with a connection via their "Benutzererkennung".
 There you can accept pending invitations and your account will be set up within the next day.
 Once your account has been set up, you can also view it here. 
 
-2. Choosing what cluster to run on. 
+### 2. Choosing what cluster to run on. 
 I think we need to run on [TinyGPU](https://doc.nhr.fau.de/clusters/tinygpu/) since the others require more specific application forums and may shoot above our use-case.
 
-3. SSH setup:
+### 3. SSH setup:
 Create an SSH Key via a Terminal/Powershell/ect `ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_nhr_fau`
 You need to enter a password twice. Then you will recieve a message like:
 
 `Your identification has been saved in EXAMPLE_LOCATION_fau
 Your public key has been saved in EXAMPLE_LOCATION_fau.pub***
-The key fingerprint is:
-***
+The key fingerprint is: ***
 The key's randomart image is: ***`
 
 Save the information.
 
 Navigate to the `EXAMPLE_LOCATION` and open the `.pub` file. 
 
-4. Connect
+### 4. Seccure Connection
 While off campus (not in FAU.fm or Eduram): cshpc.rrze.fau.de 
 When on campus: 
 - Go back to the [HCP-Portal](https://portal.hpc.fau.de/ui/user).
@@ -32,6 +33,17 @@ When on campus:
 - Give your connection a name, such that you can access it.
 - Click on submit.
 The result should be return a `Distribution Interval Time` notice. Additionally it should display your Alias and a Fingerprint.
+
+### 5. Connecting
+TODO: https://doc.nhr.fau.de/access/ssh-command-line/#template-for-connecting-to-cluster-nodes
+
+
+# More complicated methods:
+### With Templates:
+Configure the Template
+- The NHR provides a [template](https://doc.nhr.fau.de/access/ssh-command-line/#template-for-connecting-to-hpc-systems). This should be copied and saved as `config.`
+- The connection to every computing cluster has a section `User <HPC account>`. Replace all occurrences of `<HPC account>` in the file with the `HCP-Account`-name. This can be found under [HCP-Portal](https://portal.hpc.fau.de/ui/user) `Your accounts` $\longrightarrow$ `Active accounts` $\longrightarrow$ `Account details` $\longrightarrow$ `HPC-Account:`.
+- If the name of your private SSH-Key is **not** `id_ed25519_nhr_fau` or if it is not in the `~/.ssh/` folder, make sure to set your private SSH-Key location instead of `~/.ssh/id_ed25519_nhr_fau` at the `IdentityFile` occurrences.
 
 TODO: Add screenshots
 TODO: Next steps [HCP INFO](https://doc.nhr.fau.de/hpc-portal/#the-user-tab) and [Commandline steps](https://doc.nhr.fau.de/access/ssh-command-line/)
