@@ -63,13 +63,23 @@ TODO: https://doc.nhr.fau.de/access/ssh-command-line/#template-for-connecting-to
 1.2 Edit this file with 
 > `cat >> myFile.py`
 
-1.3 Enter all the content you want and press `cntr + D`
+1.3 Enter all the content you want and press `cntr + D` to exit the editor mode.
 > `print("Hello World!")`
 
-2.1 Create a .sh file to execute the other file
+2.1 Check for available modlues
+> `module avail`
+
+2.2 Altivate the currrent python version
+> `module load python/3.12-conda`
+
+2.3 Check if it is actually loaded
+> `python --version`
+
+
+3.1 Create a .sh file to execute the other file
 > `touch submit.sh`
 
-2.2 Enter the necessary sbatch information and the commands to execute. 
+3.2 Enter the necessary sbatch information and the commands to execute. Enter the exact python version you just checked for.
 > #!/bin/bash
 #SBATCH --job-name=hello_world
 #SBATCH --nodes=1
@@ -80,19 +90,24 @@ TODO: https://doc.nhr.fau.de/access/ssh-command-line/#template-for-connecting-to
 #SBATCH --error=%x_%j.err
 #SBATCH --gres=gpu:1
 
-> module load python/3.12
+module load python/3.12.9
 
-> python myFile.py 
+python myFile.py 
 
 
-2.3 Make the submission script executable in the terminal
+3.3 Make the submission script executable in the terminal
 > `chmod +x submit.sh`
 
-2.4 Submit the job
+3.4 Submit the job
 > `sbatch submit.sh`
 
+4.1 Check if it worked in the [HCP-Portal](https://portal.hpc.fau.de/ui/user) you can also see that a job has been run and the details of the job.
 
+4.2 When a job is done you can see the results when logged into the `@tinyx` cluster. You can see all files with 
+> `ll`
 
+4.3 You can choose to view a file called `hello_worls_JOBNUMBER.err` containing any error outputs or `hello_worls_JOBNUMBER.out` containing any normal outputs. 
+> `cat FILENAME`
 
 
 # More complicated methods:
