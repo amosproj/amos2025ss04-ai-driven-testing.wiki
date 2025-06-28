@@ -53,14 +53,50 @@ We want to use [TinyGPU](https://doc.nhr.fau.de/clusters/tinygpu/), since the ot
 
 Now you should be having a `USERNAME@tinyx` as the beginning of your terminal.
 
-
-
 TODO: https://doc.nhr.fau.de/access/ssh-command-line/#template-for-connecting-to-cluster-nodes
+
+---
+# How to execute programs from the terminal
+1.1 Create the file you want to execute
+> `touch myFile.py`
+
+1.2 Edit this file with 
+> `cat >> myFile.py`
+
+1.3 Enter all the content you want and press `cntr + D`
+> `print("Hello World!")`
+
+2.1 Create a .sh file to execute the other file
+> `touch submit.sh`
+
+2.2 Enter the necessary sbatch information and the commands to execute. 
+> #!/bin/bash
+#SBATCH --job-name=hello_world
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=1
+#SBATCH --time=00:01:00
+#SBATCH --output=%x_%j.out
+#SBATCH --error=%x_%j.err
+#SBATCH --gres=gpu:1
+
+> module load python/3.12
+
+> python myFile.py 
+
+
+2.3 Make the submission script executable in the terminal
+> `chmod +x submit.sh`
+
+2.4 Submit the job
+> `sbatch submit.sh`
+
+
 
 
 
 # More complicated methods:
-### With Templates:
+Acess from outside the unitversity network
 
 
 TODO: Add screenshots
