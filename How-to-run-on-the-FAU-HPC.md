@@ -34,8 +34,25 @@ When on campus:
 - Click on submit.
 The result should be return a `Distribution Interval Time` notice. Additionally it should display your Alias and a Fingerprint.
 
-### 5. Connecting
+### 5. Connecting (in theory)
+1. Connecting to csnhr.nhr.fau.de (This is neccacary, since direct connection to nodes is not possible):
+Paste this command in the terminal: `ssh csnhr.nhr.fau.de`
+You will receive a message with a key fingerprint. Verify, that this fingerprint matches one of the given ones in the (Hostkey Fingerprints)[https://doc.nhr.fau.de/access/ssh-hostkeys/] in section csnhr.nhr.fau.de.
+
+2. Next we need to connect to a specific cluster. 
+
+(Alternative to 1. & 2.)
+you can connect via ProxyJump in 1 step:
+`ssh -X -J USERNAME@cahpc.rrze.fau.de USERNAME@CLUSTERNAME`
+
+### 6. Setup port forwarding to a cluster frontend or node (Ignore)
+
+
+
+
+
 TODO: https://doc.nhr.fau.de/access/ssh-command-line/#template-for-connecting-to-cluster-nodes
+
 
 
 # More complicated methods:
