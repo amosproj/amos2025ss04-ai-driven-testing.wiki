@@ -1,4 +1,4 @@
-# Instructions:
+# Instructions to connect:
 ### 0. Get an account. 
 TODO: Somebody of our team already organized this, so we can just ask them how the process was for completion sake. 
 You can get an account via ...
@@ -34,20 +34,27 @@ When on campus:
 - Click on submit.
 The result should be return a `Distribution Interval Time` notice. Additionally it should display your Alias and a Fingerprint.
 
-### 5. Connecting (in theory)
-1. Connecting to csnhr.nhr.fau.de (This is neccacary, since direct connection to nodes is not possible):
-Paste this command in the terminal: `ssh csnhr.nhr.fau.de`
-You will receive a message with a key fingerprint. Verify, that this fingerprint matches one of the given ones in the (Hostkey Fingerprints)[https://doc.nhr.fau.de/access/ssh-hostkeys/] in section csnhr.nhr.fau.de.
+### 5. Configure the Template
+The config is essential for a connection.
+- The NHR provides a [template](https://doc.nhr.fau.de/access/ssh-command-line/#template-for-connecting-to-hpc-systems). This should be copied and saved as `config`. Do not save this as a file that only has the name `config` , not `config.` or anything like `config.txt`.
+- The connection to every computing cluster has a section `User <HPC account>`. Replace all occurrences of `<HPC account>` in the file with the `HCP-Account`-name. This can be found under [HCP-Portal](https://portal.hpc.fau.de/ui/user) `Your accounts` $\longrightarrow$ `Active accounts` $\longrightarrow$ `Account details` $\longrightarrow$ `HPC-Account:`.
+- Place the file in the same location , where the private and public SSH Keys are saved.
+- If the name of your private SSH-Key is **not** `id_ed25519_nhr_fau` or if it is not in the `~/.ssh/` folder, make sure to set your private SSH-Key location instead of `~/.ssh/id_ed25519_nhr_fau` at the `IdentityFile` occurrences.
+
+### 6. Connecting 
+After creating the `config` file and the public and private SSH keys:
+1. Connecting to csnhr.nhr.fau.de (This is necassary, since direct connection to nodes is not possible):
+- Paste this command in the terminal: `ssh csnhr.nhr.fau.de`
+- You will receive a message `Enter passphrase for key 'EXAMPLE_LOCATION_fau':`
+- Enter your password (the one for that specific SSH key).
+- Then you will revive a lot of `System information` and a ` Welcome at "csnhr.nhr.fau.de".`.
 
 2. Next we need to connect to a specific cluster. 
+(use `ctrl + D` to exit `csnhr`)
+- connect to the correct cluster. 
+- We want to use TinyGPU, so we use the command `ssh tinyx` in the terminal. More commands to connect to other clusters can be fund at (Connecting to one of the cluster frontend nodes)[https://doc.nhr.fau.de/access/ssh-command-line/#testing-the-connection].
 
-(Alternative to 1. & 2.)
-you can connect via ProxyJump in 1 step:
-`ssh -X -J USERNAME@cahpc.rrze.fau.de USERNAME@CLUSTERNAME`
-
-### 6. Setup port forwarding to a cluster frontend or node (Ignore)
-
-
+Now you should be having a `USERNAME@tinyx` as the beginning of your terminal.
 
 
 
@@ -57,10 +64,7 @@ TODO: https://doc.nhr.fau.de/access/ssh-command-line/#template-for-connecting-to
 
 # More complicated methods:
 ### With Templates:
-Configure the Template
-- The NHR provides a [template](https://doc.nhr.fau.de/access/ssh-command-line/#template-for-connecting-to-hpc-systems). This should be copied and saved as `config.`
-- The connection to every computing cluster has a section `User <HPC account>`. Replace all occurrences of `<HPC account>` in the file with the `HCP-Account`-name. This can be found under [HCP-Portal](https://portal.hpc.fau.de/ui/user) `Your accounts` $\longrightarrow$ `Active accounts` $\longrightarrow$ `Account details` $\longrightarrow$ `HPC-Account:`.
-- If the name of your private SSH-Key is **not** `id_ed25519_nhr_fau` or if it is not in the `~/.ssh/` folder, make sure to set your private SSH-Key location instead of `~/.ssh/id_ed25519_nhr_fau` at the `IdentityFile` occurrences.
+
 
 TODO: Add screenshots
 TODO: Next steps [HCP INFO](https://doc.nhr.fau.de/hpc-portal/#the-user-tab) and [Commandline steps](https://doc.nhr.fau.de/access/ssh-command-line/)
