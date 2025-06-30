@@ -15,6 +15,7 @@ Welcome to the User and Developer Guide for the AMOS SS 2025 AI-Driven Testing p
     *   [2.4 Code Quality & Testing](#24-code-quality--testing)
     *   [2.5 Contributing](#25-contributing)
     *   [2.6 Key Technologies & Tools Summary](#26-key-technologies--tools-summary)
+    *   [2.7 How to review Code](#27-how-to-review-code)
 3.  [Troubleshooting](#troubleshooting)
 4.  [Further Information](#further-information)
 
@@ -284,7 +285,48 @@ Changes to frontend or backend code might require rebuilding the respective imag
 *   **Version Control:** Git.
 *   **Orchestration:** Docker Compose.
 
+### 2.7 How to review code
+
+Peer Code Review Checklist
+
+Use this checklist to conduct thorough, effective, and collaborative code reviews. The goal is not just to find bugs, but to improve the codebase and learn from each other.
+
 ---
+
+The Golden Rules of Reviewing
+
+* **Collaborate, Don't Criticize:** Approach the review as a discussion aimed at improving the code together.
+* **Be Kind and Empathetic:** Remember there's a person on the other side of the screen. Phrase feedback constructively.
+* **Offer Suggestions, Not Demands:** Ask questions rather than making statements. Instead of "Fix this," try "What do you think about trying this approach instead?"
+* **Prioritize:** Focus on what's important. Distinguish between critical issues and minor style preferences (nits).
+
+Actual checklist:
+---
+Is the CICD done:
+-   [ ] **CI/CD Pipeline Green:** Have all automated checks (linting, tests, builds) passed? Let the robots do the easy work first.
+
+Does the Code fulfil its goal:
+-   [ ] Does the code achieve its stated goal and meet all requirements?
+-   [ ] Have potential edge cases been considered and handled? (e.g., null inputs, empty lists, zero values)
+-   [ ] Is the error handling robust? Does it provide useful information without exposing sensitive data?
+-   [ ] Have you manually tested the changes if possible, or are you confident in the automated test coverage?
+
+Code Quality: 
+-   [ ] Is the code easy to understand? Is the logic clear and straightforward?
+-   [ ] Are variable, function, and class names descriptive and unambiguous?
+-   [ ] Is the code well-organized and modular? Does it follow the Single Responsibility Principle?
+-   [ ] Is there any duplicated code that could be refactored into a shared function or class (DRY Principle)?
+-   [ ] Are comments present where the code's purpose is not immediately obvious? Do they explain the *why*, not the *what*?
+-   [ ] Has dead or commented-out code been removed?
+
+Last touch ups:
+-   [ ] **Review your comments:** Are they constructive and clear?
+-   [ ] **Distinguish blockers from nits:** Clearly label comments that *must* be addressed versus minor suggestions for future improvement. Use prefixes like `[Blocking]` or `[Nitpick]`.
+-   [ ] **Acknowledge good work:** Leave a positive comment on things you liked!
+
+
+---
+
 
 ## 3. Troubleshooting
 
