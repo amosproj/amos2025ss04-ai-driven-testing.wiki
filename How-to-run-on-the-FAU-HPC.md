@@ -19,16 +19,16 @@ The key's randomart image is: ***`
 Save the information.
 
 Navigate to the `EXAMPLE_LOCATION` and open the `.pub` file. 
+[More Information](https://doc.nhr.fau.de/access/ssh-command-line/)
 
-### 3. Seccure Connection
-While off campus (not in FAU.fm or Eduram): cshpc.rrze.fau.de 
-When on campus: 
+### 3. Secure Connection
 - Go back to the [HCP-Portal](https://portal.hpc.fau.de/ui/user).
 - Click on Add new SSH Key
 - Copy everything from the `.pup` file into Key Content.
 - Give your connection a name, such that you can access it.
 - Click on submit.
 The result should be return a `Distribution Interval Time` notice. Additionally it should display your Alias and a Fingerprint.
+[More information](https://doc.nhr.fau.de/hpc-portal/#the-user-tab)
 
 ### 4. Configure the Template
 The config is essential for a connection.
@@ -38,6 +38,7 @@ The config is essential for a connection.
 - If the name of your private SSH-Key is **not** `id_ed25519_nhr_fau` or if it is not in the `~/.ssh/` folder, make sure to set your private SSH-Key location instead of `~/.ssh/id_ed25519_nhr_fau` at the `IdentityFile` occurrences.
 
 ### 5. Connecting to csnhr.nhr.fau.de
+> The following steps work when you are in an official FAU network (FAU.fm or Eurodam), and when you are on a personal network.
 After creating the `config` file and the public and private SSH keys. This is a prerequisite setup step, to configure everything.
 - Paste this command in the terminal: `ssh csnhr.nhr.fau.de`
 - You will receive a message `Enter passphrase for key 'EXAMPLE_LOCATION_fau':`
@@ -53,7 +54,6 @@ We want to use [TinyGPU](https://doc.nhr.fau.de/clusters/tinygpu/), since the ot
 
 Now you should be having a `USERNAME@tinyx` as the beginning of your terminal.
 
-TODO: https://doc.nhr.fau.de/access/ssh-command-line/#template-for-connecting-to-cluster-nodes
 
 ---
 # How to execute programs from the terminal
@@ -114,12 +114,6 @@ python myFile.py
 Acess from outside the unitversity network
 
 
-TODO: Add screenshots
-TODO: Next steps [HCP INFO](https://doc.nhr.fau.de/hpc-portal/#the-user-tab) and [Commandline steps](https://doc.nhr.fau.de/access/ssh-command-line/)
-
-
-
-
 # How the cluster works (very basic understanding)
 "All clusters at NHR@FAU use the [batch system Slurm](https://doc.nhr.fau.de/batch-processing/batch_system_slurm/) for resource management and job scheduling.
 When logging into an HPC system, you are placed on a login node. From there, you can manage your data, set up your workflow, and prepare and submit jobs."
@@ -140,3 +134,6 @@ After submission, sbatch will output a unique job ID
 # Important Links:
 [AMOS HCP Info](https://docs.google.com/document/d/1SVWRx5LEc78m_fcPTkZtGSMjGfgQ8z95fiqk-WOHG3E/edit?tab=t.0)
 [HCP Homepage](https://doc.nhr.fau.de/getting_started/)
+
+
+TODO: Add screenshots
