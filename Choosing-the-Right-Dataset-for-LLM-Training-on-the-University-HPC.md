@@ -128,4 +128,21 @@ The Stack v2 represents a paradigm shift in code dataset curation, addressing th
 
 # 3. Sources
 
+## Primary Dataset
 - [The Stack v2](https://huggingface.co/datasets/bigcode/the-stack-v2)
+- [The Stack v2 (Deduplicated)](https://huggingface.co/datasets/bigcode/the-stack-v2-dedup)
+- [The Stack v2 Train Full IDs](https://huggingface.co/datasets/bigcode/the-stack-v2-train-full-ids)
+- [The Stack v2 Train Smol IDs](https://huggingface.co/datasets/bigcode/the-stack-v2-train-smol-ids)
+
+## Alternative Datasets
+- [StarCoder Data](https://huggingface.co/datasets/bigcode/starcoderdata)
+- [The Stack v1](https://huggingface.co/datasets/bigcode/the-stack)
+- [CodeParrot Clean](https://huggingface.co/datasets/codeparrot/codeparrot-clean)
+- [CodeSearchNet](https://huggingface.co/datasets/code-search-net/code_search_net)
+- [Python Code Instructions](https://huggingface.co/datasets/iamtarun/python_code_instructions_18k_alpaca)
+- [GitHub Code](https://huggingface.co/datasets/codeparrot/github-code)
+
+## Related Resources
+- [BigCode Project](https://bigcode-project.org/)
+- [ScanCode Toolkit](https://scancode-toolkit.readthedocs.io/)
+- ["Am I In The Stack?" Verification System](https://huggingface.co/spaces/bigcode/in-the-stack)
