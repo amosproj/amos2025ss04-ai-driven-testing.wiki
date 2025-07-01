@@ -109,6 +109,7 @@ python myFile.py
 4.3 You can choose to view a file called `hello_worls_JOBNUMBER.err` containing any error outputs or `hello_worls_JOBNUMBER.out` containing any normal outputs. 
 > `cat FILENAME`
 
+More info on monitoring your jobs can be found at the [Job monitoring with ClusterCockpit](https://doc.nhr.fau.de/job-monitoring-with-clustercockpit/)
 
 # How the cluster works (very basic understanding)
 "All clusters at NHR@FAU use the [batch system Slurm](https://doc.nhr.fau.de/batch-processing/batch_system_slurm/) for resource management and job scheduling.
@@ -127,6 +128,9 @@ After submission, sbatch will output a unique job ID
 **NHR user** 
 = a scientist or researcher affiliated with a German university who utilizes the computing resources and services provided by the National High Performance Computing (NHR) network.
 
+**Batch System [Slurm](https://doc.nhr.fau.de/batch-processing/batch_system_slurm/#attach-to-a-running-job)**
+= for resource management and job scheduling, aka handling querying and priority of jobs.
+
 # The HCP Hardware:
 ## [HPC clusters and systems](https://hpc.fau.de/systems-services/documentation-instructions/clusters/)
 | Cluster name | #nodes | target applications | Parallel filesystem | Local harddisks | description |
@@ -139,9 +143,14 @@ After submission, sbatch will output a unique job ID
 | TinyFat (Tier3) | 47 | large memory requirements | No | Yes (SSDs) | for applications requiring large amounts of memory; each node has 256 or 512 gigabytes of main memory |
 
 ### [TinyGPU](https://doc.nhr.fau.de/clusters/tinygpu/):
-- This cluster consist of many different hosts that have Nvidia GPUs (Nvidia RTX 2080 Ti (11 GB), Nvidia Tesla V100 (32GB), Nvidia Geforce RTX3080 (10GB), Nvidia A100 (40GB)) and different CPUs (ntel Xeon Gold 6134, Intel Xeon Gold 6226R, AMD EPYC 7662)
+- This cluster consist of many different hosts that have Nvidia GPUs (Nvidia RTX 2080 Ti (11 GB), Nvidia Tesla V100 (32GB), Nvidia Geforce RTX3080 (10GB), Nvidia A100 (40GB)) and different CPUs (Intel Xeon Gold 6134, Intel Xeon Gold 6226R, AMD EPYC 7662)
 - When running a Job, you need to specify how many GPUs you want to run on
 - it is possible to run interactive jobs
+
+# Are we able to train an LLM?
+- As students we have the _Tier3 Grundversorgung_. There are restriction to what clusters we have access, but we have access to Tinyx and mainly need this for our application, since training a LLM is mostly done on GPUs.
+- We need to stick to the maximum number of usage for a job, which is 24h. An individual training-cycle can not exceed this. (This is not a problem, but just something to keep in mind)
+- The training we are proposing dose not seem to be prohibited by the FAU-NHR, since this is part of our student-work for AMOS.
 
 
 # Important Links:
