@@ -10,7 +10,7 @@ This page documents the performance, resource usage, and test results of various
 | **Generation time** | 35.85 s | 96.0 s | 207.65 s | 3129.37 s |
 | **CCC (Calculated output test score)** | 67 | 102 | 32 | 0 |
 | **MCC (Calculated output test score)** | 5 | 9 | 4 | 0 |
-| **Max memory used by Docker container** | 0.98 GB | 3.90 GB | 4.9 GB | 13.20 GB |
+| **Max memory (RAM) used by Docker container** | 0.98 GB | 3.90 GB | 4.9 GB | 13.20 GB |
 | **Total downloaded memory (LLM image)** | 638 MB | 3.29 GB | 3.52 GB | 11.1 GB |
 | **GitHub Actions run** | [Link](https://github.com/amosproj/amos2025ss04-ai-driven-testing/actions/runs/15956092053/job/45002585807) | [Link](https://github.com/amosproj/amos2025ss04-ai-driven-testing/actions/runs/15956285160) | [Link](https://github.com/amosproj/amos2025ss04-ai-driven-testing/actions/runs/15956420200/job/45003315496) | [Link](https://github.com/amosproj/amos2025ss04-ai-driven-testing/actions/runs/15956847330/job/45004258417) |
 
