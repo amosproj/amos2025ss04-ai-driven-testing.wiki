@@ -125,3 +125,7 @@ Comparative analysis based on StarCoder2 training results demonstrates The Stack
 The Stack v2 represents a paradigm shift in code dataset curation, addressing the fundamental challenges of scale, quality, and legal compliance that have historically limited LLM training effectiveness. Its sophisticated deduplication algorithms, comprehensive license management, and HPC-optimized architecture make it the definitive choice for training production-grade code generation models. While alternative datasets serve specific niche applications, The Stack v2's combination of scale, quality, and technical sophistication establishes it as the new standard for code LLM training datasets.
 
 ---
+
+# 3. Sources
+
+- (The Stack v2)[https://huggingface.co/datasets/bigcode/the-stack-v2]
