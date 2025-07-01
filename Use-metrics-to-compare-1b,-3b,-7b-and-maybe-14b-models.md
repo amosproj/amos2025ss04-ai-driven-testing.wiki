@@ -25,3 +25,68 @@ This page documents the performance, resource usage, and test results of various
 All tests were executed on GitHub Actions CI runners to ensure:
 - A controlled, reproducible environment.
 - Consistent hardware and memory limitations across model runs.
+
+## 🧠 tinyllama:1.1b (1B model)
+
+- **Architecture & Training**  
+  Pretrained on ~1 trillion tokens (3 epochs), built on Llama 2 architecture using FlashAttention and Lit‑GPT for inference speed.
+- **Benchmarks**  
+  - Average ≈ 52.99 on HellaSwag, WinoGrande, ARC, MMLU and others.  
+  - MMLU: ~25.9; BBH: ~29.3; HumanEval: ~9.15.
+
+---
+
+## 🧑‍💻 qwen2.5-coder:3b-instruct-q8_0 (3B model)
+
+- **Family & Training**  
+  Part of Qwen 2.5‑Coder series, pretrained on > 5.5 trillion tokens; supports 0.5–32B sizes.
+- **Specialization**  
+  Instruction-tuned for code (generation, reasoning, repair) spanning 40+ languages.
+- **Benchmarks**  
+  Achieves state-of-the-art across ≥10 code tasks; Qwen2.5‑Coder‑3B-Pass@1 ≈ 45.1% on HumanEval and 30.2% on MBPP in community reports.
+
+---
+
+## mistral_7b-instruct-v0.3-q3_K_M (7B model)
+
+- **Architecture & Licensing**  
+  Fine‑tuned instruct model based on Mistral‑7B‑v0.3, with 32K context window and function-calling support; Apache 2.0 license.
+- **Performance Highlights**  
+  Outperforms Llama 2 13B and even Llama 1 34B on multiple benchmarks; strong across code and general tasks.
+- **Efficiency Benchmarks**  
+  LLM‑Explorer score ≈ 0.44; VRAM footprint ≈ 14.5 GB.
+
+---
+
+## phi4-reasoning (14B model)
+
+- **Development & Purpose**  
+  Azure/Open-source 14B reasoning model from Phi‑4 series, trained with chain-of-thought SFT and RLHF ("Plus" variant).
+- **Benchmarks & Comparison**  
+  Excelled on complex reasoning: AIME (2022–25), GPQA, OmniMath, Maze, 3SAT, TSP, HumanEvalPlus, MMLU‑Pro, etc.
+- **Notable Results**  
+  Outperforms enormous models (e.g., DeepSeek‑R1 at 671B) on AIME and competitive vs o3‑mini and Claude 3.7 Sonnet.  
+  Benchmarks show strong edge-device readiness with quantization support.
+
+
+## 📚 Sources
+
+### 🧠 TinyLlama
+- [All About TinyLlama 1.1B – Analytics Vidhya](https://quantumailabs.net/all-about-tinyllama-1-1b-analytics-vidhya/?utm_source=chatgpt.com)
+- [TinyLlama Evaluation Results – GitHub](https://github.com/jzhang38/TinyLlama/blob/main/EVAL.md?utm_source=chatgpt.com)
+- [TinyLlama Paper – arXiv:2401.02385](https://arxiv.org/abs/2401.02385?utm_source=chatgpt.com)
+
+### 👨‍💻 Qwen2.5-Coder-3B
+- [Qwen2.5-Coder-3B-Instruct GGUF – Hugging Face](https://huggingface.co/Triangle104/Qwen2.5-Coder-3B-Instruct-Q8_0-GGUF?utm_source=chatgpt.com)
+- [Qwen2.5-Coder Family Blog – QwenLM](https://qwenlm.github.io/blog/qwen2.5-coder-family/?utm_source=chatgpt.com)
+- [Qwen2.5 Paper – arXiv:2409.12186](https://arxiv.org/abs/2409.12186?utm_source=chatgpt.com)
+
+### 🧾 Mistral-7B-Instruct v0.3
+- [Mistral-7B-Instruct Model Explorer – LLM Explorer](https://llm-explorer.com/model/mistralai%2FMistral-7B-Instruct-v0.3%2C5UPzbP1x0T9qBVpCLTF61T?utm_source=chatgpt.com)
+- [Official Mistral 7B Release Post – mistral.ai](https://mistral.ai/news/announcing-mistral-7b?utm_source=chatgpt.com)
+
+### 🧠 Phi-4 Reasoning
+- [Phi-4 Technical Report – Microsoft Research](https://www.microsoft.com/en-us/research/publication/phi-4-reasoning-technical-report/?utm_source=chatgpt.com)
+- [Phi-4 Model Overview & Benchmarks – gocodeo.com](https://www.gocodeo.com/post/phi-4-reasoning-models-architecture-benchmarks-usage?utm_source=chatgpt.com)
+
+
