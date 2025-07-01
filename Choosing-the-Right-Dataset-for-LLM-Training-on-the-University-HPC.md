@@ -126,21 +126,77 @@ The Stack v2 represents a paradigm shift in code dataset curation, addressing th
 
 ---
 
-# 3. Open-Source Python Unit‑Test Datasets for LLM Training on HPC Infrastructure
+# 3. Open-Source UnitTest Datasets for LLM Training on HPC Infrastructure
 
+While Section 2 addresses the acquisition of Python code datasets, developing LLMs for automated test generation requires specialized UnitTest datasets. This section evaluates available open-source UnitTest training data with focus on scalability, quality assurance, and HPC integration for production environments.
 
+## The Dataset
+
+**CodeRM-UnitTest** establishes itself as the leading dataset for training LLMs for automated UnitTest generation. Developed as part of the "Dynamic Scaling of Unit Tests for Code Reward Modeling" research, this dataset addresses the fundamental challenges in generating robust and reliable Python UnitTests.
+
+### Technical Specifications
+
+CodeRM-UnitTest encompasses **~77.2K high-quality synthetic Python UnitTests** with a total size of **1.7GB** in optimized Parquet format. The dataset is based on two prominent code instruction-tuning datasets: CodeFeedback-Filtered-Instruction and the training set of TACO.
+
+| Component | Value | Description |
+|-----------|-------|-------------|
+| **Total Size** | 1.7GB | Parquet-optimized for HPC streaming |
+| **Number of Tests** | ~77.2K | Curated, synthetic UnitTests |
+| **Train/Test Split** | 17.6K / 59.6K | Predefined partitioning |
+| **Base Datasets** | CodeFeedback + TACO | Established code instruction datasets |
+| **Generation Model** | Llama3.1-70B-Instruct | State-of-the-art code generation |
+
+### Advanced Quality Assurance and Metrics
+
+The dataset implements a sophisticated quality assurance system with two critical evaluation metrics:
+
+**False Acceptance Rate (FAR)**: Measures the probability that UnitTests incorrectly accept invalid solutions.
+
+**False Rejection Rate (FRR)**: Evaluates the probability that UnitTests incorrectly reject valid solutions.
+
+These metrics are calculated through systematic evaluation with **Llama3.1-8B-Instruct generated solutions**, enabling quantitative assessment of test robustness.
+
+## Licensing and Open-Source Compliance
+
+CodeRM-UnitTest is released under **Apache 2.0 License**, enabling full commercial usage. Important legal aspects:
+
+- **Primary License**: Apache 2.0 (fully permissive)
+- **Base Datasets**: Partially MIT-licensed and CC BY 4.0
+- **Web-crawled Content**: CC BY 4.0 compliant
+- **Commercial Usage**: ✅ Fully permitted
+- **Modification/Redistribution**: ✅ Without restrictions
+
+### Performance Benchmarks
+
+Based on CodeRM-8B model evaluation, CodeRM-UnitTest demonstrates superior results:
+
+- **Test Quality**: FAR < 0.15, FRR < 0.10 (average)
+- **Coverage**: 100% Python-focused
+- **Diversity**: Derived from 2 established code datasets
+- **Filtering**: Rigorous quality assurance through ground-truth comparison
+- **Scalability**: HPC-optimized with streaming support
+
+## Conclusion
+
+CodeRM-UnitTest represents a paradigm shift in UnitTest dataset curation, focusing on quality, robustness, and practical applicability. The integration of advanced quality metrics (FAR/FRR), combined with HPC-optimized architecture and complete open-source compliance, establishes it as the reference standard for training UnitTest-generating LLMs. While alternative datasets may serve specific niche applications, CodeRM-UnitTest's combination of specialization, quality assurance, and technical sophistication makes it the definitive choice for production environments.
 
 ---
 
 # 4. Sources
 
-## Primary Dataset
+## Code Datasets
 - [The Stack v2](https://huggingface.co/datasets/bigcode/the-stack-v2)
 - [The Stack v2 (Deduplicated)](https://huggingface.co/datasets/bigcode/the-stack-v2-dedup)
 - [The Stack v2 Train Full IDs](https://huggingface.co/datasets/bigcode/the-stack-v2-train-full-ids)
 - [The Stack v2 Train Smol IDs](https://huggingface.co/datasets/bigcode/the-stack-v2-train-smol-ids)
 
-## Alternative Datasets
+## UnitTest Datasets
+- [CodeRM-UnitTest](https://huggingface.co/datasets/KAKA22/CodeRM-UnitTest)
+- [CodeRM-8B Model](https://huggingface.co/KAKA22/CodeRM-8B)
+- [Dynamic Scaling of Unit Tests for Code Reward Modeling (arXiv:2501.01054)](https://arxiv.org/abs/2501.01054)
+- [CodeRM GitHub Repository](https://github.com/RUCKBReasoning/CodeRM)
+
+## Alternative Code Datasets
 - [StarCoder Data](https://huggingface.co/datasets/bigcode/starcoderdata)
 - [The Stack v1](https://huggingface.co/datasets/bigcode/the-stack)
 - [CodeParrot Clean](https://huggingface.co/datasets/codeparrot/codeparrot-clean)
@@ -150,5 +206,6 @@ The Stack v2 represents a paradigm shift in code dataset curation, addressing th
 
 ## Related Resources
 - [BigCode Project](https://bigcode-project.org/)
+- [Blue Oak Council License List](https://blueoakcouncil.org/list)
 - [ScanCode Toolkit](https://scancode-toolkit.readthedocs.io/)
 - ["Am I In The Stack?" Verification System](https://huggingface.co/spaces/bigcode/in-the-stack)
