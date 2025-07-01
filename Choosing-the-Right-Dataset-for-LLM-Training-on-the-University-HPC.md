@@ -128,4 +128,4 @@ The Stack v2 represents a paradigm shift in code dataset curation, addressing th
 
 # 3. Sources
 
-- (The Stack v2)[https://huggingface.co/datasets/bigcode/the-stack-v2]
+- [The Stack v2](https://huggingface.co/datasets/bigcode/the-stack-v2)
