@@ -18,7 +18,7 @@ This page documents the performance, resource usage, and test results of various
 
 - **Smaller models (1B–3B)** are significantly faster and more efficient in memory consumption, while still achieving usable output quality (CCC/MCC).
 - **Larger models (7B–14B)** require much more memory and time, but did not show better test performance in this case.
-- **Phi-4 (14B)** had the highest resource demand but failed the test case evaluations, resulting in a CCC and MCC of 0.
+- **Phi-4 (14B)** had the highest resource demand but failed the test case evaluations, resulting in a CCC and MCC of 0. The application was unable to extract the source code.
 
 ### Environment
 
