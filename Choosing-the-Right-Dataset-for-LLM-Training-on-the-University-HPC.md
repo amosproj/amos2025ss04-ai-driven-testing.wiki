@@ -31,7 +31,7 @@ pip install datasets huggingface_hub
 2. Create Huggingface token at https://huggingface.co/settings/tokens
 3. Run ```huggingface-cli login``` and paste your personal access token
 
-### Code Example
+### Code Example with small dataset
 ```python
 from datasets import load_dataset
 
