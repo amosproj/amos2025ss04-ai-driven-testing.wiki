@@ -110,10 +110,6 @@ python myFile.py
 > `cat FILENAME`
 
 
-# More complicated methods:
-Acess from outside the unitversity network
-
-
 # How the cluster works (very basic understanding)
 "All clusters at NHR@FAU use the [batch system Slurm](https://doc.nhr.fau.de/batch-processing/batch_system_slurm/) for resource management and job scheduling.
 When logging into an HPC system, you are placed on a login node. From there, you can manage your data, set up your workflow, and prepare and submit jobs."
@@ -131,9 +127,23 @@ After submission, sbatch will output a unique job ID
 **NHR user** 
 = a scientist or researcher affiliated with a German university who utilizes the computing resources and services provided by the National High Performance Computing (NHR) network.
 
+# The HCP Hardware:
+## [HPC clusters and systems](https://hpc.fau.de/systems-services/documentation-instructions/clusters/)
+| Cluster name | #nodes | target applications | Parallel filesystem | Local harddisks | description |
+| --- | --- | --- | --- | --- | --- |
+| Fritz (NHR+Tier3) | 992 | high-end massively parallel | Yes | No | open for NHR and Tier3 after application |
+| Alex (NHR+Tier3) | 304 | Nvidia A100 and 352 Nvidia A40 GPGPUs in 82 nodes | Yes (but only via Ethernet) | Yes (NVMe SSDs) | open for NHR and Tier3 after application |
+| Meggie (Tier3) | 728 | parallel | no longer | No | RRZE' main working horse, intended for parallel jobs |
+| Woody (Tier3) | 288 | serial throughput | No | Yes | Cluster with fast (single- and dual-socket) CPUs for serial throughput workloads |
+| TinyGPU (Tier3) | 35 nodes 1638 GPUs | GPU | No | Yes (SSDs) | nodes equipped with NVIDIA GPUs (mostly with 4 GPUs per node) |
+| TinyFat (Tier3) | 47 | large memory requirements | No | Yes (SSDs) | for applications requiring large amounts of memory; each node has 256 or 512 gigabytes of main memory |
+
+### [TinyGPU](https://doc.nhr.fau.de/clusters/tinygpu/):
+- This cluster consist of many different hosts that have Nvidia GPUs (Nvidia RTX 2080 Ti (11 GB), Nvidia Tesla V100 (32GB), Nvidia Geforce RTX3080 (10GB), Nvidia A100 (40GB)) and different CPUs (ntel Xeon Gold 6134, Intel Xeon Gold 6226R, AMD EPYC 7662)
+- When running a Job, you need to specify how many GPUs you want to run on
+- it is possible to run interactive jobs
+
+
 # Important Links:
 [AMOS HCP Info](https://docs.google.com/document/d/1SVWRx5LEc78m_fcPTkZtGSMjGfgQ8z95fiqk-WOHG3E/edit?tab=t.0)
 [HCP Homepage](https://doc.nhr.fau.de/getting_started/)
-
-
-TODO: Add screenshots
