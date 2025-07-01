@@ -35,15 +35,18 @@ pip install datasets huggingface_hub
 ```python
 from datasets import load_dataset
 
-dataset = load_dataset("bigcode/the-stack-v2", "Python", # Example Dataset and Programming Language 
-                      split="train[:10]", # First 10 % for this demo
-                      trust_remote_code=True)
-    
-print(f"Loaded {len(dataset)} examples")
-    
-if len(dataset) > 0:
-   example = dataset[0]
-   print(f"\nAvailable fields: {list(example.keys())}")
+dataset = load_dataset(
+    "code_search_net",
+    "python",                 # Language filter
+    split="train",
+    streaming=True,            # Enable streaming for HPC
+    trust_remote_code=True
+)
+
+# Fetch a small batch to demonstrate
+batch = [next(iter(dataset))]
+print(f"Loaded {len(batch)} examples")
+print(f"Available fields: {list(batch[0].keys())}")
 ```
 
 ## Conclusion
