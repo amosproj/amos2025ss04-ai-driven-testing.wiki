@@ -35,7 +35,7 @@ pip install datasets huggingface_hub
 ```python
 from datasets import load_dataset
 
-dataset = load_dataset("code_search_net", "python", # Example Dataset and Programming Language 
+dataset = load_dataset("bigcode/the-stack-v2", "Python", # Example Dataset and Programming Language 
                       split="train[:10]", # First 10 % for this demo
                       trust_remote_code=True)
     
