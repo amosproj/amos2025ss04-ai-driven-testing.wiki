@@ -37,6 +37,8 @@ The config is essential for a connection.
 - Place the file in the same location , where the private and public SSH Keys are saved.
 - If the name of your private SSH-Key is **not** `id_ed25519_nhr_fau` or if it is not in the `~/.ssh/` folder, make sure to set your private SSH-Key location instead of `~/.ssh/id_ed25519_nhr_fau` at the `IdentityFile` occurrences.
 
+![SSH21](https://github.com/user-attachments/assets/d10b9bd9-0085-4eb4-8c6a-8ea2b32d5bf1)
+
 ### 5. Connecting to csnhr.nhr.fau.de
 > The following steps work when you are in an official FAU network (FAU.fm or Eurodam), and when you are on a personal network.
 After creating the `config` file and the public and private SSH keys. This is a prerequisite setup step, to configure everything.
@@ -81,18 +83,26 @@ Now you should be having a `USERNAME@tinyx` as the beginning of your terminal.
 
 3.2 Enter the necessary sbatch information and the commands to execute. Enter the exact python version you just checked for.
 > #!/bin/bash
-#SBATCH --job-name=hello_world
-#SBATCH --nodes=1
-#SBATCH --ntasks-per-node=1
-#SBATCH --cpus-per-task=1
-#SBATCH --time=00:01:00
-#SBATCH --output=%x_%j.out
-#SBATCH --error=%x_%j.err
-#SBATCH --gres=gpu:1
 
-module load python/3.12.9
+> #SBATCH --job-name=hello_world
 
-python myFile.py 
+> #SBATCH --nodes=1
+
+> #SBATCH --ntasks-per-node=1
+
+> #SBATCH --cpus-per-task=1
+
+> #SBATCH --time=00:01:00
+
+> #SBATCH --output=%x_%j.out
+
+> #SBATCH --error=%x_%j.err
+
+> #SBATCH --gres=gpu:1
+
+> module load python/3.12.9
+
+> python myFile.py 
 
 
 3.3 Make the submission script executable in the terminal
