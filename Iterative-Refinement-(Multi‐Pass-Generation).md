@@ -20,7 +20,7 @@ The iterative process follows this general data flow:
 
 This feature is controlled via a command-line flag in the backend.
 
-### Command-Line Usage
+### Command-Line Usage 
 
 To enable iterative refinement, use the `--iterations` flag when running the main script.
 
