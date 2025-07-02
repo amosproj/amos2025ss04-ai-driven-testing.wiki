@@ -72,21 +72,21 @@ All tests were executed on GitHub Actions CI runners to ensure:
 ## 📚 Sources
 
 ### 🧠 TinyLlama
-- [All About TinyLlama 1.1B – Analytics Vidhya](https://quantumailabs.net/all-about-tinyllama-1-1b-analytics-vidhya/?utm_source=chatgpt.com)
-- [TinyLlama Evaluation Results – GitHub](https://github.com/jzhang38/TinyLlama/blob/main/EVAL.md?utm_source=chatgpt.com)
-- [TinyLlama Paper – arXiv:2401.02385](https://arxiv.org/abs/2401.02385?utm_source=chatgpt.com)
+- [All About TinyLlama 1.1B – Analytics Vidhya](https://quantumailabs.net/all-about-tinyllama-1-1b-analytics-vidhya/)
+- [TinyLlama Evaluation Results – GitHub](https://github.com/jzhang38/TinyLlama/blob/main/EVAL.md)
+- [TinyLlama Paper – arXiv:2401.02385](https://arxiv.org/abs/2401.02385)
 
 ### 👨‍💻 Qwen2.5-Coder-3B
-- [Qwen2.5-Coder-3B-Instruct GGUF – Hugging Face](https://huggingface.co/Triangle104/Qwen2.5-Coder-3B-Instruct-Q8_0-GGUF?utm_source=chatgpt.com)
-- [Qwen2.5-Coder Family Blog – QwenLM](https://qwenlm.github.io/blog/qwen2.5-coder-family/?utm_source=chatgpt.com)
-- [Qwen2.5 Paper – arXiv:2409.12186](https://arxiv.org/abs/2409.12186?utm_source=chatgpt.com)
+- [Qwen2.5-Coder-3B-Instruct GGUF – Hugging Face](https://huggingface.co/Triangle104/Qwen2.5-Coder-3B-Instruct-Q8_0-GGUF)
+- [Qwen2.5-Coder Family Blog – QwenLM](https://qwenlm.github.io/blog/qwen2.5-coder-family)
+- [Qwen2.5 Paper – arXiv:2409.12186](https://arxiv.org/abs/2409.12186)
 
 ### 🧾 Mistral-7B-Instruct v0.3
-- [Mistral-7B-Instruct Model Explorer – LLM Explorer](https://llm-explorer.com/model/mistralai%2FMistral-7B-Instruct-v0.3%2C5UPzbP1x0T9qBVpCLTF61T?utm_source=chatgpt.com)
-- [Official Mistral 7B Release Post – mistral.ai](https://mistral.ai/news/announcing-mistral-7b?utm_source=chatgpt.com)
+- [Mistral-7B-Instruct Model Explorer – LLM Explorer](https://llm-explorer.com/model/mistralai%2FMistral-7B-Instruct-v0.3%2C5UPzbP1x0T9qBVpCLTF61T)
+- [Official Mistral 7B Release Post – mistral.ai](https://mistral.ai/news/announcing-mistral-7b)
 
 ### 🧠 Phi-4 Reasoning
-- [Phi-4 Technical Report – Microsoft Research](https://www.microsoft.com/en-us/research/publication/phi-4-reasoning-technical-report/?utm_source=chatgpt.com)
-- [Phi-4 Model Overview & Benchmarks – gocodeo.com](https://www.gocodeo.com/post/phi-4-reasoning-models-architecture-benchmarks-usage?utm_source=chatgpt.com)
+- [Phi-4 Technical Report – Microsoft Research](https://www.microsoft.com/en-us/research/publication/phi-4-reasoning-technical-report)
+- [Phi-4 Model Overview & Benchmarks – gocodeo.com](https://www.gocodeo.com/post/phi-4-reasoning-models-architecture-benchmarks-usage)
 
 
