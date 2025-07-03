@@ -63,9 +63,6 @@ A list of all language models evaluated for use in the project.
 
 ### General LLM Information
 
-- [LLM Research](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/LLM-Research)  
-  Background research and documentation on large language models.
-
 - [LLMs Incompatible With Our Project](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/LLMs-incompatibility-with-our-project)  
   Overview of models that were evaluated but deemed unsuitable.
 
