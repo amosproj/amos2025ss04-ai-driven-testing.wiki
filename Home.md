@@ -44,6 +44,8 @@ Welcome to the amos2025ss04-ai-driven-testing wiki!
 - [Code Complexity](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Code-Complexity)  
   Description of the code complexity metrics that will be used for evaluation.
 
+- [Code Coverage](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Code-Coverage)
+
 ### Language Models Considered
 A list of all language models evaluated for use in the project.
 
@@ -76,11 +78,19 @@ A list of all language models evaluated for use in the project.
 
 - [Prompt Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Prompt-Design)
 
+- [Running AI LLM Projects in CI](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Running-AI-LLM-Projects-in-CI)
+
+- [Comparison of 1b, 3b, 7b and 14b models](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Comparison-of-1b,-3b,-7b-and-14b-models)
+
 - [Benefits of chaining LLMs](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Benefits-of-chaining-LLMs)
 
 - [How to finetune a LLM](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-finetune-a-LLM)
 
 - [How to train an LLM](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-train-an-LLM)
+
+- [How to run on the FAU HPC](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-run-on-the-FAU-HPC)
+
+- [Choosing the Right Dataset for LLM Training on the University HPC](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Choosing-the-Right-Dataset-for-LLM-Training-on-the-University-HPC)
 
 ### Integration Considerations
 
