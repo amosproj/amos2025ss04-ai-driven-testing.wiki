@@ -86,7 +86,7 @@ A list of all language models evaluated for use in the project.
 
 - [How to finetune a LLM](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-finetune-a-LLM)
 
-- [How to train an LLM](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-train-an-LLM)
+- [How to train a LLM](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-train-a-LLM)
 
 - [How to run on the FAU HPC](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-run-on-the-FAU-HPC)
 
