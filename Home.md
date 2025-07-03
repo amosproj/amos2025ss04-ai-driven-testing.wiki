@@ -99,6 +99,4 @@ A list of all language models evaluated for use in the project.
 
 - [Prerequisites](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Prerequisites)
 
-- [User Developer Guide](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/User-Developer-Guide)
-
 The wiki is actively maintained. Additional content may be added as the project evolves.
