@@ -182,7 +182,35 @@ CodeRM-UnitTest represents a paradigm shift in UnitTest dataset curation, focusi
 
 ---
 
-# 4. Sources
+# 4. Open-Source English Text Datasets for LLM Training on HPC Infrastructure  
+
+Most code-centric LLMs still need a large amount of general-purpose English to produce high-quality natural-language responses (explanations, doc-strings, commit messages, …).  
+Below you find three battle-tested, **fully open-source** corpora that integrate smoothly with Hugging Face’s streaming stack and therefore with any HPC cluster.
+
+## Recommended Datasets
+
+| Dataset | Size (Uncompressed) | License | HF Identifier | Content Sources | Preprocessing | HPC Streaming |
+|---------|---------------------|---------|---------------|-----------------|---------------|---------------|
+| **The Pile-Uncopyrighted** | 825 GB | CC-BY-4.0 | `monology/pile-uncopyrighted` | PubMed, ArXiv, GitHub, Wikipedia | Aggressive copyright filtering, deduplication | ✅ Native |
+| **OpenWebText v2** | 38 GB | MIT | `Skylion007/openwebtext` | Reddit submissions (≥3 karma) | URL filtering, near-deduplication | ✅ Native | 
+| **C4 (en)** | 305 GB | CC-BY-SA-4.0 | `allenai/c4` | Common Crawl (April 2019) | Heuristic cleaning, language detection | ✅ Native |
+
+All three sets are **publicly redistributable**, come with explicit SPDX-compatible licenses, and are hosted on the Hugging Face Hub.
+
+---
+
+# 5. Legal Compliance and Licensing
+
+All recommended datasets comply with open-source requirements:
+
+- **Commercial Usage**: ✅ All datasets permit commercial use
+- **Redistribution**: ✅ Datasets can be redistributed with proper attribution
+- **Modification**: ✅ Datasets can be modified and filtered
+- **Attribution Requirements**: Varies by license (CC-BY requires attribution)
+
+---
+
+# 6. Sources
 
 ## Code Datasets
 - [The Stack v2](https://huggingface.co/datasets/bigcode/the-stack-v2)
@@ -203,6 +231,11 @@ CodeRM-UnitTest represents a paradigm shift in UnitTest dataset curation, focusi
 - [CodeSearchNet](https://huggingface.co/datasets/code-search-net/code_search_net)
 - [Python Code Instructions](https://huggingface.co/datasets/iamtarun/python_code_instructions_18k_alpaca)
 - [GitHub Code](https://huggingface.co/datasets/codeparrot/github-code)
+
+## English Text Datasets
+- [The Pile-Uncopyrighted](https://huggingface.co/datasets/monology/pile-uncopyrighted)
+- [OpenWebText v2](https://huggingface.co/datasets/Skylion007/openwebtext)
+- [C4 (en)](https://huggingface.co/datasets/allenai/c4)
 
 ## Related Resources
 - [BigCode Project](https://bigcode-project.org/)
