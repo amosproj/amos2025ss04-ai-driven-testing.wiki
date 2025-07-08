@@ -61,6 +61,7 @@ A list of all language models evaluated for use in the project.
 - [OpenHermes2.5](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/OpenHermes-2.5)
 - [Smollm2](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Smollm2)
 - [Phi‑4 Reasoning](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Phi%E2%80%914-Reasoning)
+- [StarCoder2](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/StarCoder2)
 
 
 ### General LLM Information
