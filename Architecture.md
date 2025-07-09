@@ -98,8 +98,88 @@ The system is composed of several key components that work together:
 
 ## 3. Architecture Diagram
 
+```mermaid
+flowchart LR
+    %% =====================================
+    %% 1) USER-SIDE INPUT / OUTPUT
+    %% =====================================
+    subgraph UI_LAYER["User Interaction"]
+        direction TB
+        InputPrompt["Input Prompt"]
+        InputSource["Input Source Code"]
+        InputChange["Input Change Mode"]
 
-![architecture new](https://github.com/user-attachments/assets/5c196a06-c901-4614-9825-95119d3f06a1)  
+        UI["UI (Web Interface)"]
+
+        InputPrompt  --> UI
+        InputSource  --> UI
+        InputChange  --> UI
+    end
+
+    UI -- "Displays Response" --> OutputDisplay["Output Displays Response"]
+    UI -- "Evaluates"        --> EvalPerf["Evaluate Performance"]
+
+    %% =====================================
+    %% 2) ORCHESTRATION
+    %% =====================================
+    subgraph ORCH_LAYER["Orchestration Layer"]
+        direction TB
+        OrchestrationLogic["Orchestration Logic"]
+        Interface["Interface (Backend Orchestrator)"]
+    end
+
+    UI                -- "User Input"  --> Interface
+    OrchestrationLogic -- "User Input" --> Interface
+    Interface          -- "Formatted Response" --> UI
+
+    %% =====================================
+    %% 3) LLM EXECUTION
+    %% =====================================
+    subgraph LLM_EXEC["LLM Execution"]
+        direction TB
+        Ollama["Ollama Docker Container"]
+        LLMResp(("LLM Response"))
+    end
+
+    %% Port check lives outside the LLM_EXEC subgraph
+    PortCheck{{"Port Check"}}
+
+    Interface -- "Check Port"      --> PortCheck
+    Interface -- "Start Container" --> Ollama
+    Interface -- "Manage Args"     --> Ollama
+    Interface -- "Start with Args" --> Ollama
+    Ollama    -- "Generate Response" --> LLMResp
+
+    %% =====================================
+    %% 4) EVALUATION MODULES
+    %% =====================================
+    subgraph EVAL_MODULES["Evaluation Modules"]
+        direction TB
+        Modules["Modules"]
+
+        DemoTests["DemoTests Module"]
+        MetricsMod["Metrics Module"]
+
+        TestCode["Test Code"]
+        RefCode["Ref Code"]
+        TestQuality["Test Quality"]
+        Performance["Performance"]
+        Quality["Quality"]
+    end
+
+    Interface -- "Toggle Modules" --> Modules
+    Interface -- "Pass Data"      --> Modules
+
+    Modules --> DemoTests
+    Modules --> MetricsMod
+
+    DemoTests -- "System Tests"    --> TestCode
+    DemoTests -- "Reference Tests" --> RefCode
+    DemoTests -- "Evaluate"        --> TestQuality
+
+    MetricsMod -- "LLM Metrics"      --> Performance
+    MetricsMod -- "Response Metrics" --> Quality
+```
 
 *(High-level system architecture showing user interaction with the frontend, which communicates with the backend API. The backend manages LLM operations via Ollama running in Docker containers.)*
 
