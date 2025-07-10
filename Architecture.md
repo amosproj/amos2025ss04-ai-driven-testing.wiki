@@ -148,11 +148,11 @@ flowchart TD
     %% =====================================
     %% DATA FLOW
     %% =====================================
-    FRONTEND -->|"HTTP POST<br/>(/prompt)"| FASTAPI
+    FRONTEND -->|"HTTP POST"| FASTAPI
     CLI -->|"Direct Module Usage"| MODULE_MANAGER
     
-    PRE_AND_POST_PROCESSING -->|"Contains"| POST_PROCESSING 
-    PRE_AND_POST_PROCESSING -->|"Contains"| PRE_PROCESSING 
+    PRE_AND_POST_PROCESSING -->|"Is part of"| POST_PROCESSING 
+    PRE_AND_POST_PROCESSING -->|"Is part of"| PRE_PROCESSING 
 
     FASTAPI -->|"Process Request"| MODULE_MANAGER
     MODULE_MANAGER -->|"Pre-process"| PRE_PROCESSING
