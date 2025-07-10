@@ -105,8 +105,8 @@ flowchart TD
     %% =====================================
     subgraph USER_INTERFACES["User Interfaces"]
         direction TB
-        FRONTEND["Frontend<br/>(React/TypeScript SPA)<br/>Web Interface"]
-        CLI["CLI<br/>(Python)<br/>Command Line Interface"]
+        FRONTEND["<b>Frontend</b><br/>(React/TypeScript SPA)<br/>Web Interface"]
+        CLI["<b>CLI</b><br/>(Python)<br/>Command Line Interface"]
     end
 
     %% =====================================
@@ -114,7 +114,7 @@ flowchart TD
     %% =====================================
     subgraph BACKEND_API["Backend API Layer"]
         direction TB
-        FASTAPI["FastAPI Application<br/>- /prompt endpoint<br/>- /models endpoint<br/>- /modules endpoint<br/>- /shutdown endpoint"]
+        FASTAPI["<b>FastAPI Application</b><br/>- /prompt endpoint<br/>- /models endpoint<br/>- /modules endpoint<br/>- /shutdown endpoint"]
     end
 
     %% =====================================
@@ -122,8 +122,8 @@ flowchart TD
     %% =====================================
     subgraph ORCHESTRATION["Orchestration Layer"]
         direction TB
-        MODULE_MANAGER["ModuleManager<br/>- Module Discovery<br/>- Dependency Resolution<br/>- Pipeline Orchestration"]
-        LLM_MANAGER["LLMManager<br/>- Container Management<br/>- Model Lifecycle<br/>- Request Handling"]
+        MODULE_MANAGER["<b>ModuleManager</b><br/>- Module Discovery<br/>- Dependency Resolution<br/>- Pipeline Orchestration"]
+        LLM_MANAGER["<b>LLMManager</b><br/>- Container Management<br/>- Model Lifecycle<br/>- Request Handling"]
     end
 
     %% =====================================
@@ -131,8 +131,9 @@ flowchart TD
     %% =====================================
     subgraph PROCESSING_MODULES["Processing Modules"]
         direction TB
-        PRE_PROCESSING["Pre-Processing Modules<br/>- Context Size Calculator<br/>- Internet Search<br/>- Include Project (RAG)<br/>- Timeout Configuration"]
-        POST_PROCESSING["Post-Processing Modules<br/>- Text Converter<br/>- Code Execution<br/>- Metrics Collection<br/>- Code Quality Analysis"]
+        PRE_PROCESSING["<b>Pre-Processing Modules</b><br/>- Context Size Calculator<br/>- Internet Search<br/>- Include Project (RAG)<br/>- Timeout Configuration"]
+        POST_PROCESSING["<b>Post-Processing Modules</b><br/>- Clean Output<br/>- Remove Duplicates<br/>- Test Execution<br/>- Metrics Collection<br/>- HumanEval Benchmarks"]
+        PRE_AND_POST_PROCESSING["<b>Pre. & Post. Modules</b><br/>- Calculate CCC<br/>- Calculate MCC<br/>- Show Control-Flow<br/>- Text Converter<br/>- Logger"]
     end
 
     %% =====================================
@@ -140,8 +141,8 @@ flowchart TD
     %% =====================================
     subgraph LLM_INFRASTRUCTURE["LLM Infrastructure"]
         direction TB
-        OLLAMA_CONTAINERS["Ollama Docker Containers<br/>- Mistral, Qwen2.5-coder<br/>- Phi4, TinyLlama<br/>- OpenHermes, smollm2<br/>- One container per model"]
-        MODEL_STORAGE["Model Storage<br/>(/backend/ollama-models/)<br/>Persistent volume"]
+        OLLAMA_CONTAINERS["<b>Ollama Docker Containers</b><br/>- Mistral, Qwen2.5-coder<br/>- Phi4, TinyLlama<br/>- OpenHermes, smollm2<br/>- One container per model"]
+        MODEL_STORAGE["<b>Model Storage</b><br/>(/backend/ollama-models/)<br/>Persistent volume"]
     end
 
     %% =====================================
@@ -150,6 +151,9 @@ flowchart TD
     FRONTEND -->|"HTTP POST<br/>(/prompt)"| FASTAPI
     CLI -->|"Direct Module Usage"| MODULE_MANAGER
     
+    PRE_AND_POST_PROCESSING -->|"Contains"| POST_PROCESSING 
+    PRE_AND_POST_PROCESSING -->|"Contains"| PRE_PROCESSING 
+
     FASTAPI -->|"Process Request"| MODULE_MANAGER
     MODULE_MANAGER -->|"Pre-process"| PRE_PROCESSING
     PRE_PROCESSING -->|"Enhanced Prompt"| MODULE_MANAGER
@@ -158,7 +162,7 @@ flowchart TD
     LLM_MANAGER -->|"Manage Containers"| OLLAMA_CONTAINERS
     OLLAMA_CONTAINERS -->|"Load Models"| MODEL_STORAGE
     OLLAMA_CONTAINERS -->|"Generated Response"| LLM_MANAGER
-    
+
     LLM_MANAGER -->|"Raw Response"| MODULE_MANAGER
     MODULE_MANAGER -->|"Post-process"| POST_PROCESSING
     POST_PROCESSING -->|"Processed Response"| MODULE_MANAGER
@@ -179,7 +183,7 @@ flowchart TD
     class FRONTEND,CLI userInterface
     class FASTAPI backend
     class MODULE_MANAGER,LLM_MANAGER orchestration
-    class PRE_PROCESSING,POST_PROCESSING processing
+    class PRE_PROCESSING,POST_PROCESSING,PRE_AND_POST_PROCESSING processing
     class OLLAMA_CONTAINERS,MODEL_STORAGE llm
 ```
 
