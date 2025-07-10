@@ -99,89 +99,91 @@ The system is composed of several key components that work together:
 ## 3. Architecture Diagram
 
 ```mermaid
-flowchart LR
+flowchart TD
     %% =====================================
-    %% 1) USER-SIDE INPUT / OUTPUT
+    %% USER INTERFACES
     %% =====================================
-    subgraph UI_LAYER["User Interaction"]
+    subgraph USER_INTERFACES["User Interfaces"]
         direction TB
-        InputPrompt["Input Prompt"]
-        InputSource["Input Source Code"]
-        InputChange["Input Change Mode"]
-
-        UI["UI (Web Interface)"]
-
-        InputPrompt  --> UI
-        InputSource  --> UI
-        InputChange  --> UI
+        FRONTEND["Frontend<br/>(React/TypeScript SPA)<br/>Web Interface"]
+        CLI["CLI<br/>(Python)<br/>Command Line Interface"]
     end
 
-    UI -- "Displays Response" --> OutputDisplay["Output Displays Response"]
-    UI -- "Evaluates"        --> EvalPerf["Evaluate Performance"]
-
     %% =====================================
-    %% 2) ORCHESTRATION
+    %% BACKEND API LAYER
     %% =====================================
-    subgraph ORCH_LAYER["Orchestration Layer"]
+    subgraph BACKEND_API["Backend API Layer"]
         direction TB
-        OrchestrationLogic["Orchestration Logic"]
-        Interface["Interface (Backend Orchestrator)"]
+        FASTAPI["FastAPI Application<br/>- /prompt endpoint<br/>- /models endpoint<br/>- /modules endpoint<br/>- /shutdown endpoint"]
     end
 
-    UI                -- "User Input"  --> Interface
-    OrchestrationLogic -- "User Input" --> Interface
-    Interface          -- "Formatted Response" --> UI
-
     %% =====================================
-    %% 3) LLM EXECUTION
+    %% ORCHESTRATION LAYER
     %% =====================================
-    subgraph LLM_EXEC["LLM Execution"]
+    subgraph ORCHESTRATION["Orchestration Layer"]
         direction TB
-        Ollama["Ollama Docker Container"]
-        LLMResp(("LLM Response"))
+        MODULE_MANAGER["ModuleManager<br/>- Module Discovery<br/>- Dependency Resolution<br/>- Pipeline Orchestration"]
+        LLM_MANAGER["LLMManager<br/>- Container Management<br/>- Model Lifecycle<br/>- Request Handling"]
     end
 
-    %% Port check lives outside the LLM_EXEC subgraph
-    PortCheck{{"Port Check"}}
-
-    Interface -- "Check Port"      --> PortCheck
-    Interface -- "Start Container" --> Ollama
-    Interface -- "Manage Args"     --> Ollama
-    Interface -- "Start with Args" --> Ollama
-    Ollama    -- "Generate Response" --> LLMResp
-
     %% =====================================
-    %% 4) EVALUATION MODULES
+    %% PROCESSING MODULES
     %% =====================================
-    subgraph EVAL_MODULES["Evaluation Modules"]
+    subgraph PROCESSING_MODULES["Processing Modules"]
         direction TB
-        Modules["Modules"]
-
-        DemoTests["DemoTests Module"]
-        MetricsMod["Metrics Module"]
-
-        TestCode["Test Code"]
-        RefCode["Ref Code"]
-        TestQuality["Test Quality"]
-        Performance["Performance"]
-        Quality["Quality"]
+        PRE_PROCESSING["Pre-Processing Modules<br/>- Context Size Calculator<br/>- Internet Search<br/>- Include Project (RAG)<br/>- Timeout Configuration"]
+        POST_PROCESSING["Post-Processing Modules<br/>- Text Converter<br/>- Code Execution<br/>- Metrics Collection<br/>- Code Quality Analysis"]
     end
 
-    Interface -- "Toggle Modules" --> Modules
-    Interface -- "Pass Data"      --> Modules
+    %% =====================================
+    %% LLM INFRASTRUCTURE
+    %% =====================================
+    subgraph LLM_INFRASTRUCTURE["LLM Infrastructure"]
+        direction TB
+        OLLAMA_CONTAINERS["Ollama Docker Containers<br/>- Mistral, Qwen2.5-coder<br/>- Phi4, TinyLlama<br/>- OpenHermes, smollm2<br/>- One container per model"]
+        MODEL_STORAGE["Model Storage<br/>(/backend/ollama-models/)<br/>Persistent volume"]
+    end
 
-    Modules --> DemoTests
-    Modules --> MetricsMod
+    %% =====================================
+    %% DATA FLOW
+    %% =====================================
+    FRONTEND -->|"HTTP POST<br/>(/prompt)"| FASTAPI
+    CLI -->|"Direct Module Usage"| MODULE_MANAGER
+    
+    FASTAPI -->|"Process Request"| MODULE_MANAGER
+    MODULE_MANAGER -->|"Pre-process"| PRE_PROCESSING
+    PRE_PROCESSING -->|"Enhanced Prompt"| MODULE_MANAGER
+    
+    MODULE_MANAGER -->|"Send to LLM"| LLM_MANAGER
+    LLM_MANAGER -->|"Manage Containers"| OLLAMA_CONTAINERS
+    OLLAMA_CONTAINERS -->|"Load Models"| MODEL_STORAGE
+    OLLAMA_CONTAINERS -->|"Generated Response"| LLM_MANAGER
+    
+    LLM_MANAGER -->|"Raw Response"| MODULE_MANAGER
+    MODULE_MANAGER -->|"Post-process"| POST_PROCESSING
+    POST_PROCESSING -->|"Processed Response"| MODULE_MANAGER
+    
+    MODULE_MANAGER -->|"Final Response"| FASTAPI
+    MODULE_MANAGER -->|"Direct Output"| CLI
+    FASTAPI -->|"JSON Response"| FRONTEND
 
-    DemoTests -- "System Tests"    --> TestCode
-    DemoTests -- "Reference Tests" --> RefCode
-    DemoTests -- "Evaluate"        --> TestQuality
+    %% =====================================
+    %% STYLING
+    %% =====================================
+    classDef userInterface fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef backend fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+    classDef orchestration fill:#e8f5e8,stroke:#1b5e20,stroke-width:2px
+    classDef processing fill:#fff3e0,stroke:#e65100,stroke-width:2px
+    classDef llm fill:#fce4ec,stroke:#880e4f,stroke-width:2px
 
-    MetricsMod -- "LLM Metrics"      --> Performance
-    MetricsMod -- "Response Metrics" --> Quality
+    class FRONTEND,CLI userInterface
+    class FASTAPI backend
+    class MODULE_MANAGER,LLM_MANAGER orchestration
+    class PRE_PROCESSING,POST_PROCESSING processing
+    class OLLAMA_CONTAINERS,MODEL_STORAGE llm
 ```
 
-*(High-level system architecture showing user interaction with the frontend, which communicates with the backend API. The backend manages LLM operations via Ollama running in Docker containers.)*
+*(Simplified architecture diagram showing the clear separation between user interfaces, backend API, orchestration layer, processing modules, and LLM infrastructure.)*
 
 ---
 
