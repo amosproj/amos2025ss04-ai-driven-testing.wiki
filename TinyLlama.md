@@ -1,4 +1,4 @@
-TinyLlama is an open-source, compact language model developed by the StatNLP Research Group at the Singapore University of Technology and Design. Built upon the Llama 2 architecture, TinyLlama comprises 1.1 billion parameters and was pretrained on approximately 1 trillion tokens over three epochs. Despite its smaller size, it demonstrates competitive performance on various natural language processing benchmarks.
+TinyLlama is an open-source, compact (1.1B Parameter) language model developed by the StatNLP Research Group at the Singapore University of Technology and Design. Built upon the Llama 2 architecture, TinyLlama comprises 1.1 billion parameters and was pretrained on approximately 1 trillion tokens over three epochs. Despite its smaller size, it demonstrates competitive performance on various natural language processing benchmarks.
 
 ## Model Architecture
 
