@@ -2,19 +2,16 @@ Welcome to the amos2025ss04-ai-driven-testing wiki!
 
 # Our project
 ## How to use
-- [Backend Installation and Setup](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Backend-Installation-and-Setup) 
-TODO: is this still needed?
-- [Build and Deployment Guide](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Build-and-Deployment-Guide)
-- [CLI Pipeline](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLI-Pipeline)
+[User Developer Guide](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/User-Developer-Guide) For a quick start and for the correct stup. 
+You may also want to check out specific sections for certain applications:
+- [Build and Deployment Guide](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Build-and-Deployment-Guide) If the setup is done and you just want to build the backend. This includes an option to build in a Docker container.
 - [Docker Runner](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Docker-Runner)
 A Utility enabling docker containers to run sequentially on python
 - [How to start the Webinterface Frontend](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-start-the-Webinterface---Frontend)
 Tutorial on how to start it
-- [Possible Ways to run Ollama](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Possible-Ways-to-run-Ollama)
+- [Ollama Setup Information](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Ollama-Setup-Information)
 Possible ways to use Ollama to run LLMs
 - [Possible Ways to run Ollama and Settings](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Possible-Ways-to-run-Ollama-and-Settings)
-- [Prerequisites](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Prerequisites)
-- [User Developer Guide](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/User-Developer-Guide)
 
 ## How to work on this project
 - [Contributing](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Contributing)
@@ -27,6 +24,7 @@ Overview of the system architecture and component interactions.
 - [Backend API Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Backend-API-Design)
 - [CLI Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLI-Design)
 Overview over the continuous integration pipeline for the project.
+- [CLI Pipeline](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLI-Pipeline)
 - [Execution Flow Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Execution-Flow-Design) 
 TODO: finish this entry
 - [Model Configuration Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Model-Configuration-Design)
