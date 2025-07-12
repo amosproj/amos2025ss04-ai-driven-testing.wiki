@@ -3,21 +3,34 @@
 Welcome to the User and Developer Guide for the AMOS SS 2025 AI-Driven Testing project! This guide provides information on how to use the application and how to contribute to its development.
 
 ## Table of Contents
-1.  [For Users](#for-users)
-    *   [1.1 What is this Project?](#11-what-is-this-project)
-    *   [1.2 Getting Started as a User](#12-getting-started-as-a-user)
-    *   [1.3 Using the Web Interface](#13-using-the-web-interface)
-    *   [1.4 Using the Backend API Directly](#14-using-the-backend-api-directly)
-2.  [For Developers](#for-developers)
-    *   [2.1 Getting Started as a Developer](#21-getting-started-as-a-developer)
-    *   [2.2 Understanding the Project Structure](#22-understanding-the-project-structure)
-    *   [2.3 Development Workflows](#23-development-workflows)
-    *   [2.4 Code Quality & Testing](#24-code-quality--testing)
-    *   [2.5 Contributing](#25-contributing)
-    *   [2.6 Key Technologies & Tools Summary](#26-key-technologies--tools-summary)
-    *   [2.7 How to review Code](#27-how-to-review-code)
-3.  [Troubleshooting](#troubleshooting)
-4.  [Further Information](#further-information)
+- [User and Developer Guide](#user-and-developer-guide)
+  - [Table of Contents](#table-of-contents)
+  - [1. For Users](#1-for-users)
+    - [1.1 What is this Project?](#11-what-is-this-project)
+    - [1.2 Getting Started as a User](#12-getting-started-as-a-user)
+      - [Common Prerequisites for All Users](#common-prerequisites-for-all-users)
+      - [Option 1: Running the Full Application with Docker Compose (Recommended)](#option-1-running-the-full-application-with-docker-compose-recommended)
+      - [Option 2: Running Backend with Conda and Frontend Separately (Advanced User / Specific Cases)](#option-2-running-backend-with-conda-and-frontend-separately-advanced-user--specific-cases)
+    - [1.3 Using the Web Interface](#13-using-the-web-interface)
+    - [1.4 Using the Backend API Directly (For Advanced Users / Integration)](#14-using-the-backend-api-directly-for-advanced-users--integration)
+  - [2. For Developers](#2-for-developers)
+    - [2.1 Getting Started as a Developer](#21-getting-started-as-a-developer)
+      - [Prerequisites](#prerequisites)
+      - [Cloning the Repository](#cloning-the-repository)
+      - [Project Setup (Automated)](#project-setup-automated)
+      - [Pre-commit Hooks](#pre-commit-hooks)
+    - [2.2 Understanding the Project Structure](#22-understanding-the-project-structure)
+    - [2.3 Development Workflows](#23-development-workflows)
+      - [Running the Full Stack (Frontend + Backend)](#running-the-full-stack-frontend--backend)
+      - [Backend Development](#backend-development)
+      - [Frontend Development](#frontend-development)
+    - [2.4 Code Quality \& Testing](#24-code-quality--testing)
+    - [2.5 Contributing](#25-contributing)
+    - [2.6 Key Technologies \& Tools Summary](#26-key-technologies--tools-summary)
+    - [2.7 How to review code](#27-how-to-review-code)
+  - [Actual checklist:](#actual-checklist)
+  - [3. Troubleshooting](#3-troubleshooting)
+  - [4. Further Information](#4-further-information)
 
 ---
 
@@ -198,20 +211,27 @@ The project is a monorepo containing several key parts:
 *   **Root Directory:** Contains overall project configurations (e.g., `.gitignore`, `.dockerignore`), service orchestration (`docker-compose.yml`), developer setup (`setup.sh`), code quality tools configurations (`pyproject.toml`, `.flake8`, `.pre-commit-config.yaml`), main test runner configuration (`pytest.ini`), and the main `README.md`.
 *   **`frontend/`:** The React/TypeScript frontend application. Uses React, TypeScript, Material-UI, and Emotion. It has its own `Dockerfile` for building a production image that serves static assets. Key files: `package.json` (dependencies, scripts), `src/` (React components), `public/` (static assets like `index.html`).
 *   **`backend/`:** The Python/FastAPI backend service that manages LLMs via Ollama. Key class `LLMManager` in `llm_manager.py` handles Dockerized Ollama instances. Uses `ollama-models/` (mounted as a volume, ignored by Git) for persistent Ollama model storage.
+    *   **`extracted/`:** responce from LLM and the results from some modules.
+    *   **`modules/`:** aditional functionality to process the input or output. [specifics](https://github.com/amosproj/amos2025ss04-ai-driven-testing/blob/development/docs/modules.md)
+    *   **`python-test-cases/`:** some example test-cases
     *   `Dockerfile`: For building the backend API image.
-    *   `api.py`: FastAPI application definition and API endpoints.
-    *   `schemas.py`: Pydantic data models for API requests/responses.
-    *   `environment.yml`: Conda environment definition.
     *   `allowed_models.json`: Configuration for supported LLMs.
+    *   `api.py`: FastAPI application definition and API endpoints.
+    *   `cli.py`: Check out [CLI Pipeline](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLI-Pipeline) [CLI Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLI-Design)
+    *   `environment.yml`: Conda environment definition.
+    *   `example_all_models.py`: Loads all models at once.
+    *   `execution.py`: Makes shure that the prompt and responces data are handeled correctly. This file is also responcible for executing the neccacary applications for the modules to run.
+    *   `llm_manager.py`: Logic of the LLM usage.
+    *   `main.py`: Allocates the data from the CLI command for ececution in the pipelline.
+    *   `model_manager.py`: Loads the allowed models.
     *   `module_manager.py`: Enables a plugin system for pre/post-processing prompts and responses via modules in a `backend/modules/` subdirectory.
-    *   `cli.py`, `execution.py`, `main.py`: For CLI interaction and orchestrating the LLM pipeline.
-*   **`ai-driven-testing/`:** This directory contains the primary Python application (built with Flask, NumPy, Pandas) that this project aims to generate tests for using the AI/LLM backend.
-*   **`ExampleTests/`:** This directory is specifically for the research and development aspect of **generating unit tests using various LLMs for a predefined set of Python programs.**
-    *   `pythonTestPrograms/`: Contains `correct_python_programs/` (targets for test generation), `faulty_python_programs/`, and `python_testcases/` (which includes reference `unittest` scripts using `load_testdata.py` from JSON test cases).
-    *   `Scripts/`: Python scripts to automate these test generation experiments (e.g., `run_test_creation_for_all_models.py`).
-    *   `generatedTests/`: Stores the output (generated tests) from various LLMs.
-    *   `llm_list.txt`, `README_tests`: Configuration and methodology for these experiments.
-*   **`python-test-cases/` (Root level):** Contains simple, standalone Python scripts (`test_case_one.py` to `test_case_five.py`) likely used for basic demonstrations or initial testing of AI capabilities.
+    *   `schemas.py`: Pydantic data models for API requests/responses.
+    *   `source_code.txt`: The code input for the LLM.
+    *   `user_message.txt`: The instructions for the LLM.
+*   **Root:**
+    *   This includes some basic configuration files and the `setup.sh` to easilly setup the environment.
+
+
 
 ### 2.3 Development Workflows
 
