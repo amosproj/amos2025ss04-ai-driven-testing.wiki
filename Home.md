@@ -21,15 +21,15 @@ How to do the weekly release. This is relevant or any future team tat takes part
 ## Structure
 - [Architecture](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Architecture)
 Overview of the system architecture and component interactions.
-- [Backend API Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Backend-API-Design)
-- [CLI Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLI-Design)
+- [Backend API Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Backend-API-Design) The structure recieving prompts, interacting with LLMs and returning the results to the client.
+- [CLI Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLI-Design) This handels the terminal input, to dictate the flavour of execution.
 Overview over the continuous integration pipeline for the project.
-- [CLI Pipeline](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLI-Pipeline)
+- [CLI Pipeline](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLI-Pipeline) How the CLI works and how to work with it.
 - [Execution Flow Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Execution-Flow-Design) 
 TODO: finish this entry
-- [Model Configuration Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Model-Configuration-Design)
-- [Module System Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Module-System-Design)
-- [Prompt Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Prompt-Design)
+- [Model Configuration Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Model-Configuration-Design) How we handel models.
+- [Module System Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Module-System-Design) How we handel the extentions.
+- [Prompt Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Prompt-Design) TODO: Update this to the newest verion of code
 - [Robot Framework](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Robot-Framework)
 Information about potential integration with the Robot Framework.
 
