@@ -29,7 +29,8 @@ Overview over the continuous integration pipeline for the project.
 TODO: finish this entry
 - [Model Configuration Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Model-Configuration-Design) How we handel models.
 - [Module System Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Module-System-Design) How we handel the extentions.
-- [Prompt Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Prompt-Design) TODO: Update this to the newest verion of code
+- [Prompt Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Prompt-Design) 
+TODO: Update this to the newest verion of code
 - [Robot Framework](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Robot-Framework)
 Information about potential integration with the Robot Framework.
 
@@ -64,16 +65,16 @@ Performance of different docker configurations when running LLMs
 Standard Benchmarks used to evaluate LLMs
 - [Benefits of chaining LLMs](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Benefits-of-chaining-LLMs)
 - [Code Complexity](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Code-Complexity)
-Description of the code complexity metrics that will be used for evaluation.
+Description of the code complexity metrics that will be used for evaluation, nicluding MCC and CCC.
 - [Code Coverage](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Code-Coverage)
-- [Include a project as context](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Include-a-project-as-context)
-- [Iterative Refinement (Multi‐Pass Generation)](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Iterative-Refinement-(Multi%E2%80%90Pass-Generation))
+- [Include a project as context](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Include-a-project-as-context) This explains how to include repositories into the LLM promt as context using a RAG and the alteratives.
+- [Iterative Refinement (Multi‐Pass Generation)](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Iterative-Refinement-(Multi%E2%80%90Pass-Generation)) Passing the responce as the new prompt input.
 
 ## Training an LLM by yourself
+- [How to train a LLM](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-train-a-LLM)
+- [How to run on the FAU HPC](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-run-on-the-FAU-HPC)
 - [Choosing the Right Dataset for LLM Training on the University HPC](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Choosing-the-Right-Dataset-for-LLM-Training-on-the-University-HPC)
 - [How to finetune a LLM](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-finetune-a-LLM)
-- [How to run on the FAU HPC](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-run-on-the-FAU-HPC)
-- [How to train a LLM](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-train-a-LLM)
 
 
 The maintenance of this Wiki officially stops at 16.07.2025, as this is the Demo-day of our project and no further contribution is expected from the team. 
