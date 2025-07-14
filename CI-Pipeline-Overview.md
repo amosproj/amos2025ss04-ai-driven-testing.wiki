@@ -1,4 +1,4 @@
-# CI Pipeline Overview
+
 
 Our Continuous Integration (CI) pipeline ensures code quality and enforces our team’s Git workflow policies.
 
