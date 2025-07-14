@@ -369,5 +369,5 @@ For more detailed information on specific components or aspects of the project, 
 *   **Frontend Details:** [How-to-start-the-Webinterface](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-start-the-Webinterface---Frontend)
 *   **AI Test Generation Experiments:** `ExampleTests/README_tests`
 *   **LLM Information:** Language Models Considered, [[LLMs incompatibility with our project]], see other wiki entries for comprehensive research on LLMs
-*   **Continuous Integration:** [[CLI Pipeline]]
+*   **Continuous Integration:** [CI-Pipeline-Overview](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CI-Pipeline-Overview)
 *   **Code Quality & Conventions:** `pyproject.toml` (Black), `.flake8` (Flake8), `.pre-commit-config.yaml`
