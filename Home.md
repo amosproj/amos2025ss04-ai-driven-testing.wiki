@@ -2,7 +2,7 @@ Welcome to the amos2025ss04-ai-driven-testing wiki!
 
 # Our project
 ## How to use
-[User Developer Guide](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/User-Developer-Guide) For a quick start and for the correct stup. 
+[User Developer Guide](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/User-Developer-Guide) For a quick start and for the correct setup. 
 You may also want to check out specific sections for certain applications:
 - [How to start the Webinterface Frontend](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-start-the-Webinterface---Frontend)
 Tutorial on how to start it
