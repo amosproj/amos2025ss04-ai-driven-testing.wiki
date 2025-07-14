@@ -145,7 +145,7 @@ This option allows you to run the backend Python application directly using a Co
 ---
 
 ### 1.3 Using the Web Interface
-*(This section provides a general guide. For detailed UI screenshots and specific operational steps, please refer to the dedicated [How to start the Webinterface] Wiki page, or explore the UI once running.)*
+*(This section provides a general guide. For detailed UI screenshots and specific operational steps, please refer to the dedicated [How-to-start-the-Webinterface](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-start-the-Webinterface---Frontend)Wiki page, or explore the UI once running.)*
 
 1.  **Overview:** The web interface (accessible at [http://localhost:3000](http://localhost:3000) when run locally using either Option 1 or Option 2 above) allows you to interact with the AI to generate tests.
     *(...rest of section 1.3 as before...)*
