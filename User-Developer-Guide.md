@@ -2,35 +2,30 @@
 
 Welcome to the User and Developer Guide for the AMOS SS 2025 AI-Driven Testing project! This guide provides information on how to use the application and how to contribute to its development.
 
-## Table of Contents
-- [User and Developer Guide](#user-and-developer-guide)
-  - [Table of Contents](#table-of-contents)
-  - [1. For Users](#1-for-users)
-    - [1.1 What is this Project?](#11-what-is-this-project)
-    - [1.2 Getting Started as a User](#12-getting-started-as-a-user)
-      - [Common Prerequisites for All Users](#common-prerequisites-for-all-users)
-      - [Option 1: Running the Full Application with Docker Compose (Recommended)](#option-1-running-the-full-application-with-docker-compose-recommended)
-      - [Option 2: Running Backend with Conda and Frontend Separately (Advanced User / Specific Cases)](#option-2-running-backend-with-conda-and-frontend-separately-advanced-user--specific-cases)
-    - [1.3 Using the Web Interface](#13-using-the-web-interface)
-    - [1.4 Using the Backend API Directly (For Advanced Users / Integration)](#14-using-the-backend-api-directly-for-advanced-users--integration)
-  - [2. For Developers](#2-for-developers)
-    - [2.1 Getting Started as a Developer](#21-getting-started-as-a-developer)
-      - [Prerequisites](#prerequisites)
-      - [Cloning the Repository](#cloning-the-repository)
-      - [Project Setup (Automated)](#project-setup-automated)
-      - [Pre-commit Hooks](#pre-commit-hooks)
-    - [2.2 Understanding the Project Structure](#22-understanding-the-project-structure)
-    - [2.3 Development Workflows](#23-development-workflows)
-      - [Running the Full Stack (Frontend + Backend)](#running-the-full-stack-frontend--backend)
-      - [Backend Development](#backend-development)
-      - [Frontend Development](#frontend-development)
-    - [2.4 Code Quality \& Testing](#24-code-quality--testing)
-    - [2.5 Contributing](#25-contributing)
-    - [2.6 Key Technologies \& Tools Summary](#26-key-technologies--tools-summary)
-    - [2.7 How to review code](#27-how-to-review-code)
-  - [Actual checklist:](#actual-checklist)
-  - [3. Troubleshooting](#3-troubleshooting)
-  - [4. Further Information](#4-further-information)
+
+## 📚 Table of Contents
+
+### 👤 For Users
+- [What is this Project?](#11-what-is-this-project)
+- [Getting Started](#12-getting-started-as-a-user)
+  - [Common Prerequisites](#common-prerequisites-for-all-users)
+  - [Option 1: Docker Compose](#option-1-running-the-full-application-with-docker-compose-recommended)
+  - [Option 2: Manual Setup](#option-2-running-backend-with-conda-and-frontend-separately-advanced-user--specific-cases)
+- [Using the Web Interface](#13-using-the-web-interface)
+- [Using the Backend API](#14-using-the-backend-api-directly-for-advanced-users--integration)
+
+### 👩‍💻 For Developers
+- [Developer Setup](#21-getting-started-as-a-developer)
+- [Project Structure](#22-understanding-the-project-structure)
+- [Development Workflows](#23-development-workflows)
+- [Code Quality & Testing](#24-code-quality--testing)
+- [Contributing](#25-contributing)
+- [Technologies Summary](#26-key-technologies--tools-summary)
+- [Review Checklist](#27-how-to-review-code)
+
+### 🧯 Support
+- [Troubleshooting](#3-troubleshooting)
+- [Further Information](#4-further-information)
 
 ---
 
@@ -371,7 +366,7 @@ For more detailed information on specific components or aspects of the project, 
 *   **System Architecture:** [[Architecture]], `docker-compose.yml` (for service orchestration)
 *   **Backend Details:** `backend/README.md`, [[Possible Ways to run Ollama]]
     *   API Endpoints: `http://localhost:8000/docs` (when backend is running)
-*   **Frontend Details:** [[How to start the Webinterface for dummies:]]
+*   **Frontend Details:** [How-to-start-the-Webinterface](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-start-the-Webinterface---Frontend)
 *   **AI Test Generation Experiments:** `ExampleTests/README_tests`
 *   **LLM Information:** Language Models Considered, [[LLMs incompatibility with our project]], [[LLM Research]]
 *   **Continuous Integration:** [[CLI Pipeline]]
