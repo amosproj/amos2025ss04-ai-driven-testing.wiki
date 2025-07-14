@@ -118,6 +118,15 @@ flowchart TD
     end
 
     %% =====================================
+    %% CLI PROCESSING LAYER
+    %% =====================================
+    subgraph CLI_PROCESSING["CLI Processing Layer"]
+        direction TB
+        MAIN_PY["<b>main.py</b><br/>- CLI Entry Point<br/>- Argument Parsing<br/>- Model Loading"]
+        EXECUTION_PY["<b>execution.py</b><br/>- Pipeline Execution<br/>- Iteration Management<br/>- Output Saving"]
+    end
+
+    %% =====================================
     %% ORCHESTRATION LAYER
     %% =====================================
     subgraph ORCHESTRATION["Orchestration Layer"]
@@ -149,26 +158,32 @@ flowchart TD
     %% DATA FLOW
     %% =====================================
     FRONTEND -->|"HTTP POST"| FASTAPI
-    CLI -->|"Direct Module Usage"| MODULE_MANAGER
+    CLI -->|"Launch"| MAIN_PY
+    MAIN_PY -->|"Execute Pipeline"| EXECUTION_PY
     
     PRE_AND_POST_PROCESSING -->|"Is part of"| POST_PROCESSING 
     PRE_AND_POST_PROCESSING -->|"Is part of"| PRE_PROCESSING 
 
     FASTAPI -->|"Process Request"| MODULE_MANAGER
+    EXECUTION_PY -->|"Apply Modules"| MODULE_MANAGER
     MODULE_MANAGER -->|"Pre-process"| PRE_PROCESSING
     PRE_PROCESSING -->|"Enhanced Prompt"| MODULE_MANAGER
     
     MODULE_MANAGER -->|"Send to LLM"| LLM_MANAGER
+    EXECUTION_PY -->|"Direct LLM Control"| LLM_MANAGER
     LLM_MANAGER -->|"Manage Containers"| OLLAMA_CONTAINERS
     OLLAMA_CONTAINERS -->|"Load Models"| MODEL_STORAGE
     OLLAMA_CONTAINERS -->|"Generated Response"| LLM_MANAGER
 
     LLM_MANAGER -->|"Raw Response"| MODULE_MANAGER
+    LLM_MANAGER -->|"Response Data"| EXECUTION_PY
     MODULE_MANAGER -->|"Post-process"| POST_PROCESSING
     POST_PROCESSING -->|"Processed Response"| MODULE_MANAGER
     
     MODULE_MANAGER -->|"Final Response"| FASTAPI
-    MODULE_MANAGER -->|"Direct Output"| CLI
+    MODULE_MANAGER -->|"Processed Output"| EXECUTION_PY
+    EXECUTION_PY -->|"Save & Return"| MAIN_PY
+    MAIN_PY -->|"CLI Output"| CLI
     FASTAPI -->|"JSON Response"| FRONTEND
 
     %% =====================================
@@ -182,7 +197,7 @@ flowchart TD
 
     class FRONTEND,CLI userInterface
     class FASTAPI backend
-    class MODULE_MANAGER,LLM_MANAGER orchestration
+    class MAIN_PY,EXECUTION_PY,MODULE_MANAGER,LLM_MANAGER orchestration
     class PRE_PROCESSING,POST_PROCESSING,PRE_AND_POST_PROCESSING processing
     class OLLAMA_CONTAINERS,MODEL_STORAGE llm
 ```
