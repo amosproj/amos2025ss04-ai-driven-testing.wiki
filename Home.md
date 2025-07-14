@@ -2,7 +2,7 @@ Welcome to the amos2025ss04-ai-driven-testing wiki!
 
 # Our project
 ## How to use
-[User Developer Guide](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/User-Developer-Guide) For a quick start and for the correct setup. 
+[User and Developer Guide](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/User-Developer-Guide) For a quick start and for the correct setup. 
 You may also want to check out specific sections for certain applications:
 - [How to start the Webinterface Frontend](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-start-the-Webinterface---Frontend)
 Tutorial on how to start it
@@ -21,7 +21,6 @@ Overview of the system architecture and component interactions.
 - [Backend API Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Backend-API-Design) The structure recieving prompts, interacting with LLMs and returning the results to the client.
 - [CLI Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLI-Design) This handels the terminal input, to dictate the flavour of execution.
 Overview over the continuous integration pipeline for the project.
-- [CLI Pipeline](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLI-Pipeline) How the CLI works and how to work with it.
 - [Execution Flow Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Execution-Flow-Design) 
 TODO: finish this entry
 - [Model Configuration Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Model-Configuration-Design) How we handel models.
