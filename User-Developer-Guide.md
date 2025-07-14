@@ -150,7 +150,7 @@ This option allows you to run the backend Python application directly using a Co
 ---
 
 ### 1.3 Using the Web Interface
-*(This section provides a general guide. For detailed UI screenshots and specific operational steps, please refer to the dedicated [[How to start the Webinterface for dummies:]] Wiki page if available, or explore the UI once running.)*
+*(This section provides a general guide. For detailed UI screenshots and specific operational steps, please refer to the dedicated [How to start the Webinterface] Wiki page, or explore the UI once running.)*
 
 1.  **Overview:** The web interface (accessible at [http://localhost:3000](http://localhost:3000) when run locally using either Option 1 or Option 2 above) allows you to interact with the AI to generate tests.
     *(...rest of section 1.3 as before...)*
@@ -211,16 +211,16 @@ The project is a monorepo containing several key parts:
 *   **Root Directory:** Contains overall project configurations (e.g., `.gitignore`, `.dockerignore`), service orchestration (`docker-compose.yml`), developer setup (`setup.sh`), code quality tools configurations (`pyproject.toml`, `.flake8`, `.pre-commit-config.yaml`), main test runner configuration (`pytest.ini`), and the main `README.md`.
 *   **`frontend/`:** The React/TypeScript frontend application. Uses React, TypeScript, Material-UI, and Emotion. It has its own `Dockerfile` for building a production image that serves static assets. Key files: `package.json` (dependencies, scripts), `src/` (React components), `public/` (static assets like `index.html`).
 *   **`backend/`:** The Python/FastAPI backend service that manages LLMs via Ollama. Key class `LLMManager` in `llm_manager.py` handles Dockerized Ollama instances. Uses `ollama-models/` (mounted as a volume, ignored by Git) for persistent Ollama model storage.
-    *   **`extracted/`:** responce from LLM and the results from some modules.
-    *   **`modules/`:** aditional functionality to process the input or output. [specifics](https://github.com/amosproj/amos2025ss04-ai-driven-testing/blob/development/docs/modules.md)
-    *   **`python-test-cases/`:** some example test-cases
+    *   **`extracted/`:** response from LLM and the results from some modules.
+    *   **`modules/`:** additional functionality to process the input or output. [specifics](https://github.com/amosproj/amos2025ss04-ai-driven-testing/blob/development/docs/modules.md)
+    *   **`python-test-cases/`:** some example problems of ranging difficulty
     *   `Dockerfile`: For building the backend API image.
     *   `allowed_models.json`: Configuration for supported LLMs.
     *   `api.py`: FastAPI application definition and API endpoints.
     *   `cli.py`: Check out [CLI Pipeline](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLI-Pipeline) [CLI Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLI-Design)
     *   `environment.yml`: Conda environment definition.
     *   `example_all_models.py`: Loads all models at once.
-    *   `execution.py`: Makes shure that the prompt and responces data are handeled correctly. This file is also responcible for executing the neccacary applications for the modules to run.
+    *   `execution.py`: Makes sure that the prompt and responses data are handled correctly. This file is also responsible for executing the necessary applications for the modules to run.
     *   `llm_manager.py`: Logic of the LLM usage.
     *   `main.py`: Allocates the data from the CLI command for ececution in the pipelline.
     *   `model_manager.py`: Loads the allowed models.
@@ -229,7 +229,7 @@ The project is a monorepo containing several key parts:
     *   `source_code.txt`: The code input for the LLM.
     *   `user_message.txt`: The instructions for the LLM.
 *   **Root:**
-    *   This includes some basic configuration files and the `setup.sh` to easilly setup the environment.
+    *   This includes some basic configuration files and the `setup.sh` to easily setup the environment.
 
 
 
@@ -277,17 +277,6 @@ Changes to frontend or backend code might require rebuilding the respective imag
     ```bash
     flake8 .
     ```
-*   **Running Tests:**
-    *   **For the `ai-driven-testing/` application:** Pytest is used. Configuration is in `pytest.ini`.
-        ```bash
-        pytest
-        ```
-        (Run from the root directory, or as configured in `pytest.ini` to target `ai-driven-testing/tests`).
-    *   **For `ExampleTests/` and `python-test-cases/`:**
-        *   The test generation scripts in `ExampleTests/Scripts/` are run directly, like `python ExampleTests/Scripts/main.py [args...]`.
-        *   The reference tests for the algorithms in `ExampleTests/pythonTestPrograms/python_testcases/` (e.g., `test_bitcount.py`) are `unittest`-based and can be run as `python ExampleTests/pythonTestPrograms/python_testcases/test_bitcount.py`.
-        *   Standalone examples in `python-test-cases/` are run directly, e.g., `python python-test-cases/test_case_one.py`.
-    *   Pre-commit hooks will also attempt to run `pytest -q` on every commit (targeting tests defined in `pytest.ini`).
 
 ### 2.5 Contributing
 *   Follow the established code style (enforced by Black and Flake8).
@@ -322,10 +311,10 @@ The Golden Rules of Reviewing
 
 Actual checklist:
 ---
-Is the CICD done:
+Is the CI/CD done:
 -   [ ] **CI/CD Pipeline Green:** Have all automated checks (linting, tests, builds) passed? Let the robots do the easy work first.
 
-Does the Code fulfil its goal:
+Does the Code fulfill its goal:
 -   [ ] Does the code achieve its stated goal and meet all requirements?
 -   [ ] Have potential edge cases been considered and handled? (e.g., null inputs, empty lists, zero values)
 -   [ ] Is the error handling robust? Does it provide useful information without exposing sensitive data?
