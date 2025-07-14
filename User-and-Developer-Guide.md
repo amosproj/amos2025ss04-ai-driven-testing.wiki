@@ -1,4 +1,4 @@
-# User and Developer Guide
+
 
 Welcome to the User and Developer Guide for the AMOS SS 2025 AI-Driven Testing project! This guide provides information on how to use the application and how to contribute to its development.
 
