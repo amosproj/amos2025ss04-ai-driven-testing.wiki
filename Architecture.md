@@ -122,8 +122,8 @@ flowchart TD
     %% =====================================
     subgraph CLI_PROCESSING["CLI Processing Layer"]
         direction TB
-        MAIN_PY["<b>main.py</b><br/>- CLI Entry Point<br/>- Argument Parsing<br/>- Model Loading"]
-        EXECUTION_PY["<b>execution.py</b><br/>- Pipeline Execution<br/>- Iteration Management<br/>- Output Saving"]
+        MAIN_PY["<b>Main Controller</b><br/>- CLI Entry Point<br/>- Argument Parsing<br/>- Model Loading"]
+        EXECUTION_PY["<b>Execution</b><br/>- Pipeline Execution<br/>- Iteration Management<br/>- Output Saving"]
     end
 
     %% =====================================
