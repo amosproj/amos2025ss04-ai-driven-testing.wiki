@@ -25,7 +25,7 @@ Overview over the continuous integration pipeline for the project.
 TODO: finish this entry
 - [Model Configuration Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Model-Configuration-Design) How we handel models.
 - [Module System Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Module-System-Design) How we handel the extentions.
-- [Prompt Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Prompt-Design) 
+- [Prompt Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Prompt-Design) Some Guidance on effective prompting.
 - [Robot Framework](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Robot-Framework)
 Information about potential integration with the Robot Framework.
 
