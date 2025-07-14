@@ -4,9 +4,6 @@ Welcome to the amos2025ss04-ai-driven-testing wiki!
 ## How to use
 [User Developer Guide](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/User-Developer-Guide) For a quick start and for the correct stup. 
 You may also want to check out specific sections for certain applications:
-- [Build and Deployment Guide](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Build-and-Deployment-Guide) If the setup is done and you just want to build the backend. This includes an option to build in a Docker container.
-- [Docker Runner](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Docker-Runner)
-A Utility enabling docker containers to run sequentially on python
 - [How to start the Webinterface Frontend](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-start-the-Webinterface---Frontend)
 Tutorial on how to start it
 - [Ollama Setup Information](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Ollama-Setup-Information)
