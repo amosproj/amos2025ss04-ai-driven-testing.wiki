@@ -19,7 +19,7 @@ How to do the weekly release. This is relevant or any future team tat takes part
 - [Architecture](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Architecture)
 Overview of the system architecture and component interactions.
 - [Backend API Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Backend-API-Design) The structure recieving prompts, interacting with LLMs and returning the results to the client.
-- [CLI Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CLI-Design) This handels the terminal input, to dictate the flavour of execution.
+- [CI Pipeline](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CI-Pipeline-Overview) CI/CD Pipeline
 Overview over the continuous integration pipeline for the project.
 - [Execution Flow Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Execution-Flow-Design) 
 TODO: finish this entry
