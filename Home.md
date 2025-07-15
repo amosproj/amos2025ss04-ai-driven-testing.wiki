@@ -4,7 +4,7 @@ Welcome to the amos2025ss04-ai-driven-testing wiki!
 ## How to use
 [User and Developer Guide](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/User-and-Developer-Guide) For a quick start and for the correct setup. 
 You may also want to check out specific sections for certain applications:
-- [How to start the Webinterface Frontend](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-start-the-Webinterface---Frontend)
+- [How to start the Web-interface Frontend](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-start-the-Webinterface---Frontend)
 Tutorial on how to start it
 - [Ollama Setup Information](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Ollama-Setup-Information)
 Possible ways to use Ollama to run LLMs
@@ -18,19 +18,19 @@ How to do the weekly release. This is relevant or any future team tat takes part
 ## Structure
 - [Architecture](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Architecture)
 Overview of the system architecture and component interactions.
-- [Backend API Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Backend-API-Design) The structure recieving prompts, interacting with LLMs and returning the results to the client.
+- [Backend API Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Backend-API-Design) The structure receiving prompts, interacting with LLMs and returning the results to the client.
 - [CI Pipeline](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/CI-Pipeline-Overview) CI/CD Pipeline
 Overview over the continuous integration pipeline for the project.
 - [Execution Flow Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Execution-Flow-Design) 
-TODO: finish this entry
-- [Model Configuration Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Model-Configuration-Design) How we handel models.
-- [Module System Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Module-System-Design) How we handel the extentions.
-- [Prompt Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Prompt-Design) Some Guidance on effective prompting.
+The sequential process in our project.
+- [Model Configuration Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Model-Configuration-Design) How we handle models.
+- [Module System Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Module-System-Design) How we handle the extensions.
+- [Prompt Design](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Prompt-Design) How we send Prompts in compact and effective formats.
 - [Robot Framework](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Robot-Framework)
 Information about potential integration with the Robot Framework.
 
 # Models
-A list of all language models evaluated for use in the project. We only chose the versions of models that are avaiable under an open source license.
+A list of all language models evaluated for use in the project. We only chose the versions of models that are available under an open source license.
 - [DeepCoder](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/DeepCoder)
 - [DeepSeek‐Coder V1](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/DeepSeek%E2%80%90Coder-V1)
 - [Google Gemma 3](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Google-Gemma-3)
@@ -60,10 +60,10 @@ Performance of different docker configurations when running LLMs
 Standard Benchmarks used to evaluate LLMs
 - [Benefits of chaining LLMs](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Benefits-of-chaining-LLMs)
 - [Code Complexity](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Code-Complexity)
-Description of the code complexity metrics that will be used for evaluation, nicluding MCC and CCC.
+Description of the code complexity metrics that will be used for evaluation, including MCC and CCC.
 - [Code Coverage](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Code-Coverage)
-- [Include a project as context](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Include-a-project-as-context) This explains how to include repositories into the LLM promt as context using a RAG and the alteratives.
-- [Iterative Refinement (Multi‐Pass Generation)](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Iterative-Refinement-(Multi%E2%80%90Pass-Generation)) Passing the responce as the new prompt input.
+- [Include a project as context](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Include-a-project-as-context) This explains how to include repositories into the LLM promt as context using a RAG and the alternatives.
+- [Iterative Refinement (Multi‐Pass Generation)](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/Iterative-Refinement-(Multi%E2%80%90Pass-Generation)) Passing the response as the new prompt input.
 
 ## Training an LLM by yourself
 - [How to train a LLM](https://github.com/amosproj/amos2025ss04-ai-driven-testing/wiki/How-to-train-a-LLM)
